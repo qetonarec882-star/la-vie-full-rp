@@ -641,5 +641,118 @@
     }
   });
 
+
+  // =========================================================================
+  // SIDE TERM EXPLANATION DRAWER (.term-btn -> #termDrawer)
+  // =========================================================================
+  const TERM_GLOSSARY = {
+    'protocol-15a': {
+      cat: 'Протокол безопасности',
+      title: 'Протокол 15-А',
+      body: 'Аварийная защита серверов и архивов комплекса. При объявлении тревоги или угрозе захвата базы сотрудники АПАИБ и автоматика переводят секретные базы данных в глубокое хранение и блокируют доступ, чтобы противник не смог украсть файлы.'
+    },
+    'scipnet': {
+      cat: 'Внутренняя сеть',
+      title: 'SCiPNET',
+      body: 'Закрытая компьютерная сеть Фонда SCP. В ней хранятся досье объектов, отчёты об опытах и рабочие протоколы. Какие файлы видит сотрудник, зависит от его уровня допуска (УД 0–5).'
+    },
+    'veil': {
+      cat: 'Принцип Фонда',
+      title: '«Завеса»',
+      body: 'Невидимая граница между миром аномалий и обычной жизнью человечества. Фонд скрывает объекты и инциденты, чтобы гражданские жили спокойно и не знали о реальных угрозах.'
+    },
+    'amnestics': {
+      cat: 'Препараты Фонда',
+      title: 'Амнезиаки',
+      body: 'Специальные препараты для выборочного стирания памяти. Медицинская служба применяет их к случайным свидетелям, персоналу после секретных инцидентов и при переводе между Зонами.'
+    },
+    'ous': {
+      cat: 'Документация SCP',
+      title: 'ОУС (Особые условия содержания)',
+      body: 'Чёткая инструкция для каждого объекта SCP: какая камера ему нужна, как её обслуживать, кто может проводить опыты и как вернуть аномалию при побеге.'
+    },
+    'kir': {
+      cat: 'Протокол тревоги',
+      title: 'КИР (Код изоляционного реагирования)',
+      body: 'Короткий сигнал бедствия формата «Зона — Приоритет — Цвет» (например 23/A/КРАСНЫЙ), который отправляется по проводной линии в Штаб O4. По нему сразу понятно, какая угроза и какие МОГ высылать.'
+    },
+    'sar': {
+      cat: 'Автоматика базы',
+      title: 'САР (Системы Автоматического Реагирования)',
+      body: 'Встроенная автоматика самого комплекса: блокировка гермошлюзов («День закрытых дверей»), стробоскопы, Ворота Тесла, газовые магистрали, якоря реальности и аварийные боеголовки.'
+    },
+    'kas': {
+      cat: 'Тип угрозы',
+      title: 'КАС (Крупномасштабная агрессивная сущность)',
+      body: 'Огромный и крайне опасный объект уровня SCP-682, способный разрушить комплекс. На его поимку вызывают тяжёлые группы — Ню-7 и Эта-5.'
+    },
+    'nlu': {
+      cat: 'Тип угрозы',
+      title: 'НЛУ (Неликвидируемая угроза)',
+      body: 'Объект, которого невозможно убить оружием (например SCP-096). По нему не стреляют впустую — группы возвращают его в спокойное состояние и уводят обратно в камеру.'
+    },
+    'class-e': {
+      cat: 'Карантинный статус',
+      title: 'Класс E',
+      body: 'Временный статус для любого сотрудника, попавшего под аномальное, биологическое или психическое воздействие. Человека изолируют в медблоке до полной проверки врачей МС.'
+    },
+    'anchors': {
+      cat: 'Инженерная защита',
+      title: 'Якоря реальности',
+      body: 'Стационарные установки комплекса, которые стабилизируют пространство вокруг себя. Они не дают сущностям вроде SCP-106 проходить сквозь стены и уходить в другие измерения.'
+    },
+    'site-52': {
+      cat: 'Логистика Фонда',
+      title: 'Зона-52',
+      body: 'Ближайшая материковая база Фонда в Мурманской области. Через неё морским и воздушным путём в арктическую Зону-23 доставляют грузы, топливо, персонал, класс D и подкрепления МОГ.'
+    },
+    'triad': {
+      cat: 'История ПХ',
+      title: '«Триада»',
+      body: 'Мятежное руководство (граф Фредерикс, генерал Уэстон и доктор Фриц), поднявшее Гражданскую войну в Фонде в 1924–1926 годах. Из уцелевших остатков «Триады» и выросли Повстанцы Хаоса.'
+    }
+  };
+
+  const termDrawer = document.getElementById('termDrawer');
+  const termBackdrop = document.getElementById('termBackdrop');
+  const termCat = document.getElementById('termDrawerCat');
+  const termTitle = document.getElementById('termDrawerTitle');
+  const termBody = document.getElementById('termDrawerBody');
+  const termClose = document.getElementById('termDrawerClose');
+
+  function openTermDrawer(key) {
+    const item = TERM_GLOSSARY[key];
+    if (!item || !termDrawer) return;
+    if (termCat) termCat.textContent = item.cat;
+    if (termTitle) termTitle.textContent = item.title;
+    if (termBody) termBody.textContent = item.body;
+    termDrawer.classList.add('open');
+    termDrawer.setAttribute('aria-hidden', 'false');
+    if (termBackdrop) termBackdrop.classList.add('open');
+  }
+
+  function closeTermDrawer() {
+    if (!termDrawer) return;
+    termDrawer.classList.remove('open');
+    termDrawer.setAttribute('aria-hidden', 'true');
+    if (termBackdrop) termBackdrop.classList.remove('open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.term-btn[data-term]');
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openTermDrawer(btn.getAttribute('data-term'));
+    }
+  });
+  if (termClose) termClose.addEventListener('click', closeTermDrawer);
+  if (termBackdrop) termBackdrop.addEventListener('click', closeTermDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && termDrawer && termDrawer.classList.contains('open')) {
+      closeTermDrawer();
+    }
+  });
+
   renderRoute(getRouteFromHash(), false);
 })();
