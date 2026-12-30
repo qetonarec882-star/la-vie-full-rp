@@ -7,7 +7,7 @@
     'lore/scp-foundation',
     'lore/chaos-insurgency',
     'lore/classification',
-    'lore/n01-nisorios',
+    'lore/site-23',
     'rules',
     'rules/basic-rp'
   ];
@@ -18,7 +18,7 @@
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
     'lore/chaos-insurgency': 'Повстанцы Хаоса — La vie Full RP',
     'lore/classification': 'Правило коробки и классификация SCP — La vie Full RP',
-    'lore/n01-nisorios': 'Учреждение N-01 и проект Nisorios — La vie Full RP',
+    'lore/site-23': 'Исследовательская Зона Содержания-23 и проект Nisorios — La vie Full RP',
     'rules': 'Правила сервера — La vie Full RP',
     'rules/basic-rp': 'Основные правила RP — La vie Full RP'
   };
@@ -58,7 +58,8 @@
   });
 
   function getRouteFromHash() {
-    const raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
+    let raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
+    if (raw === 'lore/n01-nisorios') raw = 'lore/site-23';
     return VALID_ROUTES.includes(raw) ? raw : 'about';
   }
 
