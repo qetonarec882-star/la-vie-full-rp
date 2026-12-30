@@ -17,7 +17,7 @@
     'lore': 'Лор сервера — La vie Full RP',
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
     'lore/chaos-insurgency': 'Повстанцы Хаоса — La vie Full RP',
-    'lore/classification': 'Правило коробки и классификация — La vie Full RP',
+    'lore/classification': 'Классификация КАО и правило коробки — La vie Full RP',
     'lore/n01-nisorios': 'Учреждение N-01 и проект Nisorios — La vie Full RP',
     'rules': 'Правила сервера — La vie Full RP',
     'rules/basic-rp': 'Основные правила RP — La vie Full RP'
@@ -195,28 +195,28 @@
   });
 
   // =========================================================================
-  // INTERACTIVE KAO CONSTRUCTOR (КАОМ / КАОНМ + SUBTYPES + 5 INDEX SCALES)
+  // INTERACTIVE KAO CONSTRUCTOR (КАОМ / КАОНМ + SUBTYPES + FLAGS + 5 SCALES)
   // =========================================================================
   document.querySelectorAll('[data-kao-builder]').forEach(builder => {
     const SUBTYPES = {
       M: [
-        { code: 'Б', name: 'Биогенный (Б)', desc: 'живой организм или гуманоидное существо' },
-        { code: 'А', name: 'Артефактный (А)', desc: 'неодушевлённый предмет, механизм или вещество' },
-        { code: 'Л', name: 'Локационный (Л)', desc: 'недвижимая аномальная зона или сооружение' }
+        { code: 'Б', name: 'Живой (Б)', desc: 'живое существо или разумный гуманоид' },
+        { code: 'А', name: 'Предмет (А)', desc: 'вещь, статуя, механизм или вещество' },
+        { code: 'Л', name: 'Место (Л)', desc: 'здание или аномальный участок земли' }
       ],
       NM: [
-        { code: 'И', name: 'Инфокогнитивный (И)', desc: 'инфоугроза, меметический или антимеметический феномен' },
-        { code: 'П', name: 'Пространственно-темпоральный (П)', desc: 'разлом метрики, временная петля или сдвиг причинности' },
-        { code: 'Э', name: 'Полевой / Энергетический (Э)', desc: 'сигнал, частота, бестелесная сущность или сбой уровня Юма' }
+        { code: 'И', name: 'Информационный (И)', desc: 'опасный текст, образ, звук или вирус в сетях' },
+        { code: 'П', name: 'Пространство и время (П)', desc: 'портал, карманное измерение или сбой времени' },
+        { code: 'Э', name: 'Поле и энергия (Э)', desc: 'радиосигнал, излучение или бестелесная сущность' }
       ]
     };
 
     const LABELS = {
-      danger:  ['', 'О-1 · Инертный', 'О-2 · Травматичный', 'О-3 · Летальный', 'О-4 · Массово-летальный', 'О-5 · Экзистенциальный'],
-      escape:  ['', 'П-1 · Статичный', 'П-2 · Ситуативный', 'П-3 · Активный', 'П-4 · Прорывной', 'П-5 · Неудержимый'],
-      expose:  ['', 'Р-1 · Внутренний (Тёмный)', 'Р-2 · Периметровый (Влам)', 'Р-3 · Муниципальный (Кенек)', 'Р-4 · Региональный (Экхи)', 'Р-5 · Глобальный (Амита)'],
-      utility: ['', 'Ц-1 · Нулевая', 'Ц-2 · Познавательная', 'Ц-3 · Техническая', 'Ц-4 · Стратегическая', 'Ц-5 · Ключевая (Таумиэль)'],
-      contain: ['', 'С-1 · Стандартный', 'С-2 · Регламентный', 'С-3 · Усиленный', 'С-4 · Экстремальный', 'С-5 · Невозможный']
+      danger:  ['', 'О-1 · Безвредный', 'О-2 · Опасный', 'О-3 · Смертельный', 'О-4 · Массовый', 'О-5 · Глобальный'],
+      escape:  ['', 'П-1 · Пассивный', 'П-2 · Случайный', 'П-3 · Активный', 'П-4 · Агрессивный', 'П-5 · Неконтролируемый'],
+      expose:  ['', 'Р-1 · Скрытый', 'Р-2 · Локальный', 'Р-3 · Городской', 'Р-4 · Региональный', 'Р-5 · Мировой'],
+      utility: ['', 'Ц-1 · Бесполезный', 'Ц-2 · Научный', 'Ц-3 · Прикладной', 'Ц-4 · Стратегический', 'Ц-5 · Ключевой'],
+      contain: ['', 'С-1 · Простая', 'С-2 · Стандартная', 'С-3 · Усиленная', 'С-4 · Тяжёлая', 'С-5 · Невозможная']
     };
 
     const SEG_COLORS = {
@@ -228,18 +228,31 @@
     };
 
     const PRESETS = {
-      scp173:   { mode: 'M',  sub: 'А', danger: 3, escape: 3, expose: 2, utility: 1, contain: 3 },
-      scp999:   { mode: 'M',  sub: 'Б', danger: 1, escape: 1, expose: 1, utility: 4, contain: 1 },
-      scp106:   { mode: 'M',  sub: 'Б', danger: 4, escape: 4, expose: 3, utility: 1, contain: 4 },
-      infohaz:  { mode: 'NM', sub: 'И', danger: 4, escape: 5, expose: 5, utility: 1, contain: 4 },
-      thaumiel: { mode: 'M',  sub: 'А', danger: 2, escape: 1, expose: 2, utility: 5, contain: 2 },
-      archon:   { mode: 'NM', sub: 'П', danger: 2, escape: 2, expose: 3, utility: 4, contain: 5 }
+      scp173:   { mode: 'M',  sub: 'А', mixed: false, noContain: false, danger: 3, escape: 3, expose: 2, utility: 1, contain: 3 },
+      scp999:   { mode: 'M',  sub: 'Б', mixed: false, noContain: false, danger: 1, escape: 1, expose: 1, utility: 4, contain: 1 },
+      nuke:     { mode: 'M',  sub: 'А', mixed: false, noContain: false, danger: 5, escape: 1, expose: 2, utility: 1, contain: 1 },
+      scp106:   { mode: 'M',  sub: 'Б', mixed: true,  noContain: false, danger: 4, escape: 4, expose: 3, utility: 1, contain: 4 },
+      infohaz:  { mode: 'NM', sub: 'И', mixed: false, noContain: false, danger: 4, escape: 5, expose: 5, utility: 1, contain: 4 },
+      thaumiel: { mode: 'M',  sub: 'А', mixed: false, noContain: false, danger: 2, escape: 1, expose: 2, utility: 5, contain: 2 },
+      archon:   { mode: 'NM', sub: 'П', mixed: false, noContain: true,  danger: 2, escape: 2, expose: 3, utility: 3, contain: 4 },
+      apollyon: { mode: 'NM', sub: 'Э', mixed: false, noContain: false, danger: 5, escape: 5, expose: 5, utility: 1, contain: 5 }
     };
 
-    const state = { mode: 'M', sub: 'А', danger: 3, escape: 3, expose: 2, utility: 1, contain: 3 };
+    const state = {
+      mode: 'M',
+      sub: 'А',
+      mixed: false,
+      noContain: false,
+      danger: 3,
+      escape: 3,
+      expose: 2,
+      utility: 1,
+      contain: 3
+    };
 
     const modeBtns = builder.querySelectorAll('[data-kao-mode]');
     const presetBtns = builder.querySelectorAll('[data-kao-preset]');
+    const flagBtns = builder.querySelectorAll('[data-kao-flag]');
     const subWrap = builder.querySelector('[data-kao-subtypes]');
     const scaleRows = builder.querySelectorAll('[data-kao-scale]');
     const resPanel = builder.querySelector('.kao-result');
@@ -247,6 +260,7 @@
     const elClass = builder.querySelector('[data-kao-class]');
     const elCode = builder.querySelector('[data-kao-code]');
     const elSummary = builder.querySelector('[data-kao-summary]');
+    const elNote = builder.querySelector('[data-kao-note]');
     const elDirs = builder.querySelector('[data-kao-directives]');
 
     function renderSubtypes() {
@@ -255,7 +269,7 @@
       if (!list.some(item => item.code === state.sub)) {
         state.sub = list[0].code;
       }
-      subWrap.innerHTML = '<span class="kao-preset-label">Подтип природы:</span>';
+      subWrap.innerHTML = '<span class="kao-preset-label">Вид объекта:</span>';
       list.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -273,6 +287,7 @@
       const isMat = state.mode === 'M';
       const branch = isMat ? 'КАОМ' : 'КАОНМ';
       const suffix = isMat ? '-М' : '-НМ';
+      const mixedTag = state.mixed ? '+С' : '';
       const subObj = (SUBTYPES[state.mode].find(x => x.code === state.sub) || SUBTYPES[state.mode][0]);
 
       let baseClass = 'Safe';
@@ -280,86 +295,145 @@
       let color = '#46d88b';
       let rgb = '70, 216, 139';
       let reason = '';
+      const notes = [];
 
-      if (state.contain === 5 && (state.danger >= 4 || state.expose >= 4)) {
+      const isApollyon =
+        state.contain === 5 &&
+        (state.danger === 5 || (state.danger >= 4 && state.expose >= 4) || (state.escape === 5 && state.expose === 5 && state.danger >= 3));
+
+      const canBeThaumiel =
+        state.utility === 5 && state.contain <= 3 && state.escape <= 2 && state.danger <= 3;
+
+      if (isApollyon) {
         baseClass = 'Apollyon';
         ruName = 'Аполлион';
         color = '#ff3355';
         rgb = '255, 51, 85';
-        reason = `Невозможное сдерживание (С-5) в сочетании с критической угрозой (О-${state.danger} / Р-${state.expose}): ${subObj.desc} выходит за пределы возможностей земного Фонда и несёт риск сценария класса K.`;
-      } else if (state.utility === 5 && state.contain <= 3 && state.escape <= 2) {
-        baseClass = 'Thaumiel';
-        ruName = 'Таумиэль';
-        color = '#64b2ff';
-        rgb = '100, 178, 255';
-        reason = `Ключевая ценность (Ц-5) при управляемом содержании (С-${state.contain}): ${subObj.desc} задействуется Фондом как инструмент сдерживания других аномалий или стратегический резерв.`;
-      } else if (!isMat && state.contain === 5 && state.danger <= 2 && state.utility >= 3) {
+        reason = `Сдерживание невозможно (С-5), при этом аномалия (${subObj.desc}) несёт прямую угрозу человечеству или краху «Завесы» (О-${state.danger}, Р-${state.expose}).`;
+        if (state.noContain) {
+          notes.push('Даже при включённой отметке «изоляция опаснее свободы» глобальную катастрофу относят к Аполлиону — оставлять её без попыток остановить нельзя.');
+        }
+      } else if (state.noContain) {
         baseClass = 'Archon';
         ruName = 'Архонт';
         color = '#b888f5';
         rgb = '184, 136, 245';
-        reason = `Нематериальный феномен (${subObj.desc}), попытка принудительно подавить который разрушит привычную реальность сильнее, чем скрытое наблюдение за ним.`;
+        reason = `Попытка изолировать объект (${subObj.desc}) нанесёт миру больше вреда, чем скрытое наблюдение. Фонд сознательно оставляет его без камеры и контролирует обстановку вокруг.`;
+        if (state.danger >= 4) {
+          notes.push(`Внимание: опасность высокая (О-${state.danger}), но изоляция признана ещё более разрушительной — нужен прямой контроль Совета O5 и ОВС.`);
+        }
+      } else if (canBeThaumiel) {
+        baseClass = 'Thaumiel';
+        ruName = 'Таумиэль';
+        color = '#64b2ff';
+        rgb = '100, 178, 255';
+        reason = `Исключительная польза (Ц-5) при надёжном контроле (С-${state.contain}, П-${state.escape}, О-${state.danger}): ${subObj.desc} используется самим Фондом для сдерживания других угроз или защиты человечества.`;
       } else if (state.contain >= 4 || state.escape >= 4) {
         baseClass = 'Keter';
         ruName = 'Кетер';
         color = '#ea5555';
         rgb = '234, 85, 85';
-        reason = `Прорывной профиль (П-${state.escape}, С-${state.contain}): ${subObj.desc} требует активного инженерного или информационного подавления и постоянной готовности сил реагирования.`;
-      } else if (state.contain >= 2 || state.escape >= 2 || state.danger >= 3) {
+        reason = `Тяжёлое сдерживание (С-${state.contain}) или высокий риск побега (П-${state.escape}): ${subObj.desc} постоянно требует больших ресурсов, спецоборудования и готовности сил реагирования.`;
+
+        if (state.contain === 5) {
+          notes.push('Полностью запереть объект нельзя (С-5), но угрозы мгновенной гибели человечества нет — поэтому вместо Аполлиона присвоен Кетер с постоянным перехватом и зачисткой следов.');
+        }
+        if (state.escape >= 4 && state.contain <= 2) {
+          notes.push(`Уточнение по логике шкал: при высоком риске побега (П-${state.escape}) простой камеры (С-${state.contain}) на деле не хватит — класс повышен до Кетера, охрану нужно усилить.`);
+        }
+        if (state.danger === 1) {
+          notes.push('Правило коробки в действии: объект безвреден (О-1), но удержать его крайне трудно — поэтому класс Кетер, а бойцам достаточно нелетального перехвата.');
+        }
+      } else if (state.contain >= 2 || state.escape >= 2) {
         baseClass = 'Euclid';
         ruName = 'Евклид';
         color = '#ebb347';
         rgb = '235, 179, 71';
-        reason = `Автономный или не до конца предсказуемый профиль (С-${state.contain}, П-${state.escape}): ${subObj.desc} удерживается при строгом соблюдении регламента и регулярных проверках.`;
+        reason = `Нужен постоянный надзор (С-${state.contain}, П-${state.escape}): ${subObj.desc} удаётся держать в изоляции, но любая ошибка персонала или сбой техники может привести к инциденту.`;
+        if (state.danger >= 4) {
+          notes.push(`Сдерживание управляемое (Евклид), но из-за высокой опасности (О-${state.danger}) любая ошибка смены приведёт к тяжёлым жертвам.`);
+        }
       } else {
         baseClass = 'Safe';
         ruName = 'Безопасный';
         color = '#46d88b';
         rgb = '70, 216, 139';
-        reason = `Статичный и контролируемый профиль (С-1, П-1): ${subObj.desc} не нарушает границ хранения без внешнего вмешательства.`;
+        reason = `Пассивный и понятный объект (П-1, С-1): ${subObj.desc} спокойно находится в хранилище и не нарушает изоляцию без вмешательства человека.`;
+        if (state.danger >= 4) {
+          notes.push(`Правило коробки в действии: объект смертельно опасен (О-${state.danger}), но сам не двигается (П-1) и надёжно лежит в сейфе (С-1). Класс остаётся Safe, зато доступ строго закрыт.`);
+        }
+        if (state.expose >= 4) {
+          notes.push(`Хранить объект просто (С-1), но он слишком заметен снаружи (Р-${state.expose}) — главную работу здесь ведут ОВС и Отдел дезинформации.`);
+        }
       }
 
-      // Services & clearance recommendation
-      let clearance = 'Уровень 1–2';
-      let services = isMat
-        ? 'Служба безопасности (СБ), Научная служба'
-        : 'Научная служба, УЗИБ (информационная изоляция)';
-
-      if (baseClass === 'Apollyon' || baseClass === 'Thaumiel' || state.expose === 5) {
-        clearance = 'Уровень 5 (Совет O5 / МСФ)';
-        services = 'Прямой надзор Совета O5, ОТУР, Отдел дезинформации и особые МОГ вне ТУМОГ';
-      } else if (baseClass === 'Keter' || state.danger >= 4 || state.expose >= 4) {
-        clearance = 'Уровень 3–4';
-        services = isMat
-          ? 'Усиленный контур СБ, Инженерная служба, ТУМОГ и МОГ' + (state.expose >= 3 ? ', ОВС и дезинформация' : '')
-          : 'УЗИБ, Отдел дезинформации, Научная служба и профильные МОГ через ТУМОГ';
-      } else if (baseClass === 'Euclid') {
-        clearance = 'Уровень 2–3';
-        services = isMat
-          ? 'СБ комплекса, Научная и Инженерная службы' + (state.expose >= 3 ? ', ОВС' : '')
-          : 'Научная служба, УЗИБ, Медицинская служба (амнезиаки и психконтроль)';
+      if (state.utility === 5 && baseClass !== 'Thaumiel' && baseClass !== 'Apollyon' && baseClass !== 'Archon') {
+        notes.push(`Отказано в статусе Таумиэль: несмотря на ключевую пользу (Ц-5), объект пока слишком ненадёжен или опасен (О-${state.danger}, П-${state.escape}, С-${state.contain}).`);
       }
 
-      const fullCode = `${branch}-${state.sub} · ${baseClass.toUpperCase()}${suffix} · [О${state.danger} / П${state.escape} / Р${state.expose} / Ц${state.utility} / С${state.contain}]`;
+      if (state.mixed) {
+        notes.push(
+          isMat
+            ? 'Пометка +С (смешанный тип): у материального объекта есть дополнительный нематериальный эффект — кроме замков и СБ нужна защита УЗИБ.'
+            : 'Пометка +С (смешанный тип): нематериальное явление связано с физическим носителем или местом — кроме УЗИБ нужна охрана СБ на земле.'
+        );
+      }
+
+      // Clearance level driven logically by class + danger + exposure
+      let clearance = 'Уровень 1–2 (базовый рабочий допуск)';
+      if (baseClass === 'Apollyon' || baseClass === 'Thaumiel' || state.danger === 5 || state.expose === 5) {
+        clearance = 'Уровень 5 (Совет O5, при угрозе класса K — уведомление МСФ)';
+      } else if (baseClass === 'Archon' || baseClass === 'Keter' || state.danger === 4 || state.expose === 4) {
+        clearance = 'Уровень 3–4 (старший состав и дирекция комплекса)';
+      } else if (baseClass === 'Euclid' || state.danger === 3 || state.expose === 3 || state.utility >= 4) {
+        clearance = 'Уровень 2–3 (основной штат и старшие специалисты)';
+      }
+
+      // Services list built dynamically without duplicates
+      const svcList = ['Научная служба'];
+      if (isMat || state.mixed) svcList.push('Служба безопасности (СБ)');
+      if (!isMat || state.mixed) svcList.push('УЗИБ');
+      if (state.contain >= 3 && (isMat || state.mixed)) svcList.push('Инженерно-техническая служба');
+      if ((state.escape >= 4 || state.contain >= 4) && baseClass !== 'Archon') {
+        svcList.push(state.sub === 'Б' && state.danger >= 3 ? 'ТУМОГ и МОГ (Бета-7 / Эпсилон-11)' : 'ТУМОГ и дежурные МОГ');
+      }
+      if (state.danger >= 2 && (state.sub === 'Б' || state.sub === 'И' || state.mixed)) {
+        svcList.push('Медицинская служба');
+      }
+      if (state.expose >= 3 || baseClass === 'Archon') {
+        svcList.push('ОВС и Отдел дезинформации');
+      }
+      if (baseClass === 'Apollyon' || baseClass === 'Thaumiel') {
+        svcList.push('прямой контроль Совета O5 и ОТУР');
+      }
+
+      const fullCode = `${branch}-${state.sub}${mixedTag} · ${baseClass.toUpperCase()}${suffix} · [О${state.danger} / П${state.escape} / Р${state.expose} / Ц${state.utility} / С${state.contain}]`;
 
       if (resPanel) {
         resPanel.style.setProperty('--res-color', color);
         resPanel.style.setProperty('--res-rgb', rgb);
       }
-      if (elKicker) elKicker.textContent = `${branch}-${state.sub} · ${ruName} · ${subObj.name}`;
+      if (elKicker) elKicker.textContent = `${branch}-${state.sub}${mixedTag} · ${ruName} · ${subObj.name}`;
       if (elClass) elClass.textContent = `${baseClass}${suffix}`;
       if (elCode) elCode.textContent = fullCode;
       if (elSummary) elSummary.textContent = reason;
+      if (elNote) elNote.textContent = notes.join(' ');
       if (elDirs) {
         elDirs.innerHTML =
-          `<div><strong>Допуск к материалам:</strong> ${clearance}</div>` +
-          `<div><strong>Профильные службы:</strong> ${services}</div>` +
-          `<div><strong>Матрица шифра:</strong> О — опасность · П — побег · Р — раскрытие · Ц — ценность · С — сдерживание</div>`;
+          `<div><strong>Нужный допуск:</strong> ${clearance}</div>` +
+          `<div><strong>Какие службы работают:</strong> ${svcList.join(', ')}</div>` +
+          `<div><strong>Расшифровка цифр:</strong> О — опасность · П — побег · Р — раскрытие · Ц — польза · С — сдерживание</div>`;
       }
     }
 
     function renderUI() {
       modeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-kao-mode') === state.mode));
+      flagBtns.forEach(b => {
+        const key = b.getAttribute('data-kao-flag');
+        const on = !!state[key];
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       renderSubtypes();
 
       scaleRows.forEach(row => {
@@ -385,6 +459,14 @@
     modeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         state.mode = btn.getAttribute('data-kao-mode');
+        renderUI();
+      });
+    });
+
+    flagBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-kao-flag');
+        state[key] = !state[key];
         renderUI();
       });
     });
