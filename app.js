@@ -5,6 +5,7 @@
     'about',
     'lore',
     'lore/scp-foundation',
+    'lore/scp-foundation/services',
     'lore/chaos-insurgency',
     'lore/classification',
     'lore/site-23',
@@ -16,6 +17,7 @@
     'about': 'La vie Full RP — О нас',
     'lore': 'Лор сервера — La vie Full RP',
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
+    'lore/scp-foundation/services': 'Службы Фонда — La vie Full RP',
     'lore/chaos-insurgency': 'Повстанцы Хаоса — La vie Full RP',
     'lore/classification': 'Правило коробки и классификация SCP — La vie Full RP',
     'lore/site-23': 'Исследовательская Зона Содержания-23 и проект Nisorios — La vie Full RP',
@@ -75,7 +77,9 @@
     });
 
     document.querySelectorAll('.nav-subtile[data-route]').forEach(sub => {
-      sub.classList.toggle('active', sub.getAttribute('data-route') === route);
+      const subRoute = sub.getAttribute('data-route');
+      sub.classList.toggle('active', subRoute === route);
+      sub.classList.toggle('has-active-child', route.startsWith(subRoute + '/'));
     });
 
     if (route.startsWith('lore/')) {

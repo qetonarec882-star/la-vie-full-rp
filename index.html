@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=15">
 </head>
 <body>
 
@@ -64,6 +64,11 @@
               <img src="./assets/lore-foundation.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
               <span class="nav-subtile-scrim" aria-hidden="true"></span>
               <span class="nav-subtile-label">SCP Foundation</span>
+            </a>
+            <a href="#lore/scp-foundation/services" class="nav-subtile is-nested" data-route="lore/scp-foundation/services">
+              <img src="./assets/archive-checkpoint.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
+              <span class="nav-subtile-scrim" aria-hidden="true"></span>
+              <span class="nav-subtile-label">↳ Службы Фонда</span>
             </a>
             <a href="#lore/chaos-insurgency" class="nav-subtile" data-route="lore/chaos-insurgency">
               <img src="./assets/lore-chaos.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
@@ -614,6 +619,7 @@
                   <li><strong>УЗИБ (Управление по архивно-информационной безопасности)</strong> — защита баз данных, контроль допусков к секретным файлам и пресечение цифровых утечек.</li>
                   <li><strong>Отдел кадрового обеспечения и вербовки</strong> — отбор, проверка и перевод специалистов из гражданских структур и спецслужб.</li>
                 </ul>
+                <a href="#lore/scp-foundation/services" class="dossier-action-link" data-route="lore/scp-foundation/services">Подробный разбор всех служб Фонда →</a>
               </div>
             </div>
           </div>
@@ -762,6 +768,333 @@
 
           <nav class="page-pager">
             <a href="#lore" class="pager-link" data-route="lore">Назад в «Лор»</a>
+            <a href="#lore/scp-foundation/services" class="pager-link" data-route="lore/scp-foundation/services">Далее: Службы Фонда</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           VIEW 2.1.1: ЛОР -> SCP FOUNDATION -> СЛУЖБЫ ФОНДА
+           ================================================================ -->
+      <div class="page-view" data-view="lore/scp-foundation/services">
+        <header class="page-banner">
+          <img src="./assets/archive-checkpoint.jpg" alt="" class="page-banner-bg" aria-hidden="true">
+          <div class="page-banner-scrim" aria-hidden="true"></div>
+          <div class="page-banner-inner">
+            <div class="breadcrumb">
+              <a href="#lore" data-route="lore">Лор</a> <span>/</span>
+              <a href="#lore/scp-foundation" data-route="lore/scp-foundation">SCP Foundation</a> <span>/</span>
+              <span>Службы Фонда</span>
+            </div>
+            <h1>Службы Фонда</h1>
+            <p class="page-lead">Подробный разбор внутренних служб и отделов, на которых держится повседневная работа комплексов Фонда и сохранение «Завесы».</p>
+          </div>
+        </header>
+
+        <div class="wrap-article prose">
+          <div class="prose-with-strip">
+            <div>
+              <h2>Как устроены внутренние службы</h2>
+              <p>
+                Мобильные оперативные группы и высшее руководство решают кризисные задачи, но каждый обычный день комплекса держится на <strong>внутренних службах Фонда</strong>. Именно они проектируют и обслуживают камеры, изучают аномалии, охраняют сектора, лечат раненых, возят грузы и зачищают следы в обычном мире.
+              </p>
+              <p>
+                Повседневную работу служб на местах координируют дирекции Зон и Участков вместе с <strong>ЛРР</strong> и <strong>ОТУР</strong> (под началом Штаба O4). В крупных межфилиальных комплексах вроде <strong>Зоны-23 (RUS-Site-23)</strong> бок о бок действует больше тридцати профильных отделов — от ядерной физики и биологии до безопасности и логистики.
+              </p>
+              <p>
+                Органы внутреннего контроля и надзора (<strong>ОВБ</strong>, <strong>СВТ</strong> и скрытый <strong>ОИО</strong>) выведены в отдельную ветвь Комитета по этике и разобраны в схеме иерархии на странице <a href="#lore/scp-foundation" data-route="lore/scp-foundation" style="text-decoration:underline;color:#ffffff;">SCP Foundation</a>.
+              </p>
+            </div>
+
+            <aside class="film-reel" aria-label="Архивная лента служб Фонда">
+              <div class="film-track">
+                <figure class="strip-frame">
+                  <img src="./assets/archive-checkpoint.jpg" alt="Пост Службы безопасности на гермошлюзе" data-zoom data-caption="Служба безопасности · Контрольно-пропускной шлюз сектора содержания">
+                  <figcaption>Служба безопасности · Пост у шлюза</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-nisorios-cleanroom.jpg" alt="Научная и медицинская чистая лаборатория" data-zoom data-caption="Научная и медицинская службы · Изолированная лаборатория испытаний">
+                  <figcaption>Научная служба · Чистая лаборатория</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-gate-b.jpg" alt="Внешние Врата и логистический въезд комплекса" data-zoom data-caption="Служба логистики и СБ · Внешние Врата и охрана периметра">
+                  <figcaption>Логистика и охрана · Внешние Врата</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/combat-mtf-perimeter.jpg" alt="Полевые специалисты на ночном периметре" data-zoom data-caption="Разведка и полевые группы · Оцепление аномального участка">
+                  <figcaption>Полевой выезд · Ночное оцепление</figcaption>
+                </figure>
+                <!-- Бесшовный повтор -->
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-checkpoint.jpg" alt="" data-zoom data-caption="Служба безопасности · Контрольно-пропускной шлюз сектора содержания">
+                  <figcaption>Служба безопасности · Пост у шлюза</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-nisorios-cleanroom.jpg" alt="" data-zoom data-caption="Научная и медицинская службы · Изолированная лаборатория испытаний">
+                  <figcaption>Научная служба · Чистая лаборатория</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-gate-b.jpg" alt="" data-zoom data-caption="Служба логистики и СБ · Внешние Врата и охрана периметра">
+                  <figcaption>Логистика и охрана · Внешние Врата</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/combat-mtf-perimeter.jpg" alt="" data-zoom data-caption="Разведка и полевые группы · Оцепление аномального участка">
+                  <figcaption>Полевой выезд · Ночное оцепление</figcaption>
+                </figure>
+              </div>
+            </aside>
+          </div>
+
+          <h2>Подробный разбор всех служб Фонда</h2>
+          <p class="section-hint">Переключай между основными службами внутри комплекса и службами разведки, информации и «Завесы» — выбирай любую службу слева, чтобы прочитать полное описание.</p>
+
+          <div data-tabs>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" class="mode-tab active" data-tab-target="svc-core">Службы внутри комплекса</button>
+              <button type="button" class="mode-tab" data-tab-target="svc-outer">Разведка, архивы и «Завеса»</button>
+            </div>
+
+            <!-- Вкладка 1: Основные службы комплекса -->
+            <div class="tab-pane active" data-tab-pane="svc-core">
+              <div class="dossier-split" data-dossier>
+                <div class="dossier-list" role="tablist">
+                  <button type="button" class="dossier-row active" data-target="svc-science" data-accent="#86b6e8" data-rgb="134, 182, 232" style="--row-accent:#86b6e8; --row-rgb:134,182,232;">
+                    <span class="dossier-symbol">НИО</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Научная служба</span><span class="dossier-row-sub">Изучение SCP, опыты и ОУС</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-sec" data-accent="#ffffff" data-rgb="255, 255, 255" style="--row-accent:#ffffff; --row-rgb:255,255,255;">
+                    <span class="dossier-symbol">СБ</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Служба безопасности</span><span class="dossier-row-sub">Охрана комплекса, КПП и сдерживание</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-med" data-accent="#46d88b" data-rgb="70, 216, 139" style="--row-accent:#46d88b; --row-rgb:70,216,139;">
+                    <span class="dossier-symbol">МЕД</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Медицинская служба</span><span class="dossier-row-sub">Лечение, психиатрия и амнезиаки</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-eng" data-accent="#ebb347" data-rgb="235, 179, 71" style="--row-accent:#ebb347; --row-rgb:235,179,71;">
+                    <span class="dossier-symbol">ИТС</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Инженерно-техническая служба</span><span class="dossier-row-sub">Постройка камер, питание и ремонт</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-log" data-accent="#d4e4f7" data-rgb="212, 228, 247" style="--row-accent:#d4e4f7; --row-rgb:212,228,247;">
+                    <span class="dossier-symbol">ЛОГ</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Служба логистики</span><span class="dossier-row-sub">Снабжение и перевозка аномалий</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-adm" data-accent="#cfcfcf" data-rgb="207, 207, 207" style="--row-accent:#cfcfcf; --row-rgb:207,207,207;">
+                    <span class="dossier-symbol">АДМ</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Административная служба</span><span class="dossier-row-sub">Управление Зонами, смены и бюджет</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                </div>
+
+                <div class="dossier-detail-wrap">
+                  <div class="dossier-panel active" data-panel="svc-science">
+                    <div class="dossier-kicker">Научно-исследовательский отдел · НИО</div>
+                    <h3>Научная служба</h3>
+                    <p>
+                      Интеллектуальный костяк Фонда, объединяющий лучших физиков, биологов, химиков, психологов и узких специалистов по аномалиям. Главная цель службы — понять, как работает каждый объект, и придумать надёжный способ держать его взаперти.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Особые условия содержания (ОУС):</strong> именно исследователи составляют, проверяют и обновляют инструкции по хранению каждого SCP.</li>
+                      <li><strong>Опыты и испытания:</strong> планируют и проводят эксперименты (в том числе с участием персонала класса D и под охраной СБ), фиксируют результаты в архивных отчётах.</li>
+                      <li><strong>Прикладные разработки:</strong> создают средства защиты от аномалий, датчики, якоря реальности и препараты, включая разные классы амнезиаков.</li>
+                    </ul>
+                    <div class="dossier-note">В Зоне-23 (RUS-Site-23) научный блок особенно велик: ключевые направления — ядерная физика, физика, эзофизика, биология и химия.</div>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-sec">
+                    <div class="dossier-kicker">Физическая охрана · СБ</div>
+                    <h3>Служба безопасности (СБ)</h3>
+                    <p>
+                      Постоянная вооружённая охрана всех Зон и Участков Фонда. СБ первой встречает любую угрозу внутри комплекса — от бунта в блоке класса D до диверсии или прорыва камеры содержания.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Режим и посты:</strong> контролирует КПП, гермошлюзы, допуски персонала и внешний периметр комплекса.</li>
+                      <li><strong>Сопровождение:</strong> конвоирует класс D к камерам испытаний, охраняет учёных во время опасных опытов и следит за соблюдением техники безопасности.</li>
+                      <li><strong>Первичное реагирование:</strong> при прорыве условий содержания или налёте Повстанцев Хаоса СБ локализует сектор, эвакуирует ключевой персонал и держит оборону до прибытия МОГ.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-med">
+                    <div class="dossier-kicker">Здоровье и карантин · МЕД</div>
+                    <h3>Медицинская служба</h3>
+                    <p>
+                      Врачи, хирурги, инфекционисты и психиатры, отвечающие за жизнь и вменяемость сотрудников. Обычной медициной их работа не ограничивается — они ежедневно сталкиваются с последствиями аномальных травм, заражений и ментального давления.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Экстренная помощь и карантин:</strong> лечат ранения после инцидентов, проводят санобработку и переводят подозрительных сотрудников в карантинный класс E.</li>
+                      <li><strong>Психиатрический надзор:</strong> проверяют устойчивость персонала, работающего с когнитивными, меметическими и тяжёлыми гуманоидными аномалиями.</li>
+                      <li><strong>Амнезиаки:</strong> рассчитывают безопасные дозировки и проводят обработку свидетелей и сотрудников после закрытых операций.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-eng">
+                    <div class="dossier-kicker">Строительство и жизнеобеспечение · ИТС</div>
+                    <h3>Инженерно-техническая служба (ИТС)</h3>
+                    <p>
+                      Инженеры, строители, энергетики и механики, которые буквально строят и держат в рабочем состоянии все комплексы Фонда. Без их работы не выдержит ни одна камера содержания.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Проектирование и возведение:</strong> строят новые Зоны, Участки и нестандартные камеры — от свинцовых бункеров и экранированных комнат до камер для объектов класса Кетер.</li>
+                      <li><strong>Инфраструктура:</strong> отвечают за реакторы и резервные генераторы, вентиляцию, системы газового подавления, электронные замки и связь.</li>
+                      <li><strong>Аварийные бригады:</strong> восстанавливают повреждённые шлюзы, питание и охлаждение прямо во время или сразу после прорыва.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-log">
+                    <div class="dossier-kicker">Снабжение и перевозки · ЛОГ</div>
+                    <h3>Служба логистики</h3>
+                    <p>
+                      Отвечает за материальное обеспечение всех объектов Фонда и безопасное перемещение грузов между ними — от еды, медикаментов и запчастей до редких и смертельно опасных аномалий.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Снабжение комплексов:</strong> организует регулярную доставку оборудования, топлива, реагентов и снаряжения (для арктической Зоны-23 это морские и воздушные коридоры).</li>
+                      <li><strong>Перевозка SCP:</strong> готовит защищённые контейнеры, маршруты прикрытия и графики этапирования объектов между Зонами под охраной СБ и МОГ.</li>
+                      <li><strong>Распределение ресурсов:</strong> ведёт учёт складов, спецтехники и финансовых потоков через сеть гражданских компаний-прикрытий.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-adm">
+                    <div class="dossier-kicker">Управление на местах · АДМ</div>
+                    <h3>Административная служба</h3>
+                    <p>
+                      Управленческий аппарат при директорах Зон и Участков (в Зоне-23 — под руководством директора Матиаса Кавали). Превращает десятки разнородных отделов в единый слаженный комплекс.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Координация отделов:</strong> согласовывает графики смен, доступ к лабораториям, распределение класса D и запросы на опыты.</li>
+                      <li><strong>Регламент и отчётность:</strong> ведёт внутренний документооборот, бюджет комплекса и регулярные доклады в Штаб O4 (ЛРР и ОТУР).</li>
+                      <li><strong>Бытовое обеспечение:</strong> отвечает за жилые блоки, столовые, хозперсонал уровня 0–1 и работу гражданского прикрытия комплекса.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Вкладка 2: Разведка, архивы и защита Завесы -->
+            <div class="tab-pane" data-tab-pane="svc-outer">
+              <div class="dossier-split" data-dossier>
+                <div class="dossier-list" role="tablist">
+                  <button type="button" class="dossier-row active" data-target="svc-intel" data-accent="#86b6e8" data-rgb="134, 182, 232" style="--row-accent:#86b6e8; --row-rgb:134,182,232;">
+                    <span class="dossier-symbol">ЦСР</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Служба разведки</span><span class="dossier-row-sub">Поиск новых SCP и слежка за врагами</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-ext" data-accent="#d4e4f7" data-rgb="212, 228, 247" style="--row-accent:#d4e4f7; --row-rgb:212,228,247;">
+                    <span class="dossier-symbol">ОВС</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Отдел внешних связей</span><span class="dossier-row-sub">Правительства, «ширмы» и ГОК</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-disinfo" data-accent="#ebb347" data-rgb="235, 179, 71" style="--row-accent:#ebb347; --row-rgb:235,179,71;">
+                    <span class="dossier-symbol">ДЕЗ</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Отдел дезинформации</span><span class="dossier-row-sub">Зачистка улик, СМИ и легенды</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-raisa" data-accent="#64b2ff" data-rgb="100, 178, 255" style="--row-accent:#64b2ff; --row-rgb:100,178,255;">
+                    <span class="dossier-symbol">УЗИБ</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">УЗИБ (Архивы и ИБ)</span><span class="dossier-row-sub">Базы данных, допуски и защита файлов</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-hr" data-accent="#46d88b" data-rgb="70, 216, 139" style="--row-accent:#46d88b; --row-rgb:70,216,139;">
+                    <span class="dossier-symbol">КАДР</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Отдел кадров и вербовки</span><span class="dossier-row-sub">Отбор персонала и набор класса D</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="svc-spec" data-accent="#b888f5" data-rgb="184, 136, 245" style="--row-accent:#b888f5; --row-rgb:184,136,245;">
+                    <span class="dossier-symbol">СПЕЦ</span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Профильные отделы</span><span class="dossier-row-sub">Ядерная физика, меметика, тауматология</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                </div>
+
+                <div class="dossier-detail-wrap">
+                  <div class="dossier-panel active" data-panel="svc-intel">
+                    <div class="dossier-kicker">Центральная служба разведки · ЦСР</div>
+                    <h3>Служба разведки</h3>
+                    <p>
+                      Глаза и уши Фонда в обычном мире. Агенты разведки работают под прикрытием в полиции, больницах, армиях, научных институтах и разведслужбах разных стран, чтобы первыми узнавать о появлении аномалий.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Первичное выявление:</strong> отслеживает странные происшествия, исчезновения и аномальные сигналы раньше гражданских властей и журналистов.</li>
+                      <li><strong>Слежка за врагами:</strong> собирает сведения о передвижениях <strong>Повстанцев Хаоса</strong>, активности других Связанных Организаций и готовящихся налётах.</li>
+                      <li><strong>Наведение полевых групп:</strong> передаёт координаты и первичные данные в ОТУР и ТУМОГ для быстрого захвата нового объекта.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-ext">
+                    <div class="dossier-kicker">Дипломатия и прикрытие · ОВС</div>
+                    <h3>Отдел внешних связей (ОВС)</h3>
+                    <p>
+                      Отвечает за любые официальные и негласные контакты Фонда с внешним миром — от переговоров с главами государств до управления сотнями подставных компаний.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Работа с правительствами:</strong> согласовывает финансирование, закрытые территории, воздушные коридоры и негласное содействие местных силовиков.</li>
+                      <li><strong>Сеть «ширм»:</strong> поддерживает гражданские фирмы-прикрытия, под вывесками которых работают Зоны, Участки и склады снабжения.</li>
+                      <li><strong>Связанные Организации:</strong> ведёт дипломатию, обмен данными или разграничение сфер влияния с организациями вроде ГОК, когда открытый конфликт невыгоден.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-disinfo">
+                    <div class="dossier-kicker">Сохранение «Завесы» · ДЕЗ</div>
+                    <h3>Отдел дезинформации</h3>
+                    <p>
+                      Служба, благодаря которой человечество по-прежнему верит в привычный и предсказуемый мир. После любого инцидента за пределами комплекса именно её сотрудники переписывают публичную картину случившегося.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Легенды прикрытия:</strong> превращает прорывы и аномалии в «утечку газа», «испытания метеозондов», «учебную тревогу» или «массовое отравление».</li>
+                      <li><strong>Контроль медиа:</strong> удаляет и подменяет фотографии, видео и записи в интернете, подключает ботов и подконтрольные СМИ для высмеивания утечек.</li>
+                      <li><strong>Зачистка на земле:</strong> работает в связке с медиками и агентами, организуя обработку свидетелей амнезиаками и изъятие вещественных улик.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-raisa">
+                    <div class="dossier-kicker">Архивно-информационная безопасность · УЗИБ</div>
+                    <h3>УЗИБ — Управление по архивно-информационной безопасности</h3>
+                    <p>
+                      Хранители всех знаний Фонда. УЗИБ следит за тем, чтобы базы данных SCP не рухнули, не были взломаны снаружи и не стали переносчиком опасных мемов внутри самих документов.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Контроль допусков:</strong> разграничивает права доступа к файлам по уровням 0–5, вводит цензуру и маркировку закрытых разделов.</li>
+                      <li><strong>Защита сетей:</strong> отражает кибератаки, ищет цифровые утечки и отслеживает аномалии, способные жить в компьютерных сетях.</li>
+                      <li><strong>Безопасность документов:</strong> проверяет отчёты на скрытые инфоугрозы и меметические агенты, внедряет меметические замки для защиты секретных файлов Совета O5.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-hr">
+                    <div class="dossier-kicker">Кадры и комплектование · КАДР</div>
+                    <h3>Отдел кадрового обеспечения и вербовки</h3>
+                    <p>
+                      Отвечает за приток свежих специалистов и пополнение штата по всему миру. Случайных людей в комплексы не берут — каждый кандидат проходит длительную негласную проверку.
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Вербовка специалистов:</strong> ищет выдающихся учёных, врачей, инженеров и военных, столкнувшихся с необъяснимым либо подходящих по складу характера и стрессоустойчивости.</li>
+                      <li><strong>Оформление легенд:</strong> при необходимости организует официальный перевод в закрытый НИИ или правдоподобную легенду о переезде за границу.</li>
+                      <li><strong>Комплектование класса D:</strong> проводит отбор и этапирование расходного контингента из исправительных учреждений по закрытым договорённостям.</li>
+                    </ul>
+                  </div>
+
+                  <div class="dossier-panel" data-panel="svc-spec">
+                    <div class="dossier-kicker">Узкие направления · 30+ отделов в Зоне-23</div>
+                    <h3>Специализированные отделы Фонда</h3>
+                    <p>
+                      В крупных многопрофильных комплексах — таких как <strong>Зона-23 (RUS-Site-23)</strong>, где действует более 30 отделов, — помимо базовых служб работают узкопрофильные научные и прикладные подразделения:
+                    </p>
+                    <ul class="dossier-bullets">
+                      <li><strong>Отдел ядерной физики и эзофизики:</strong> ведущий профиль Зоны-23 — изучение аномальных излучений, частиц, энергий и нарушений фундаментальных законов физики.</li>
+                      <li><strong>Отдел меметики и антимеметики:</strong> исследование угроз, передающихся через восприятие и память, разработка мнестиков и защитных фильтров.</li>
+                      <li><strong>Отдел тауматологии и оккультизма:</strong> систематизация и сдерживание ритуальных, магических и паранормальных явлений.</li>
+                      <li><strong>Отдел биологии, химии и криптозоологии:</strong> изучение аномальных организмов, патогенов, мутаций и неизвестных видов живых существ.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="page-pager">
+            <a href="#lore/scp-foundation" class="pager-link" data-route="lore/scp-foundation">Назад: SCP Foundation</a>
             <a href="#lore/chaos-insurgency" class="pager-link" data-route="lore/chaos-insurgency">Далее: Повстанцы Хаоса</a>
           </nav>
         </div>
@@ -1744,6 +2077,6 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="./app.js?v=14"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>
