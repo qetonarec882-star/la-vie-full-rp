@@ -267,38 +267,91 @@
   }
 
   // =========================================================================
-  // SEARCH CORPUS SYNONYM EXPANSION (e.g. WL <-> вайтлист, PK <-> пк, etc.)
+  // SEARCH CORPUS NORMALIZATION, SYNONYM EXPANSION & RUSSIAN STEMMING
   // =========================================================================
+  function normalizeSearchText(rawText) {
+    return (rawText || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/[–—]/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function hasToken(text, token) {
+    return new RegExp('(^|[^a-zа-я0-9])' + token + '([^a-zа-я0-9]|$)').test(text);
+  }
+
   function buildSearchCorpus(rawText) {
-    const text = (rawText || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const text = normalizeSearchText(rawText);
     const extras = [];
-    if (/\bwl\b/.test(text) || text.includes('вайтлист')) extras.push('вайтлист вайтлиста whitelist wl');
-    if (/\bpk\b/.test(text)) extras.push('пк пермакилл');
-    if (/\bmute\b/.test(text) || text.includes('мут')) extras.push('мут mute');
-    if (/\bgag\b/.test(text) || text.includes('гаг')) extras.push('гаг gag');
-    if (/\bwarn\b/.test(text) || text.includes('варн')) extras.push('варн warn предупреждение');
-    if (text.includes('пермабан') || text.includes('permaban')) extras.push('пермабан пермач permaban');
-    if (text.includes('demote') || text.includes('снятие роли') || text.includes('снятие с роли')) extras.push('снятие кик demote job-ban');
-    if (/\brdm\b/.test(text)) extras.push('рдм rdm');
-    if (/\bnlr\b/.test(text)) extras.push('нлр nlr');
-    if (/\bfearrp\b/.test(text)) extras.push('фиррп фир рп fearrp');
-    if (/\bmetagaming\b/.test(text) || /\bmg\b/.test(text)) extras.push('мг метагейминг mg');
-    if (/\bpowergaming\b/.test(text) || /\bpg\b/.test(text)) extras.push('пг павергейминг pg');
-    if (/\bfailrp\b/.test(text) || /\bnonrp\b/.test(text)) extras.push('фейлрп нонрп failrp nonrp');
-    if (/\bleaverp\b/.test(text)) extras.push('ливрп leaverp');
-    if (/\bpainrp\b/.test(text)) extras.push('пейнрп painrp');
+    if (hasToken(text, 'wl') || text.includes('вайтлист')) {
+      extras.push('вайтлист вайтлиста whitelist wl');
+    }
+    if (hasToken(text, 'pk') || hasToken(text, 'пк') || text.includes('пермакил')) {
+      extras.push('пк pk пермакилл');
+    }
+    if (hasToken(text, 'mute') || hasToken(text, 'мут')) {
+      extras.push('мут mute');
+    }
+    if (hasToken(text, 'gag') || hasToken(text, 'гаг')) {
+      extras.push('гаг gag');
+    }
+    if (hasToken(text, 'warn') || text.includes('варн') || text.includes('предупрежден')) {
+      extras.push('варн warn предупреждение');
+    }
+    if (text.includes('пермабан') || text.includes('permaban') || text.includes('чс проекта')) {
+      extras.push('пермабан пермач permaban чс');
+    }
+    if (text.includes('demote') || text.includes('изъятие') || text.includes('кик')) {
+      extras.push('кик demote job-ban');
+    }
+    if (hasToken(text, 'кд') || text.includes('кулдаун') || text.includes('таймер')) {
+      extras.push('кд кулдаун таймер пауза cooldown');
+    }
+    if (text.includes('бунт')) {
+      extras.push('бунт бунта бунты бунтов восстание');
+    }
+    if (text.includes('рейд')) {
+      extras.push('рейд рейда рейды рейдов штурм');
+    }
+    if (hasToken(text, 'кир') || text.includes('код изоляц') || text.includes('кодов изоляц')) {
+      extras.push('кир код коды изоляции изоляционного реагирования');
+    }
+    if (hasToken(text, 'сар') || text.includes('автоматического реагирования')) {
+      extras.push('сар автоматического реагирования день закрытых дверей предохранитель большой тостер тонущий корабль злые окулисты астма досрочная пенсия протокол 15-а');
+    }
+    if (text.includes('эзофиз')) {
+      extras.push('эзофизика эзофизики');
+    }
+    if (text.includes('патафиз') || text.includes('нарративист')) {
+      extras.push('патафизика патафизики нарративистика');
+    }
+    if (text.includes('триад')) {
+      extras.push('триада триады триаде повстанцы хаоса');
+    }
+    if (hasToken(text, 'rdm') || hasToken(text, 'рдм')) extras.push('рдм rdm');
+    if (hasToken(text, 'nlr') || hasToken(text, 'нлр')) extras.push('нлр nlr');
+    if (hasToken(text, 'fearrp') || text.includes('фиррп')) extras.push('фиррп фир рп fearrp');
+    if (hasToken(text, 'metagaming') || hasToken(text, 'mg') || hasToken(text, 'мг')) extras.push('мг метагейминг mg metagaming');
+    if (hasToken(text, 'powergaming') || hasToken(text, 'pg') || hasToken(text, 'пг')) extras.push('пг павергейминг pg powergaming');
+    if (hasToken(text, 'failrp') || hasToken(text, 'nonrp')) extras.push('фейлрп нонрп failrp nonrp');
+    if (hasToken(text, 'leaverp') || text.includes('ливрп')) extras.push('ливрп leaverp');
+    if (hasToken(text, 'painrp') || text.includes('пейнрп')) extras.push('пейнрп painrp');
+    if (hasToken(text, 'afk') || hasToken(text, 'афк')) extras.push('афк afk');
     return extras.length ? text + ' ' + extras.join(' ') : text;
   }
 
   function stemRuWord(word) {
-    if (word.length < 5 || !/^[а-яё-]+$/.test(word)) return word;
+    if (word.length < 5 || !/^[а-я-]+$/.test(word)) return word;
     const s2 = word.replace(/(ами|ями|ого|его|ому|ему|ими|ыми|ою|ею|ей|ой|ий|ый|ая|яя|ое|ее|ие|ые|ов|ев|ом|ем|ам|ям|ах|ях|ую|юю)$/, '');
     if (s2 !== word && s2.length >= 4) return s2;
     const s1 = word.replace(/[аяиыуюеоьй]$/, '');
     return s1.length >= 4 ? s1 : word;
   }
 
-  function matchesQuery(text, q) {
+  function matchesQuery(text, rawQ) {
+    const q = normalizeSearchText(rawQ);
     if (!q) return true;
     if (text.includes(q)) return true;
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -339,6 +392,7 @@
     const tabPanes = interactiveEl ? Array.from(interactiveEl.querySelectorAll('.tab-pane[data-tab-pane]')) : [];
     const flatItems = flatEl ? Array.from(flatEl.querySelectorAll('.rule-flat-item')) : [];
 
+    const rowCorpusById = new Map();
     const tabMeta = tabButtons.map(btn => {
       const paneId = btn.getAttribute('data-tab-target');
       const pane = tabPanes.find(p => p.getAttribute('data-tab-pane') === paneId) || null;
@@ -347,7 +401,9 @@
       const rowEntries = rows.map(row => {
         const targetId = row.getAttribute('data-target');
         const panel = dossier ? dossier.querySelector('.dossier-panel[data-panel="' + targetId + '"]') : null;
-        const text = buildSearchCorpus(row.textContent + ' ' + (panel ? panel.textContent : ''));
+        const rawCombined = row.textContent + ' ' + (panel ? panel.textContent : '');
+        if (targetId) rowCorpusById.set(targetId, rawCombined);
+        const text = buildSearchCorpus(rawCombined);
         return { row, panel, text };
       });
       // Strip trailing " (N)" so we can display live "(matched/total)" cleanly
@@ -355,10 +411,14 @@
       return { btn, paneId, pane, dossier, rowEntries, baseLabel, total: rowEntries.length };
     });
 
-    const flatEntries = flatItems.map(item => ({
-      item,
-      text: buildSearchCorpus(item.textContent)
-    }));
+    const flatEntries = flatItems.map(item => {
+      const ruleId = item.getAttribute('data-rule-id');
+      const linked = ruleId && rowCorpusById.has(ruleId) ? rowCorpusById.get(ruleId) : '';
+      return {
+        item,
+        text: buildSearchCorpus(item.textContent + ' ' + linked)
+      };
+    });
 
     const interactiveTotal = tabMeta.reduce((acc, t) => acc + t.total, 0);
     const flatTotal = flatEntries.length;
@@ -498,13 +558,15 @@
   });
 
   // =========================================================================
-  // MTF DIRECTORY CATEGORY FILTER (.mtf-filter-bar -> .mtf-card)
+  // MTF DIRECTORY CATEGORY FILTER (.mtf-filter-bar:not(.kir-filter-bar) -> .mtf-card)
   // =========================================================================
-  document.querySelectorAll('.mtf-filter-bar').forEach(bar => {
+  document.querySelectorAll('.mtf-filter-bar:not(.kir-filter-bar)').forEach(bar => {
     const scope = bar.closest('.page-view') || document;
+    const controls = bar.closest('.mtf-controls');
     const buttons = Array.from(bar.querySelectorAll('.mtf-filter-btn[data-mtf-filter]'));
     const cards = Array.from(scope.querySelectorAll('.mtf-card[data-mtf-cat]'));
-    const countEl = scope.querySelector('.mtf-count, #mtfCount, [data-mtf-count]');
+    const countEl = (controls && controls.querySelector('#mtfCount, [data-mtf-count], .mtf-count'))
+      || scope.querySelector('#mtfCount, [data-mtf-count]');
     if (!buttons.length || !cards.length) return;
 
     function applyMtfFilter(cat) {
@@ -541,6 +603,101 @@
 
     const initialBtn = buttons.find(b => b.classList.contains('active')) || buttons[0];
     applyMtfFilter((initialBtn.getAttribute('data-mtf-filter') || 'all').toLowerCase());
+  });
+
+  // =========================================================================
+  // KIR CODE CATEGORY FILTER (.kir-filter-bar -> .kir-card)
+  // =========================================================================
+  document.querySelectorAll('.kir-filter-bar').forEach(bar => {
+    const scope = bar.closest('.page-view') || document;
+    const controls = bar.closest('.mtf-controls');
+    const buttons = Array.from(bar.querySelectorAll('.mtf-filter-btn[data-kir-filter]'));
+    const cards = Array.from(scope.querySelectorAll('.kir-card[data-kir-cat]'));
+    const countEl = (controls && controls.querySelector('#kirCount, [data-kir-count], .mtf-count'))
+      || scope.querySelector('#kirCount, [data-kir-count]');
+    if (!buttons.length || !cards.length) return;
+
+    function applyKirFilter(cat) {
+      let shown = 0;
+      cards.forEach(card => {
+        const cats = (card.getAttribute('data-kir-cat') || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
+        const hit = cat === 'all' || cats.includes(cat);
+        card.classList.toggle('is-filtered-out', !hit);
+        card.hidden = !hit;
+        if (hit) shown++;
+      });
+      buttons.forEach(b => {
+        const isActive = (b.getAttribute('data-kir-filter') || 'all') === cat;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      if (countEl) {
+        countEl.textContent = cat === 'all'
+          ? cards.length + ' ' + pluralRu(cards.length, ['код', 'кода', 'кодов'])
+          : 'Показано: ' + shown + ' из ' + cards.length;
+      }
+      scheduleScrollProgress();
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyKirFilter((btn.getAttribute('data-kir-filter') || 'all').toLowerCase());
+      });
+    });
+
+    const initialBtn = buttons.find(b => b.classList.contains('active')) || buttons[0];
+    applyKirFilter((initialBtn.getAttribute('data-kir-filter') || 'all').toLowerCase());
+  });
+
+  // =========================================================================
+  // INTERACTIVE SITE-23 CUTAWAY EXPLORER ([data-cutaway])
+  // =========================================================================
+  document.querySelectorAll('[data-cutaway]').forEach(ws => {
+    const triggers = Array.from(ws.querySelectorAll('[data-cutaway-target]'));
+    const navButtons = Array.from(ws.querySelectorAll('.cutaway-nav-btn[data-cutaway-target]'));
+    const panels = Array.from(ws.querySelectorAll('.cutaway-panel[data-cutaway-panel]'));
+    if (!triggers.length || !panels.length) return;
+
+    function selectFloor(floorId) {
+      if (!floorId) return;
+      triggers.forEach(el => {
+        const isActive = el.getAttribute('data-cutaway-target') === floorId;
+        el.classList.toggle('active', isActive);
+        if (el.hasAttribute('aria-pressed')) {
+          el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+        if (el.hasAttribute('aria-selected')) {
+          el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+      });
+      panels.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-cutaway-panel') === floorId);
+      });
+      scheduleScrollProgress();
+    }
+
+    triggers.forEach(el => {
+      el.addEventListener('click', () => {
+        selectFloor(el.getAttribute('data-cutaway-target'));
+      });
+    });
+
+    navButtons.forEach((btn, idx) => {
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % navButtons.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + navButtons.length) % navButtons.length;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          const nextBtn = navButtons[nextIdx];
+          selectFloor(nextBtn.getAttribute('data-cutaway-target'));
+          nextBtn.focus();
+        }
+      });
+    });
+
+    const activePanel = panels.find(p => p.classList.contains('active')) || panels[0];
+    selectFloor(activePanel.getAttribute('data-cutaway-panel'));
   });
 
   // =========================================================================
