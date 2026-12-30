@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
 
@@ -73,7 +73,7 @@
             <a href="#lore/classification" class="nav-subtile" data-route="lore/classification">
               <img src="./assets/lore-classes.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
               <span class="nav-subtile-scrim" aria-hidden="true"></span>
-              <span class="nav-subtile-label">Правило коробки и классы</span>
+              <span class="nav-subtile-label">Классификация КАО</span>
             </a>
             <a href="#lore/n01-nisorios" class="nav-subtile" data-route="lore/n01-nisorios">
               <img src="./assets/lore-nisorios.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
@@ -220,8 +220,8 @@
               <img src="./assets/lore-classes.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
-                <h3>Правило коробки и классификация SCP</h3>
-                <p>Интерактивный разбор всех классов содержания (от Безопасного до Аполлиона) и шкала ACS.</p>
+                <h3>Классификация КАО и правило коробки</h3>
+                <p>Система КАО (КАОМ и КАОНМ), оценка по 5 шкалам, интерактивный конструктор и классическое «правило коробки».</p>
               </div>
             </a>
 
@@ -269,15 +269,51 @@
               </blockquote>
             </div>
 
-            <aside class="side-strip" aria-label="Архивные кадры Фонда">
-              <figure class="strip-frame">
-                <img src="./assets/combat-mtf-breach.jpg" alt="Бойцы МОГ в подземном коридоре во время прорыва" data-zoom data-caption="Архивный кадр · Оперативная группа МОГ в секторе нарушения условий содержания">
-                <figcaption>Архив МОГ · Зачистка при прорыве</figcaption>
-              </figure>
-              <figure class="strip-frame">
-                <img src="./assets/combat-mtf-perimeter.jpg" alt="Полевой периметр МОГ Бета-7 под прожекторами" data-zoom data-caption="Полевой выезд · МОГ Бета-7 («Шляпные болванчики») на ночном периметре">
-                <figcaption>Бета-7 «Шляпные болванчики» · Периметр</figcaption>
-              </figure>
+            <aside class="film-reel" aria-label="Движущаяся архивная лента кадров Фонда">
+              <div class="film-track">
+                <!-- Набор A -->
+                <figure class="strip-frame">
+                  <img src="./assets/combat-mtf-breach.jpg" alt="Бойцы МОГ в подземном коридоре во время прорыва" data-zoom data-caption="Архивный кадр · Оперативная группа МОГ в секторе нарушения условий содержания">
+                  <figcaption>Архив МОГ · Зачистка при прорыве</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/combat-mtf-perimeter.jpg" alt="Полевой периметр МОГ Бета-7 под прожекторами" data-zoom data-caption="Полевой выезд · МОГ Бета-7 («Шляпные болванчики») на ночном периметре">
+                  <figcaption>Бета-7 «Шляпные болванчики» · Периметр</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/combat-mtf-heli.jpg" alt="Ночная высадка МОГ Ню-7 с вертолёта в горах" data-zoom data-caption="Ночная переброска · МОГ Ню-7 («Удар молота») у внешнего входа в комплекс">
+                  <figcaption>Ню-7 «Удар молота» · Ночная высадка</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-gate-b.jpg" alt="Поверхностная зона и внешние Врата комплекса" data-zoom data-caption="Поверхностный контур · Охрана Врат комплекса Фонда в дождливую ночь">
+                  <figcaption>Внешние Врата · Охрана периметра</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-checkpoint.jpg" alt="Гермошлюз сектора содержания с эмблемой SCP" data-zoom data-caption="Внутренний сектор · Контрольно-пропускной шлюз тяжёлого содержания">
+                  <figcaption>Тяжёлый контур · Шлюз доступа</figcaption>
+                </figure>
+                <!-- Бесшовный повтор для бесконечной ленты -->
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/combat-mtf-breach.jpg" alt="" data-zoom data-caption="Архивный кадр · Оперативная группа МОГ в секторе нарушения условий содержания">
+                  <figcaption>Архив МОГ · Зачистка при прорыве</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/combat-mtf-perimeter.jpg" alt="" data-zoom data-caption="Полевой выезд · МОГ Бета-7 («Шляпные болванчики») на ночном периметре">
+                  <figcaption>Бета-7 «Шляпные болванчики» · Периметр</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/combat-mtf-heli.jpg" alt="" data-zoom data-caption="Ночная переброска · МОГ Ню-7 («Удар молота») у внешнего входа в комплекс">
+                  <figcaption>Ню-7 «Удар молота» · Ночная высадка</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-gate-b.jpg" alt="" data-zoom data-caption="Поверхностный контур · Охрана Врат комплекса Фонда в дождливую ночь">
+                  <figcaption>Внешние Врата · Охрана периметра</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-checkpoint.jpg" alt="" data-zoom data-caption="Внутренний сектор · Контрольно-пропускной шлюз тяжёлого содержания">
+                  <figcaption>Тяжёлый контур · Шлюз доступа</figcaption>
+                </figure>
+              </div>
             </aside>
           </div>
 
@@ -380,7 +416,7 @@
                         <span class="org-node-sub">Комитет по этике</span>
                       </button>
 
-                      <!-- Уровень 3 (правая ветвь): ОВБ и СВТ -->
+                      <!-- Уровень 3 (правая ветвь): ОВБ, СВТ и теневой ОИО -->
                       <div class="tree-children">
                         <div class="tree-branch">
                           <button type="button" class="org-node" data-target="scp-isd" data-accent="#ea6868" data-rgb="234, 104, 104" style="--node-accent:#ea6868; --node-rgb:234,104,104;" role="tab" aria-selected="false">
@@ -392,6 +428,12 @@
                           <button type="button" class="org-node" data-target="scp-svt" data-accent="#e8a45c" data-rgb="232, 164, 92" style="--node-accent:#e8a45c; --node-rgb:232,164,92;" role="tab" aria-selected="false">
                             <span class="org-node-title">СВТ</span>
                             <span class="org-node-sub">Трибунал</span>
+                          </button>
+                        </div>
+                        <div class="tree-branch">
+                          <button type="button" class="org-node shadow-node" data-target="scp-oio" data-accent="#e06e94" data-rgb="224, 110, 148" style="--node-accent:#e06e94; --node-rgb:224,110,148;" role="tab" aria-selected="false">
+                            <span class="org-node-title">ОИО</span>
+                            <span class="org-node-sub">Отрицается</span>
                           </button>
                         </div>
                       </div>
@@ -468,26 +510,30 @@
                 <div class="dossier-kicker">Подразделение Штаба O4 · Командование МОГ</div>
                 <h3>ТУМОГ — Тактическое Управление МОГ</h3>
                 <p>
-                  Специализированное командное отделение Штаба O4, напрямую управляющее <strong>Мобильными оперативными группами</strong> и координирующее все их боевые и полевые операции.
+                  Специализированное командное отделение Штаба O4, напрямую управляющее <strong>Мобильными оперативными группами</strong> и координирующее их боевые и полевые операции по всему миру.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Определяет, какая именно опергруппа выдвигается на прорыв содержания, захват новой аномалии или отражение рейда Повстанцев Хаоса.</li>
-                  <li>Отвечает за совместное взаимодействие нескольких МОГ, связь, переброску техники и тактическое обеспечение отрядов на земле.</li>
+                  <li>Распределяет оперативные группы на прорывы содержания, захваты новых аномалий и отражение рейдов Повстанцев Хаоса.</li>
+                  <li>Отвечает за взаимодействие нескольких МОГ, связь, переброску техники и тактическое обеспечение на земле.</li>
                 </ul>
-                <div class="dossier-note">Исключение из общей вертикали ТУМОГ составляет переформированная МОГ Альфа-1 («Багряная десница»), выполняющая приказы напрямую от Совета O5.</div>
+                <div class="dossier-note">
+                  <strong>Исключения вне контроля ТУМОГ:</strong> управление <strong>не контролирует</strong> автономные и сверхзакрытые опергруппы — <strong>Альфа-1 («Багряная десница»)</strong> (подчинена лично Совету O5), <strong>Омега-1 («Шуйца Закона»)</strong> (личная гвардия КПЭ), <strong>Реш-1 («Центр сознания»)</strong> (подчинена напрямую Администратору), <strong>Тау-5 («Самсара»)</strong> (киборги особых директив O5) и <strong>Альфа-9 («Последняя надежда»)</strong> (программа применения гуманоидных аномалий под особым кураторством).
+                </div>
               </div>
 
               <div class="dossier-panel" data-panel="scp-mtf">
                 <div class="dossier-kicker">Силы быстрого реагирования · Под управлением ТУМОГ</div>
                 <h3>МОГ — Мобильные оперативные группы</h3>
                 <p>
-                  Элитные сводные отряды из лучших бойцов и узких специалистов, координируемые <strong>ТУМОГ</strong> для задач, с которыми не справится обычная охрана комплексов.
+                  Элитные сводные отряды из лучших бойцов и узких специалистов. Большинство опергрупп координируется через <strong>ТУМОГ</strong>, но ряд особых подразделений выведен из-под его контроля:
                 </p>
                 <ul class="dossier-bullets">
-                  <li><strong>Альфа-1 («Багряная десница»)</strong> — личное спецподразделение Совета O5. После предательства 1948 года и ухода части бойцов в Повстанцы Хаоса отряд был полностью <strong>переформирован и подвергнут жёсткой обработке</strong> для абсолютной лояльности.</li>
-                  <li><strong>Эпсилон-11 («Девятихвостая лиса»)</strong> — зачистка и восстановление порядка в комплексах при массовых прорывах.</li>
-                  <li><strong>Бета-7 («Шляпные болванчики»)</strong> — работа в очагах биологического, химического и аномального заражения.</li>
-                  <li><strong>Ню-7 («Удар молота»)</strong> — тяжёлые боевые операции, отражение масштабных атак и ликвидация крупных прорывов.</li>
+                  <li><strong>Эпсилон-11 («Девятихвостая лиса»)</strong> — зачистка и восстановление порядка в комплексах при массовых прорывах (под ТУМОГ).</li>
+                  <li><strong>Бета-7 («Шляпные болванчики»)</strong> — работа в очагах биологического, химического и аномального заражения (под ТУМОГ).</li>
+                  <li><strong>Ню-7 («Удар молота»)</strong> — тяжёлые боевые операции и ликвидация масштабных угроз (под ТУМОГ).</li>
+                  <li><strong>Альфа-1 («Багряная десница»)</strong> — личное подразделение Совета O5 (вне ТУМОГ). После предательства 1948 года отряд был полностью <strong>переформирован и подвергнут жёсткой обработке</strong>.</li>
+                  <li><strong>Омега-1 («Шуйца Закона»)</strong> — вооружённое крыло КПЭ, независимое от O5 и ТУМОГ.</li>
+                  <li><strong>Реш-1 («Центр сознания»)</strong>, <strong>Тау-5 («Самсара»)</strong> и <strong>Альфа-9 («Последняя надежда»)</strong> — сверхзакрытые автономные отряды вне вертикали ТУМОГ.</li>
                 </ul>
               </div>
 
@@ -513,6 +559,18 @@
                   <li>Рассматривает дела, собранные следователями ОВБ — в судопроизводстве Фонда обвиняемый, как правило, защищает себя сам.</li>
                   <li>Выносит обязательные приговоры и передаёт их группе исполнения наказаний — от понижения и амнезирования до высшей меры.</li>
                 </ul>
+              </div>
+
+              <div class="dossier-panel" data-panel="scp-oio">
+                <div class="dossier-kicker">Теневое подразделение · Официально не существует</div>
+                <h3>ОИО — Отдел Идеологической Обработки</h3>
+                <p>
+                  Самая тёмная структура внутри ветви Комитета по этике. <strong>Официально КПЭ категорически отвергает существование ОИО</strong>: этого отдела нет ни в одном открытом регламенте, а любое упоминание о нём среди рядового персонала пресекается как слух.
+                </p>
+                <p>
+                  О реальной деятельности ОИО знают лишь <strong>высшие чины КПЭ, ОВБ, СВТ</strong> и узкий круг специально посвящённых лиц. Методы отдела — жёсткое психологическое давление, идеологическая перепрошивка, компромат и скрытая вербовка сотрудников — <strong>напрямую противоречат официальной гуманной позиции КПЭ</strong>.
+                </p>
+                <div class="dossier-note">Именно ОИО позволяет Комитету удерживать реальную власть в паритете с Советом O5 после 1991 года и формировать преданную Комитету сеть агентов внутри комплексов.</div>
               </div>
 
               <div class="dossier-panel" data-panel="scp-lrr">
@@ -541,15 +599,20 @@
 
               <div class="dossier-panel" data-panel="scp-services">
                 <div class="dossier-kicker">Рабочий фундамент · Зоны и Участки</div>
-                <h3>Службы Фонда</h3>
+                <h3>Внутренние службы Фонда</h3>
                 <p>
-                  Повседневный костяк всех <strong>Зон</strong> (комплексов под гражданским прикрытием) и <strong>Участков</strong> (изолированных объектов в удалённых районах), держащий на себе работу Фонда каждый день:
+                  Повседневная основа всех <strong>Зон</strong> (крупных комплексов под гражданским прикрытием) и <strong>Участков</strong> (удалённых изолированных объектов):
                 </p>
                 <ul class="dossier-bullets">
-                  <li><strong>Научная служба</strong> — изучение аномалий, постановка опытов и составление протоколов содержания.</li>
-                  <li><strong>Служба безопасности (СБ)</strong> — охрана периметра, постов, персонала и первичное сдерживание прорывов.</li>
-                  <li><strong>Медицинская и инженерная службы</strong> — лечение последствий контакта с SCP, амнезиаки, строительство камер и систем жизнеобеспечения.</li>
-                  <li><strong>Отдел внешних связей и логистика</strong> — прикрытие в СМИ, сохранение «Завесы» и снабжение комплексов.</li>
+                  <li><strong>Научная служба</strong> — изучение аномалий, постановка опытов, анализ данных и составление условий содержания.</li>
+                  <li><strong>Служба безопасности (СБ)</strong> — физическая охрана комплексов, постов, сопровождение персонала и первичное сдерживание прорывов.</li>
+                  <li><strong>Медицинская служба</strong> — лечение последствий контакта с SCP, психиатрический надзор и применение амнезиаков.</li>
+                  <li><strong>Инженерно-техническая служба</strong> — проектирование и возведение Зон, Участков, камер содержания и систем жизнеобеспечения.</li>
+                  <li><strong>Служба логистики</strong> — распределение ресурсов, финансов и приоритетная перевозка аномалий по суше, воде и воздуху.</li>
+                  <li><strong>Служба разведки</strong> — поиск новых аномалий по всему миру и отслеживание враждебных организаций (включая Повстанцев Хаоса).</li>
+                  <li><strong>Отдел внешних связей (ОВС) и Отдел дезинформации</strong> — сохранение «Завесы», легенды прикрытия, работа со СМИ и правительствами, зачистка улик.</li>
+                  <li><strong>УЗИБ (Управление по архивно-информационной безопасности)</strong> — защита баз данных, контроль допусков к секретным файлам и пресечение цифровых утечек.</li>
+                  <li><strong>Отдел кадрового обеспечения и вербовки</strong> — отбор, проверка и перевод специалистов из гражданских структур и спецслужб.</li>
                 </ul>
               </div>
             </div>
@@ -733,15 +796,42 @@
               </p>
             </div>
 
-            <aside class="side-strip" aria-label="Архивные кадры Повстанцев Хаоса">
-              <figure class="strip-frame">
-                <img src="./assets/combat-chaos-raid.jpg" alt="Штурмовая группа Повстанцев Хаоса прорывает гермодверь" data-zoom data-caption="Зафиксированный прорыв · Штурмовая группа Бета-класса в подземном шлюзе">
-                <figcaption>Зафиксированный прорыв · Бета-класс</figcaption>
-              </figure>
-              <figure class="strip-frame">
-                <img src="./assets/lore-chaos.jpg" alt="Бойцы Повстанцев Хаоса в дыму" data-zoom data-caption="Диверсионная операция · Автономная ячейка ПХ в техническом тоннеле">
-                <figcaption>Автономная ячейка · Ночной рейд</figcaption>
-              </figure>
+            <aside class="film-reel compact" aria-label="Движущаяся лента архивных кадров Повстанцев Хаоса">
+              <div class="film-track">
+                <figure class="strip-frame">
+                  <img src="./assets/combat-chaos-raid.jpg" alt="Штурмовая группа Повстанцев Хаоса прорывает гермодверь" data-zoom data-caption="Зафиксированный прорыв · Штурмовая группа Бета-класса в подземном шлюзе">
+                  <figcaption>Зафиксированный прорыв · Бета-класс</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/lore-chaos.jpg" alt="Бойцы Повстанцев Хаоса в дыму" data-zoom data-caption="Диверсионная операция · Автономная ячейка ПХ в техническом тоннеле">
+                  <figcaption>Автономная ячейка · Ночной рейд</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/combat-mtf-breach.jpg" alt="Боестолкновение в задымлённом коридоре комплекса" data-zoom data-caption="Столкновение в секторе · Подавление прорыва после диверсии ПХ">
+                  <figcaption>Бой в коридоре · Последствия саботажа</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-gate-b.jpg" alt="Внешний периметр комплекса ночью" data-zoom data-caption="Разведка подходов · Внешний периметр целевого комплекса Фонда">
+                  <figcaption>Разведка периметра · Внешние Врата</figcaption>
+                </figure>
+                <!-- Бесшовный повтор -->
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/combat-chaos-raid.jpg" alt="" data-zoom data-caption="Зафиксированный прорыв · Штурмовая группа Бета-класса в подземном шлюзе">
+                  <figcaption>Зафиксированный прорыв · Бета-класс</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/lore-chaos.jpg" alt="" data-zoom data-caption="Диверсионная операция · Автономная ячейка ПХ в техническом тоннеле">
+                  <figcaption>Автономная ячейка · Ночной рейд</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/combat-mtf-breach.jpg" alt="" data-zoom data-caption="Столкновение в секторе · Подавление прорыва после диверсии ПХ">
+                  <figcaption>Бой в коридоре · Последствия саботажа</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-gate-b.jpg" alt="" data-zoom data-caption="Разведка подходов · Внешний периметр целевого комплекса Фонда">
+                  <figcaption>Разведка периметра · Внешние Врата</figcaption>
+                </figure>
+              </div>
             </aside>
           </div>
 
@@ -894,186 +984,302 @@
       </div>
 
       <!-- ================================================================
-           VIEW 2.3: ЛОР -> ПРАВИЛО КОРОБКИ И КЛАССИФИКАЦИЯ (ИНТЕРАКТИВ)
+           VIEW 2.3: ЛОР -> КЛАССИФИКАЦИЯ КАО, ПРАВИЛО КОРОБКИ И КОНСТРУКТОР
            ================================================================ -->
       <div class="page-view" data-view="lore/classification">
         <header class="page-banner">
           <img src="./assets/lore-classes.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> <span>/</span> <span>Правило коробки и классификация</span></div>
-            <h1>Правило коробки и классификация SCP</h1>
-            <p class="page-lead">Класс объекта показывает сложность его удержания, а не то, насколько он смертелен.</p>
+            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> <span>/</span> <span>Классификация КАО и правило коробки</span></div>
+            <h1>Классификация КАО и правило коробки</h1>
+            <p class="page-lead">Собственная система классификации аномальных объектов (КАОМ и КАОНМ), оценка по пяти параметрам и интерактивный конструктор.</p>
           </div>
         </header>
 
         <div class="wrap-article prose">
           <div class="prose-with-strip">
             <div>
-              <h2>Что такое «правило коробки»</h2>
+              <h2>От «правила коробки» к системе КАО</h2>
               <p>
-                Новички часто думают, что класс SCP обозначает уровень смертоносности. На самом деле базовый класс содержания отвечает только на один вопрос: <strong>насколько сложно, дорого и ненадёжно удерживать аномалию взаперти</strong>. Чтобы это сразу запоминалось, в Фонде используют простую памятку — <strong>«правило коробки»</strong>.
+                Классическое <strong>«правило коробки»</strong> объясняет главную основу: базовый класс SCP показывает не смертоносность объекта, а <strong>сложность его удержания взаперти</strong>. Кнопка запуска ядерного удара в сейфе — «Безопасный», а дружелюбный кот, проходящий сквозь стены, — «Кетер».
+              </p>
+              <p>
+                Но для реальной работы комплексов одной «коробки» недостаточно. Поэтому в Фонде действует расширенная система <strong>КАО (Классификация Аномальных Объектов)</strong>. Она делит все аномалии по их физической природе на две ветви — <strong>КАОМ</strong> (материальные, суффикс <strong>-М</strong>) и <strong>КАОНМ</strong> (нематериальные, суффикс <strong>-НМ</strong>) — и оценивает каждый объект сразу по <strong>пяти шкалам</strong>: уровню опасности, риску побега, риску раскрытия, потенциальной полезности и сложности сдерживания.
               </p>
               <blockquote>
-                Кнопка запуска ядерного удара, запертая в сейфе, получит класс «Безопасный» — пока её не трогают, ничего не случится. А дружелюбный кот, который сам проходит сквозь бетон и убегает из любой камеры, — это «Кетер», потому что его невозможно удержать.
+                Положили в коробку и ушли — это лишь первый вопрос. Система КАО отвечает на все пять: что это, вырвется ли оно, узнает ли мир, можно ли это использовать и какую цену придётся заплатить за сдерживание.
               </blockquote>
             </div>
 
-            <aside class="side-strip" aria-label="Архивный кадр сектора содержания">
-              <figure class="strip-frame">
-                <img src="./assets/lore-classes.jpg" alt="Галерея камер содержания разных классов SCP" data-zoom data-caption="Галерея камер содержания · Световая маркировка секторов Безопасный / Евклид / Кетер">
-                <figcaption>Сектора содержания · Маркировка классов</figcaption>
-              </figure>
+            <aside class="film-reel compact" aria-label="Архивная лента камер содержания">
+              <div class="film-track">
+                <figure class="strip-frame">
+                  <img src="./assets/lore-classes.jpg" alt="Галерея камер содержания разных классов" data-zoom data-caption="Сектора содержания · Световая маркировка камер КАОМ">
+                  <figcaption>Сектора КАОМ · Маркировка камер</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-checkpoint.jpg" alt="Шлюз тяжёлого сектора содержания" data-zoom data-caption="Гермошлюз сектора содержания · Усиленный контур">
+                  <figcaption>Усиленный контур · Гермошлюз</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/nav-lore.jpg" alt="Аномальный монолит в подземной камере" data-zoom data-caption="Нестандартное содержание · Изолированный феномен КАОНМ">
+                  <figcaption>Сектор КАОНМ · Пространственный феномен</figcaption>
+                </figure>
+                <!-- Повтор -->
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/lore-classes.jpg" alt="" data-zoom data-caption="Сектора содержания · Световая маркировка камер КАОМ">
+                  <figcaption>Сектора КАОМ · Маркировка камер</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-checkpoint.jpg" alt="" data-zoom data-caption="Гермошлюз сектора содержания · Усиленный контур">
+                  <figcaption>Усиленный контур · Гермошлюз</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/nav-lore.jpg" alt="" data-zoom data-caption="Нестандартное содержание · Изолированный феномен КАОНМ">
+                  <figcaption>Сектор КАОНМ · Пространственный феномен</figcaption>
+                </figure>
+              </div>
             </aside>
           </div>
 
-          <h2>Классы содержания SCP</h2>
-          <p class="section-hint">Нажми на любой класс слева — справа появится его формула по «правилу коробки», суть и пример.</p>
+          <h2>Ветви системы КАО: КАОМ и КАОНМ</h2>
+          <p class="section-hint">Переключай между материальными (КАОМ) и нематериальными (КАОНМ) аномалиями и выбирай любой класс слева.</p>
 
-          <div class="dossier-split" data-dossier>
-            <div class="dossier-list" role="tablist">
-              <button type="button" class="dossier-row active" data-target="cls-safe" data-accent="#46d88b" data-rgb="70, 216, 139" style="--row-accent:#46d88b; --row-rgb:70,216,139;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Безопасный</span><span class="dossier-row-sub">Safe · базовый класс</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
-              <button type="button" class="dossier-row" data-target="cls-euclid" data-accent="#ebb347" data-rgb="235, 179, 71" style="--row-accent:#ebb347; --row-rgb:235,179,71;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Евклид</span><span class="dossier-row-sub">Euclid · базовый класс</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
-              <button type="button" class="dossier-row" data-target="cls-keter" data-accent="#ea5555" data-rgb="234, 85, 85" style="--row-accent:#ea5555; --row-rgb:234,85,85;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Кетер</span><span class="dossier-row-sub">Keter · базовый класс</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
-              <button type="button" class="dossier-row" data-target="cls-thaumiel" data-accent="#64b2ff" data-rgb="100, 178, 255" style="--row-accent:#64b2ff; --row-rgb:100,178,255;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Таумиэль</span><span class="dossier-row-sub">Thaumiel · особый класс</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
-              <button type="button" class="dossier-row" data-target="cls-archon" data-accent="#b888f5" data-rgb="184, 136, 245" style="--row-accent:#b888f5; --row-rgb:184,136,245;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Архонт</span><span class="dossier-row-sub">Archon · особый класс</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
-              <button type="button" class="dossier-row" data-target="cls-apollyon" data-accent="#ff3355" data-rgb="255, 51, 85" style="--row-accent:#ff3355; --row-rgb:255,51,85;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Аполлион</span><span class="dossier-row-sub">Apollyon · особый класс</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
-              <button type="button" class="dossier-row" data-target="cls-neutral" data-accent="#a6a6a6" data-rgb="166, 166, 166" style="--row-accent:#a6a6a6; --row-rgb:166,166,166;">
-                <span class="dossier-dot"></span>
-                <span class="dossier-row-meta"><span class="dossier-row-name">Нейтрализованный / Обоснованный</span><span class="dossier-row-sub">Neutralized / Explained</span></span>
-                <span class="dossier-arrow">›</span>
-              </button>
+          <div data-tabs>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" class="mode-tab active" data-tab-target="kao-mat">КАОМ · Материальные (-М)</button>
+              <button type="button" class="mode-tab" data-tab-target="kao-nonmat">КАОНМ · Нематериальные (-НМ)</button>
             </div>
 
-            <div class="dossier-detail-wrap">
-              <div class="dossier-panel active" data-panel="cls-safe">
-                <div class="dossier-kicker">Основной класс · Safe</div>
-                <h3>Безопасный (Safe)</h3>
-                <p><strong>Правило коробки:</strong> если положить объект в коробку, закрыть её и уйти — ничего плохого не случится.</p>
-                <p>Аномалия хорошо изучена и полностью предсказуема, либо не проявляет свойств без осознанной активации. При этом сам предмет всё равно может быть смертельно опасен при неправильном обращении.</p>
-                <div class="dossier-note">Каноничный пример: дружелюбный SCP-999 или аномальные артефакты, спокойно лежащие в закрытой ячейке хранения.</div>
-              </div>
+            <!-- КАОМ -->
+            <div class="tab-pane active" data-tab-pane="kao-mat">
+              <div class="dossier-split" data-dossier>
+                <div class="dossier-list" role="tablist">
+                  <button type="button" class="dossier-row active" data-target="kaom-safe" data-accent="#46d88b" data-rgb="70, 216, 139" style="--row-accent:#46d88b; --row-rgb:70,216,139;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Safe-М</span><span class="dossier-row-sub">Безопасный материальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaom-euclid" data-accent="#ebb347" data-rgb="235, 179, 71" style="--row-accent:#ebb347; --row-rgb:235,179,71;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Euclid-М</span><span class="dossier-row-sub">Евклид материальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaom-keter" data-accent="#ea5555" data-rgb="234, 85, 85" style="--row-accent:#ea5555; --row-rgb:234,85,85;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Keter-М</span><span class="dossier-row-sub">Кетер материальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaom-thaumiel" data-accent="#64b2ff" data-rgb="100, 178, 255" style="--row-accent:#64b2ff; --row-rgb:100,178,255;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Thaumiel-М</span><span class="dossier-row-sub">Таумиэль материальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaom-apollyon" data-accent="#ff3355" data-rgb="255, 51, 85" style="--row-accent:#ff3355; --row-rgb:255,51,85;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Apollyon-М</span><span class="dossier-row-sub">Аполлион материальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                </div>
 
-              <div class="dossier-panel" data-panel="cls-euclid">
-                <div class="dossier-kicker">Основной класс · Euclid</div>
-                <h3>Евклид (Euclid)</h3>
-                <p><strong>Правило коробки:</strong> если положить объект в коробку и уйти — заранее неизвестно, что именно случится.</p>
-                <p>Сюда автоматически попадает большинство живых, разумных и автономных существ, а также объекты, чьи свойства изучены не до конца и требуют регулярного надзора и специальных процедур.</p>
-                <div class="dossier-note">Каноничный пример: SCP-173 или SCP-049 — их можно удерживать, но малейший сбой протокола приводит к жертвам.</div>
-              </div>
-
-              <div class="dossier-panel" data-panel="cls-keter">
-                <div class="dossier-kicker">Основной класс · Keter</div>
-                <h3>Кетер (Keter)</h3>
-                <p><strong>Правило коробки:</strong> если положить объект в коробку и уйти — он легко её проломит, обойдёт или уничтожит.</p>
-                <p>Самые трудные и затратные в содержании аномалии. Их сдерживание требует сложных инженерных систем, больших ресурсов и постоянного внимания, но риск прорыва остаётся всегда.</p>
-                <div class="dossier-note">Каноничный пример: SCP-682 или SCP-106, способный проходить сквозь твёрдые перегородки.</div>
-              </div>
-
-              <div class="dossier-panel" data-panel="cls-thaumiel">
-                <div class="dossier-kicker">Особый класс · Thaumiel</div>
-                <h3>Таумиэль (Thaumiel)</h3>
-                <p><strong>Правило коробки:</strong> объект сам и есть коробка.</p>
-                <p>Сверхсекретные аномалии или механизмы, которые сам Фонд использует для сдерживания других SCP либо как крайнюю страховку для спасения человечества при глобальной катастрофе.</p>
-                <div class="dossier-note">О существовании таких объектов обычно знают лишь Совет O5 и узкий круг допущенных кураторов.</div>
-              </div>
-
-              <div class="dossier-panel" data-panel="cls-archon">
-                <div class="dossier-kicker">Особый класс · Archon</div>
-                <h3>Архонт (Archon)</h3>
-                <p><strong>Правило коробки:</strong> объект технически можно положить в коробку, но Фонд сознательно этого не делает.</p>
-                <p>Попытка изолировать такую аномалию принесёт миру или самой ткани реальности намного больше вреда, чем её свободное существование под скрытым наблюдением.</p>
-              </div>
-
-              <div class="dossier-panel" data-panel="cls-apollyon">
-                <div class="dossier-kicker">Особый класс · Apollyon</div>
-                <h3>Аполлион (Apollyon)</h3>
-                <p><strong>Правило коробки:</strong> объект невозможно поместить в коробку, и он вот-вот уничтожит мир.</p>
-                <p>Сдерживание принципиально невозможно или уже необратимо провалено. Всё, что остаётся Фонду, — отсрочить финал и искать крайние способы спасти цивилизацию.</p>
-              </div>
-
-              <div class="dossier-panel" data-panel="cls-neutral">
-                <div class="dossier-kicker">Архивные категории · Neutralized / Explained</div>
-                <h3>Нейтрализованный и Обоснованный</h3>
-                <p><strong>Нейтрализованный (Neutralized):</strong> объект погиб, был уничтожен или полностью утратил аномальные свойства — коробка больше не нужна.</p>
-                <p><strong>Обоснованный (Explained):</strong> наука шагнула вперёд, и явление получило строгое естественное объяснение, перестав быть аномалией.</p>
+                <div class="dossier-detail-wrap">
+                  <div class="dossier-panel active" data-panel="kaom-safe">
+                    <div class="dossier-kicker">КАОМ · Физический объект</div>
+                    <h3>Safe-М (Безопасный материальный)</h3>
+                    <p><strong>Правило коробки:</strong> заперли предмет в ячейке и ушли — ничего не произойдёт.</p>
+                    <p>Материальные артефакты, механизмы и существа с полностью изученным и стабильным поведением. Не пытаются вырваться, хотя при активации всё равно могут быть смертельны (пример: SCP-999 или аномальное оружие в сейфе).</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaom-euclid">
+                    <div class="dossier-kicker">КАОМ · Физический объект</div>
+                    <h3>Euclid-М (Евклид материальный)</h3>
+                    <p><strong>Правило коробки:</strong> оставили в камере и ушли — исход заранее непредсказуем.</p>
+                    <p>Большинство живых, разумных и автономных материальных существ, которым требуются охрана, камеры наблюдения и строгий протокол входа (примеры: SCP-173, SCP-049).</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaom-keter">
+                    <div class="dossier-kicker">КАОМ · Физический объект</div>
+                    <h3>Keter-М (Кетер материальный)</h3>
+                    <p><strong>Правило коробки:</strong> проломит коробку, пройдёт сквозь стены или уничтожит контур.</p>
+                    <p>Наиболее тяжёлые в удержании физические аномалии с высоким риском побега, требующие сложной инженерии и постоянной готовности ТУМОГ и МОГ (примеры: SCP-682, SCP-106).</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaom-thaumiel">
+                    <div class="dossier-kicker">КАОМ · Стратегический ресурс</div>
+                    <h3>Thaumiel-М (Таумиэль материальный)</h3>
+                    <p><strong>Правило коробки:</strong> сам объект служит «коробкой» или щитом для Фонда.</p>
+                    <p>Засекреченные физические механизмы, артефакты и установки высокой полезности, используемые для удержания других SCP или спасения человечества.</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaom-apollyon">
+                    <div class="dossier-kicker">КАОМ · Неудержимая угроза</div>
+                    <h3>Apollyon-М (Аполлион материальный)</h3>
+                    <p><strong>Правило коробки:</strong> не помещается ни в одну коробку и грозит гибелью мира.</p>
+                    <p>Колоссальные или неуничтожимые материальные сущности, чьё сдерживание принципиально невозможно — Фонд способен лишь замедлять катастрофу.</p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <h2>Шкала нарушения ACS (Система классификации аномалий)</h2>
-          <p class="section-hint">Кроме класса содержания в системе ACS отдельно оценивают масштаб угрозы для «Завесы» — кликни по любой ступени шкалы.</p>
+            <!-- КАОНМ -->
+            <div class="tab-pane" data-tab-pane="kao-nonmat">
+              <div class="dossier-split" data-dossier>
+                <div class="dossier-list" role="tablist">
+                  <button type="button" class="dossier-row active" data-target="kaonm-safe" data-accent="#46d88b" data-rgb="70, 216, 139" style="--row-accent:#46d88b; --row-rgb:70,216,139;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Safe-НМ</span><span class="dossier-row-sub">Безопасный нематериальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaonm-euclid" data-accent="#ebb347" data-rgb="235, 179, 71" style="--row-accent:#ebb347; --row-rgb:235,179,71;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Euclid-НМ</span><span class="dossier-row-sub">Евклид нематериальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaonm-keter" data-accent="#ea5555" data-rgb="234, 85, 85" style="--row-accent:#ea5555; --row-rgb:234,85,85;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Keter-НМ</span><span class="dossier-row-sub">Кетер нематериальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaonm-archon" data-accent="#b888f5" data-rgb="184, 136, 245" style="--row-accent:#b888f5; --row-rgb:184,136,245;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Archon-НМ</span><span class="dossier-row-sub">Архонт нематериальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                  <button type="button" class="dossier-row" data-target="kaonm-apollyon" data-accent="#ff3355" data-rgb="255, 51, 85" style="--row-accent:#ff3355; --row-rgb:255,51,85;">
+                    <span class="dossier-dot"></span>
+                    <span class="dossier-row-meta"><span class="dossier-row-name">Apollyon-НМ</span><span class="dossier-row-sub">Аполлион нематериальный</span></span>
+                    <span class="dossier-arrow">›</span>
+                  </button>
+                </div>
 
-          <div data-acs>
-            <div class="acs-bar" role="tablist">
-              <button type="button" class="acs-step active" data-acs-target="acs-dark" style="--step-color:#a8a8a8; --step-rgb:168,168,168;">
-                <span class="acs-step-ru">Тёмный</span>
-                <span class="acs-step-en">Dark</span>
-              </button>
-              <button type="button" class="acs-step" data-acs-target="acs-vlam" style="--step-color:#46d88b; --step-rgb:70,216,139;">
-                <span class="acs-step-ru">Влам</span>
-                <span class="acs-step-en">Vlam</span>
-              </button>
-              <button type="button" class="acs-step" data-acs-target="acs-keneq" style="--step-color:#ebb347; --step-rgb:235,179,71;">
-                <span class="acs-step-ru">Кенек</span>
-                <span class="acs-step-en">Keneq</span>
-              </button>
-              <button type="button" class="acs-step" data-acs-target="acs-ekhi" style="--step-color:#ea7b3e; --step-rgb:234,123,62;">
-                <span class="acs-step-ru">Экхи</span>
-                <span class="acs-step-en">Ekhi</span>
-              </button>
-              <button type="button" class="acs-step" data-acs-target="acs-amida" style="--step-color:#ea5555; --step-rgb:234,85,85;">
-                <span class="acs-step-ru">Амита</span>
-                <span class="acs-step-en">Amida</span>
-              </button>
-            </div>
-            <div class="acs-readout">
-              <div class="acs-panel active" data-acs-panel="acs-dark">
-                <p><strong>Тёмный (Dark):</strong> последствия почти не выйдут за пределы камеры или самого объекта; обычные люди и «Завеса» никак не затронуты.</p>
-              </div>
-              <div class="acs-panel" data-acs-panel="acs-vlam">
-                <p><strong>Влам (Vlam):</strong> низкая угроза населению — зона воздействия ограничивается локальным участком или небольшим посёлком, легко зачищается амнезиаками.</p>
-              </div>
-              <div class="acs-panel" data-acs-panel="acs-keneq">
-                <p><strong>Кенек (Keneq):</strong> средняя угроза — при прорыве аномалия способна задеть целый район или крупный город.</p>
-              </div>
-              <div class="acs-panel" data-acs-panel="acs-ekhi">
-                <p><strong>Экхи (Ekhi):</strong> высокая угроза — последствия охватывают мегаполисы, крупные регионы или целые государства, скрыть инцидент крайне тяжело.</p>
-              </div>
-              <div class="acs-panel" data-acs-panel="acs-amida">
-                <p><strong>Амита (Amida):</strong> глобальный масштаб — воздействие охватывает всё население Земли и ставит под угрозу само существование «Завесы» и человечества.</p>
+                <div class="dossier-detail-wrap">
+                  <div class="dossier-panel active" data-panel="kaonm-safe">
+                    <div class="dossier-kicker">КАОНМ · Нематериальный феномен</div>
+                    <h3>Safe-НМ (Безопасный нематериальный)</h3>
+                    <p>Нематериальные аномалии без физического тела — радиосигналы, закрытые инфоугрозы, стабильные временные петли или формулы, которые не распространяются сами, пока носитель изолирован под контролем УЗИБ.</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaonm-euclid">
+                    <div class="dossier-kicker">КАОНМ · Нематериальный феномен</div>
+                    <h3>Euclid-НМ (Евклид нематериальный)</h3>
+                    <p>Недостаточно изученные когнитивные и ментальные аномалии, блуждающие пространственные искажения или призрачные сущности, требующие экранирования, фильтров восприятия и регулярного контроля психики.</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaonm-keter">
+                    <div class="dossier-kicker">КАОНМ · Нематериальный феномен</div>
+                    <h3>Keter-НМ (Кетер нематериальный)</h3>
+                    <p>Самораспространяющиеся мемы, антимемы, цифровые вирусы реальности и агрессивные пространственные разломы, способные мгновенно прорвать «Завесу» через сети связи или сознание людей.</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaonm-archon">
+                    <div class="dossier-kicker">КАОНМ · Нетронутый феномен</div>
+                    <h3>Archon-НМ (Архонт нематериальный)</h3>
+                    <p>Нематериальные явления, которые технически можно подавить, но Фонд сознательно оставляет их нетронутыми — попытка «выключить» такой феномен разрушит привычные законы мира сильнее, чем сам объект.</p>
+                  </div>
+                  <div class="dossier-panel" data-panel="kaonm-apollyon">
+                    <div class="dossier-kicker">КАОНМ · Глобальный коллапс</div>
+                    <h3>Apollyon-НМ (Аполлион нематериальный)</h3>
+                    <p>Необратимые информационные, временные или реальностные катастрофы, против которых бессильны любые щиты и амнезиаки.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="prose-narrow">
-            <p>
-              Отдельно в ACS указывают <strong>класс риска</strong> — он показывает прямую опасность при контакте для одного человека (от <em>Замечания</em> и <em>Предупреждения</em> до <em>Опасности</em> и <em>Критического</em> уровня).
-            </p>
+          <h2>Интерактивный конструктор КАО</h2>
+          <p class="section-hint">Выбери тип аномалии и выставь оценки по 5 шкалам (или нажми готовый пример), чтобы увидеть, как система КАО автоматически присваивает класс, шифр и протокол реагирования.</p>
+
+          <div class="kao-builder" data-kao-builder>
+            <div class="kao-topbar">
+              <div class="mode-tabs" style="margin:0;" role="tablist">
+                <button type="button" class="mode-tab active" data-kao-mode="M">КАОМ · Материальный (-М)</button>
+                <button type="button" class="mode-tab" data-kao-mode="NM">КАОНМ · Нематериальный (-НМ)</button>
+              </div>
+              <div class="kao-presets">
+                <span class="kao-preset-label">Примеры:</span>
+                <button type="button" class="kao-preset-btn" data-kao-preset="scp173">SCP-173</button>
+                <button type="button" class="kao-preset-btn" data-kao-preset="scp999">SCP-999</button>
+                <button type="button" class="kao-preset-btn" data-kao-preset="infohaz">Меметический вирус</button>
+                <button type="button" class="kao-preset-btn" data-kao-preset="thaumiel">Таумиэль</button>
+                <button type="button" class="kao-preset-btn" data-kao-preset="apollyon">Аполлион</button>
+              </div>
+            </div>
+
+            <div class="kao-body">
+              <div class="kao-controls">
+                <div class="kao-scale-row" data-kao-scale="danger">
+                  <div class="kao-scale-head">
+                    <span class="kao-scale-name">Уровень опасности</span>
+                    <span class="kao-scale-val">4 · Смертельный</span>
+                  </div>
+                  <div class="kao-segments">
+                    <button type="button" class="kao-seg" data-val="1">1</button>
+                    <button type="button" class="kao-seg" data-val="2">2</button>
+                    <button type="button" class="kao-seg" data-val="3">3</button>
+                    <button type="button" class="kao-seg" data-val="4">4</button>
+                    <button type="button" class="kao-seg" data-val="5">5</button>
+                  </div>
+                </div>
+
+                <div class="kao-scale-row" data-kao-scale="escape">
+                  <div class="kao-scale-head">
+                    <span class="kao-scale-name">Риск побега</span>
+                    <span class="kao-scale-val">3 · Средний</span>
+                  </div>
+                  <div class="kao-segments">
+                    <button type="button" class="kao-seg" data-val="1">1</button>
+                    <button type="button" class="kao-seg" data-val="2">2</button>
+                    <button type="button" class="kao-seg" data-val="3">3</button>
+                    <button type="button" class="kao-seg" data-val="4">4</button>
+                    <button type="button" class="kao-seg" data-val="5">5</button>
+                  </div>
+                </div>
+
+                <div class="kao-scale-row" data-kao-scale="expose">
+                  <div class="kao-scale-head">
+                    <span class="kao-scale-name">Риск раскрытия</span>
+                    <span class="kao-scale-val">2 · Секторный</span>
+                  </div>
+                  <div class="kao-segments">
+                    <button type="button" class="kao-seg" data-val="1">1</button>
+                    <button type="button" class="kao-seg" data-val="2">2</button>
+                    <button type="button" class="kao-seg" data-val="3">3</button>
+                    <button type="button" class="kao-seg" data-val="4">4</button>
+                    <button type="button" class="kao-seg" data-val="5">5</button>
+                  </div>
+                </div>
+
+                <div class="kao-scale-row" data-kao-scale="utility">
+                  <div class="kao-scale-head">
+                    <span class="kao-scale-name">Потенциальная полезность</span>
+                    <span class="kao-scale-val">1 · Отсутствует</span>
+                  </div>
+                  <div class="kao-segments">
+                    <button type="button" class="kao-seg" data-val="1">1</button>
+                    <button type="button" class="kao-seg" data-val="2">2</button>
+                    <button type="button" class="kao-seg" data-val="3">3</button>
+                    <button type="button" class="kao-seg" data-val="4">4</button>
+                    <button type="button" class="kao-seg" data-val="5">5</button>
+                  </div>
+                </div>
+
+                <div class="kao-scale-row" data-kao-scale="contain">
+                  <div class="kao-scale-head">
+                    <span class="kao-scale-name">Сложность сдерживания</span>
+                    <span class="kao-scale-val">3 · Усиленный контур</span>
+                  </div>
+                  <div class="kao-segments">
+                    <button type="button" class="kao-seg" data-val="1">1</button>
+                    <button type="button" class="kao-seg" data-val="2">2</button>
+                    <button type="button" class="kao-seg" data-val="3">3</button>
+                    <button type="button" class="kao-seg" data-val="4">4</button>
+                    <button type="button" class="kao-seg" data-val="5">5</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kao-result">
+                <div class="kao-result-kicker" data-kao-kicker>КАОМ · Евклид (Материальный)</div>
+                <div class="kao-result-class" data-kao-class>Euclid-М</div>
+                <div class="kao-result-code" data-kao-code>КАОМ · EUCLID-М · [О4 / П3 / Р2 / Ц1 / С3]</div>
+                <p class="kao-result-summary" data-kao-summary></p>
+                <div class="kao-result-directives" data-kao-directives></div>
+              </div>
+            </div>
           </div>
 
           <nav class="page-pager">
@@ -1112,161 +1318,187 @@
               </blockquote>
             </div>
 
-            <aside class="side-strip" aria-label="Архивные кадры Учреждения N-01">
-              <figure class="strip-frame">
-                <img src="./assets/archive-n01-biolab.jpg" alt="Закрытая биогенетическая капсула в Учреждении N-01" data-zoom data-caption="Учреждение N-01 · Закрытый контур наблюдения за биогенетической капсулой">
-                <figcaption>Контур N-01 · Наблюдение за капсулой</figcaption>
-              </figure>
-              <figure class="strip-frame">
-                <img src="./assets/lore-nisorios.jpg" alt="Биогенетическая установка проекта Nisorios" data-zoom data-caption="Проект «Nisorios» · Глубинный зал основной установки">
-                <figcaption>Механизм «Nisorios» · Нижний ярус</figcaption>
-              </figure>
+            <aside class="film-reel compact" aria-label="Движущаяся архивная лента Учреждения N-01">
+              <div class="film-track">
+                <figure class="strip-frame">
+                  <img src="./assets/archive-n01-biolab.jpg" alt="Закрытая биогенетическая капсула в Учреждении N-01" data-zoom data-caption="Учреждение N-01 · Закрытый контур наблюдения за биогенетической капсулой">
+                  <figcaption>Контур N-01 · Наблюдение за капсулой</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-nisorios-cleanroom.jpg" alt="Чистая биолаборатория сборки Nisorios" data-zoom data-caption="Сектор испытаний · Чистая камера проекта «Nisorios»">
+                  <figcaption>Сектор испытаний · Камера Nisorios</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/lore-nisorios.jpg" alt="Биогенетическая установка проекта Nisorios" data-zoom data-caption="Проект «Nisorios» · Глубинный зал основной установки">
+                  <figcaption>Механизм «Nisorios» · Нижний ярус</figcaption>
+                </figure>
+                <figure class="strip-frame">
+                  <img src="./assets/archive-checkpoint.jpg" alt="Шлюз изолированного доступа в N-01" data-zoom data-caption="Изолированный контур · Пропускной шлюз особой научной группы">
+                  <figcaption>Изолированный контур · Шлюз N-01</figcaption>
+                </figure>
+                <!-- Бесшовный повтор -->
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-n01-biolab.jpg" alt="" data-zoom data-caption="Учреждение N-01 · Закрытый контур наблюдения за биогенетической капсулой">
+                  <figcaption>Контур N-01 · Наблюдение за капсулой</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-nisorios-cleanroom.jpg" alt="" data-zoom data-caption="Сектор испытаний · Чистая камера проекта «Nisorios»">
+                  <figcaption>Сектор испытаний · Камера Nisorios</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/lore-nisorios.jpg" alt="" data-zoom data-caption="Проект «Nisorios» · Глубинный зал основной установки">
+                  <figcaption>Механизм «Nisorios» · Нижний ярус</figcaption>
+                </figure>
+                <figure class="strip-frame" aria-hidden="true">
+                  <img src="./assets/archive-checkpoint.jpg" alt="" data-zoom data-caption="Изолированный контур · Пропускной шлюз особой научной группы">
+                  <figcaption>Изолированный контур · Шлюз N-01</figcaption>
+                </figure>
+              </div>
             </aside>
           </div>
 
-          <h2>Хроника запуска проекта «Nisorios»</h2>
-          <p class="section-hint">Переключай этапы на линии времени ниже или листай материалы дела кнопками под сводкой.</p>
+          <h2>История проекта «Nisorios»</h2>
+          <p class="section-hint">Листай главы истории ниже — от первого предложения DIRA до закрытой работы особой научной группы в N-01.</p>
 
-          <div class="nisorios-chronicle" data-chronicle>
-            <div class="chronicle-rail" role="tablist">
-              <div class="chronicle-progress" aria-hidden="true"></div>
-
-              <button type="button" class="chronicle-step active" data-step-idx="0" data-accent="#6eb8ff" data-rgb="110, 184, 255" style="--step-accent:#6eb8ff; --step-rgb:110,184,255;" role="tab" aria-selected="true">
-                <span class="chronicle-orb">I</span>
-                <span class="chronicle-step-title">Инициатива</span>
-                <span class="chronicle-step-tag">DIRA → Совет O5</span>
+          <div class="nisorios-story" data-story>
+            <div class="story-tabs" role="tablist">
+              <button type="button" class="story-tab active" data-story-idx="0" style="--st-accent:#6eb8ff; --st-rgb:110,184,255;" role="tab" aria-selected="true">
+                <span class="story-tab-num">Глава I</span>
+                <span class="story-tab-name">Инициатива DIRA</span>
               </button>
-
-              <button type="button" class="chronicle-step" data-step-idx="1" data-accent="#ea5555" data-rgb="234, 85, 85" style="--step-accent:#ea5555; --step-rgb:234,85,85;" role="tab" aria-selected="false">
-                <span class="chronicle-orb">II</span>
-                <span class="chronicle-step-title">Протест КПЭ</span>
-                <span class="chronicle-step-tag">Попытка вето</span>
+              <button type="button" class="story-tab" data-story-idx="1" style="--st-accent:#ea5555; --st-rgb:234,85,85;" role="tab" aria-selected="false">
+                <span class="story-tab-num">Глава II</span>
+                <span class="story-tab-name">Ярость КПЭ</span>
               </button>
-
-              <button type="button" class="chronicle-step" data-step-idx="2" data-accent="#ffffff" data-rgb="255, 255, 255" style="--step-accent:#ffffff; --step-rgb:255,255,255;" role="tab" aria-selected="false">
-                <span class="chronicle-orb">III</span>
-                <span class="chronicle-step-title">Вердикт O5</span>
-                <span class="chronicle-step-tag">Старт в N-01</span>
+              <button type="button" class="story-tab" data-story-idx="2" style="--st-accent:#ffffff; --st-rgb:255,255,255;" role="tab" aria-selected="false">
+                <span class="story-tab-num">Глава III</span>
+                <span class="story-tab-name">Старт в N-01</span>
               </button>
-
-              <button type="button" class="chronicle-step" data-step-idx="3" data-accent="#6eb8ff" data-rgb="110, 184, 255" style="--step-accent:#6eb8ff; --step-rgb:110,184,255;" role="tab" aria-selected="false">
-                <span class="chronicle-orb">IV</span>
-                <span class="chronicle-step-title">Особая группа</span>
-                <span class="chronicle-step-tag">Отбор лояльных</span>
+              <button type="button" class="story-tab" data-story-idx="3" style="--st-accent:#6eb8ff; --st-rgb:110,184,255;" role="tab" aria-selected="false">
+                <span class="story-tab-num">Глава IV</span>
+                <span class="story-tab-name">Особая группа</span>
               </button>
-
-              <button type="button" class="chronicle-step" data-step-idx="4" data-accent="#46d88b" data-rgb="70, 216, 139" style="--step-accent:#46d88b; --step-rgb:70,216,139;" role="tab" aria-selected="false">
-                <span class="chronicle-orb">V</span>
-                <span class="chronicle-step-title">Контур угроз</span>
-                <span class="chronicle-step-tag">Охота ПХ</span>
+              <button type="button" class="story-tab" data-story-idx="4" style="--st-accent:#46d88b; --st-rgb:70,216,139;" role="tab" aria-selected="false">
+                <span class="story-tab-num">Глава V</span>
+                <span class="story-tab-name">Тень Повстанцев</span>
               </button>
             </div>
 
-            <div class="chronicle-brief">
-              <!-- Этап 1 -->
-              <div class="chronicle-pane active" data-pane-idx="0">
-                <div class="chronicle-main">
-                  <div class="dossier-kicker" style="color:#6eb8ff;">Этап I · Предложение на столе Смотрителей</div>
-                  <h3>Инициатива DIRA перед Советом O5</h3>
+            <div class="story-stage">
+              <!-- Глава I -->
+              <article class="story-chapter active" data-chapter-idx="0">
+                <div class="story-visual">
+                  <img src="./assets/about-lore.jpg" alt="Чертежи и архивные папки DIRA" data-zoom data-caption="Первичные расчёты и проектная папка DIRA перед слушанием Совета O5">
+                  <div class="story-visual-fade" aria-hidden="true"></div>
+                  <div class="story-visual-cap">Архивный зал · Первые расчёты DIRA</div>
+                </div>
+                <div class="story-copy">
+                  <h3>Предложение, от которого пошёл холод по коже</h3>
                   <p>
-                    С проектом механизма «Nisorios» напрямую к <strong>Совету O5</strong> вышло закрытое управление <strong>DIRA</strong>. Их расчёты были безжалостны: число непредсказуемых аномалий растёт быстрее, чем возможности классического содержания, а межвселенские переходы МСФ слишком рискованны для спасения отдельного мира.
+                    Всё началось с закрытого доклада, который управление <strong>DIRA</strong> положило прямо на стол <strong>Совету O5</strong>. В нём не было красивых слов — только сухие графики: число непредсказуемых аномалий растёт быстрее возможностей обороны, а обращаться за помощью к межвселенскому контуру МСФ слишком опасно.
                   </p>
                   <p>
-                    DIRA предложила подготовить страховку заранее — создать установку направленной геномодификации, способную формировать людей нового типа, устойчивых к экстремальным и аномальным факторам, чтобы в критический час они смогли спасти человечество.
+                    Выход, который предложила DIRA, звучал безумно даже по меркам Фонда: построить в глубокой тайне <strong>механизм «Nisorios»</strong> — установку направленной геномодификации, способную переписать человеческий организм так, чтобы новые люди пережили любую аномальную катастрофу и смогли спасти человечество.
                   </p>
+                  <div class="story-transcript" style="--tr-accent:#6eb8ff;">
+                    «Мы можем вечно латать бетонные стены и ждать дня, когда одна из них не выдержит. Либо мы создадим тех, кто переживёт этот день.»
+                    <span class="story-transcript-attr">— Выдержка из закрытого доклада DIRA для Совета O5</span>
+                  </div>
                 </div>
-                <div class="chronicle-meta">
-                  <div class="meta-row"><span class="meta-key">Инициатор</span><span class="meta-val">Управление DIRA</span></div>
-                  <div class="meta-row"><span class="meta-key">Адресат</span><span class="meta-val">Совет O5 (O5-1 — O5-13)</span></div>
-                  <div class="meta-row"><span class="meta-key">Цель механизма</span><span class="meta-val">Геномодификация людей для спасения вида</span></div>
-                  <div class="meta-row"><span class="meta-key">Гриф</span><span class="meta-val">Уровень 5 · Закрытое слушание</span></div>
-                </div>
-              </div>
+              </article>
 
-              <!-- Этап 2 -->
-              <div class="chronicle-pane" data-pane-idx="1">
-                <div class="chronicle-main">
-                  <div class="dossier-kicker" style="color:#ea5555;">Этап II · Столкновение ветвей власти</div>
-                  <h3>Возмущение Комитета по этике</h3>
+              <!-- Глава II -->
+              <article class="story-chapter" data-chapter-idx="1">
+                <div class="story-visual">
+                  <img src="./assets/lore-foundation.jpg" alt="Центральный зал Фонда" data-zoom data-caption="Закрытое заседание: жёсткое столкновение между Советом O5 и Комитетом по этике">
+                  <div class="story-visual-fade" aria-hidden="true"></div>
+                  <div class="story-visual-cap">Закрытая сессия · Конфликт с КПЭ</div>
+                </div>
+                <div class="story-copy">
+                  <h3>Возмущение КПЭ и эхо 1991 года</h3>
                   <p>
-                    Когда документация «Nisorios» дошла до <strong>Комитета по этике (КПЭ)</strong>, разгорелся острейший кризис со времён прямой конфронтации 1991 года. Комитет был открыто возмущён самой идеей: радикальное вмешательство в человеческий геном и неизбежная цена испытаний ломали все этические пределы Организации.
+                    Когда папка с чертежами «Nisorios» легла на стол <strong>Комитета по этике</strong>, разразился самый тяжёлый скандал со времён прямой конфронтации 1991 года. КПЭ пришёл в открытую ярость: перекраивать человеческий геном и проводить серии неизбежно смертельных опытов ради гипотетического спасения означало предать саму суть Фонда.
                   </p>
                   <p>
-                    КПЭ потребовал немедленно свернуть программу и засекретить чертежи, но на этот раз заблокировать решение Совета O5 не смог — слишком сильным оказался аргумент о выживании человечества в сценариях конца света.
+                    Комитет требовал немедленно сжечь проект на стадии расчётов. Но в этот раз у КПЭ не хватило рычагов — Совет O5 отказался отступать, посчитав угрозу вымирания выше любых этических возражений.
                   </p>
+                  <div class="story-transcript" style="--tr-accent:#ea5555;">
+                    «Если ради выживания мы сами начнём переделывать людей на конвейере — кого именно вы собираетесь спасать?»
+                    <span class="story-transcript-attr">— Из ноты протеста Комитета по этике (отклонена Советом O5)</span>
+                  </div>
                 </div>
-                <div class="chronicle-meta">
-                  <div class="meta-row"><span class="meta-key">Оппонент</span><span class="meta-val">Комитет по этике (КПЭ)</span></div>
-                  <div class="meta-row"><span class="meta-key">Причина протеста</span><span class="meta-val">Вмешательство в геном и цена опытов</span></div>
-                  <div class="meta-row"><span class="meta-key">Итог спора</span><span class="meta-val">Протест КПЭ отклонён</span></div>
-                  <div class="meta-row"><span class="meta-key">Статус ветвей</span><span class="meta-val">Холодный паритет после 1991 г.</span></div>
-                </div>
-              </div>
+              </article>
 
-              <!-- Этап 3 -->
-              <div class="chronicle-pane" data-pane-idx="2">
-                <div class="chronicle-main">
-                  <div class="dossier-kicker" style="color:#ffffff;">Этап III · Официальный старт</div>
-                  <h3>Утверждение Советом O5 и выбор Учреждения N-01</h3>
+              <!-- Глава III -->
+              <article class="story-chapter" data-chapter-idx="2">
+                <div class="story-visual">
+                  <img src="./assets/archive-nisorios-cleanroom.jpg" alt="Чистая камера сборки механизма Nisorios" data-zoom data-caption="Учреждение N-01 · Первая чистая камера монтажа механизма «Nisorios»">
+                  <div class="story-visual-fade" aria-hidden="true"></div>
+                  <div class="story-visual-cap">Учреждение N-01 · Начало монтажа</div>
+                </div>
+                <div class="story-copy">
+                  <h3>Проект стартует под землёй N-01</h3>
                   <p>
-                    Вопреки возмущению КПЭ, <strong>Совет O5 утвердил финансирование, и проект официально стартовал</strong>. Площадкой выбрали автономный подземный комплекс <strong>Учреждение N-01</strong> — удалённый от крупных городов, стёртый с карт и прикрытый на поверхности легендой старого технического узла.
+                    Вопреки протестам КПЭ, <strong>Совет O5 утвердил запуск</strong>. Чтобы не допустить слухов и раскола среди обычных сотрудников Фонда, под разработку отдали удалённое <strong>Учреждение N-01</strong> — комплекс, которого нет на гражданских картах и который сверху выглядит как заброшенный технический узел.
                   </p>
                   <p>
-                    Под монтаж и испытания механизма «Nisorios» выделили нижние изолированные ярусы комплекса с отдельным питанием и независимым пропускным контуром.
+                    На самых глубоких ярусах N-01 проложили отдельную ветку питания, смонтировали чистые камеры и начали сборку механизма «Nisorios» за плотной завесой режима секретности.
                   </p>
+                  <div class="story-transcript" style="--tr-accent:#ffffff;">
+                    «С этого дня нижний контур N-01 выведен из общей отчётности. Официально там находится резервная подстанция.»
+                    <span class="story-transcript-attr">— Из директивы Совета O5 об открытии программы</span>
+                  </div>
                 </div>
-                <div class="chronicle-meta">
-                  <div class="meta-row"><span class="meta-key">Решение</span><span class="meta-val">Утверждено Советом O5</span></div>
-                  <div class="meta-row"><span class="meta-key">Площадка</span><span class="meta-val">Учреждение N-01 (нижний контур)</span></div>
-                  <div class="meta-row"><span class="meta-key">Прикрытие</span><span class="meta-val">Старый технический узел</span></div>
-                  <div class="meta-row"><span class="meta-key">Статус проекта</span><span class="meta-val">Активная разработка</span></div>
-                </div>
-              </div>
+              </article>
 
-              <!-- Этап 4 -->
-              <div class="chronicle-pane" data-pane-idx="3">
-                <div class="chronicle-main">
-                  <div class="dossier-kicker" style="color:#6eb8ff;">Этап IV · Закрытый кадровый отбор</div>
-                  <h3>Особая научная группа</h3>
+              <!-- Глава IV -->
+              <article class="story-chapter" data-chapter-idx="3">
+                <div class="story-visual">
+                  <img src="./assets/archive-n01-biolab.jpg" alt="Учёные особой научной группы перед капсулой Nisorios" data-zoom data-caption="Особая научная группа N-01 у действующей биогенетической капсулы">
+                  <div class="story-visual-fade" aria-hidden="true"></div>
+                  <div class="story-visual-cap">Нижний контур · Особая научная группа</div>
+                </div>
+                <div class="story-copy">
+                  <h3>Только самые лояльные</h3>
                   <p>
-                    Для работы над механизмом «Nisorios» создали <strong>отдельную закрытую научную группу</strong>. В неё невозможно попасть по стандартному переводу или выслуге лет: в состав отобрали только <strong>самых проверенных и безоговорочно лояльных Фонду людей</strong>.
+                    Обычных учёных к «Nisorios» не подпустили. Для работы с механизмом сформировали <strong>отдельную закрытую научную группу</strong>, куда отбирали поштучно — не по регалиям, а по безоговорочной преданности Фонду и готовности хранить тайну до конца.
                   </p>
                   <p>
-                    Учёные особой группы практически не пересекаются с рядовым персоналом комплекса, работают по прямым инструкциям кураторов и несут личную ответственность за сохранность каждого протокола и образца.
+                    Эти люди почти не выходят на поверхность, не общаются с рядовым персоналом других секторов и знают: их работа либо однажды спасёт человечество, либо никогда не должна увидеть свет.
                   </p>
+                  <div class="story-transcript" style="--tr-accent:#6eb8ff;">
+                    «Сюда не попадают по распределению. Здесь работают только те, кто не дрогнет, когда прозвучит приказ запустить установку.»
+                    <span class="story-transcript-attr">— Из закрытого инструктажа особой научной группы N-01</span>
+                  </div>
                 </div>
-                <div class="chronicle-meta">
-                  <div class="meta-row"><span class="meta-key">Исполнители</span><span class="meta-val">Особая научная группа N-01</span></div>
-                  <div class="meta-row"><span class="meta-key">Критерий отбора</span><span class="meta-val">Абсолютная лояльность Фонду</span></div>
-                  <div class="meta-row"><span class="meta-key">Изоляция</span><span class="meta-val">Отдельный контур допуска</span></div>
-                  <div class="meta-row"><span class="meta-key">Режим работы</span><span class="meta-val">Строгая секретность</span></div>
-                </div>
-              </div>
+              </article>
 
-              <!-- Этап 5 -->
-              <div class="chronicle-pane" data-pane-idx="4">
-                <div class="chronicle-main">
-                  <div class="dossier-kicker" style="color:#46d88b;">Этап V · Внешние и внутренние риски</div>
-                  <h3>Интерес Повстанцев Хаоса и режим охраны</h3>
+              <!-- Глава V -->
+              <article class="story-chapter" data-chapter-idx="4">
+                <div class="story-visual">
+                  <img src="./assets/combat-chaos-raid.jpg" alt="Штурмовая группа Повстанцев Хаоса" data-zoom data-caption="Угроза утечки · Повстанцы Хаоса ведут охоту за чертежами «Nisorios»">
+                  <div class="story-visual-fade" aria-hidden="true"></div>
+                  <div class="story-visual-cap">Внешняя угроза · Интерес Комитета Дельта</div>
+                </div>
+                <div class="story-copy">
+                  <h3>Охота за самым опасным трофеем</h3>
                   <p>
-                    Механизм, способный создавать геномодифицированных людей, — бесценный трофей для <strong>Повстанцев Хаоса</strong>. Если чертежи или рабочий образец «Nisorios» попадут в руки Комитета Дельта, Повстанцы получат инструмент для создания собственных усиленных штурмовиков.
+                    Даже при максимальной секретности слухи о «странной программе в N-01» рано или поздно притягивают внимание <strong>Повстанцев Хаоса</strong>. Для Комитета Дельта механизм, способный создавать геномодифицированных бойцов, стал бы оружием, меняющим весь расклад сил.
                   </p>
                   <p>
-                    Поэтому вокруг Учреждения N-01 держится усиленный контур охраны, а в случае угрозы прорыва в дело мгновенно вступают подразделения <strong>ТУМОГ</strong> и переформированная <strong>МОГ Альфа-1</strong>.
+                    Поэтому Учреждение N-01 живёт на острие ножа: внутри комплекса тикают опыты особой группы, в тени следят глаза КПЭ и его скрытого ОИО, а за внешним периметром в любой момент может вспыхнуть зелёный дым штурмовых ячеек Повстанцев.
                   </p>
+                  <div class="story-transcript" style="--tr-accent:#46d88b;">
+                    «Если Дельта дотянется до чертежей Nisorios раньше, чем мы закончим испытания — этот комплекс придётся похоронить вместе со всем, что в нём есть.»
+                    <span class="story-transcript-attr">— Из протокола экстренного реагирования Учреждения N-01</span>
+                  </div>
                 </div>
-                <div class="chronicle-meta">
-                  <div class="meta-row"><span class="meta-key">Главная угроза</span><span class="meta-val">Разведка и ячейки Повстанцев Хаоса</span></div>
-                  <div class="meta-row"><span class="meta-key">Риск утечки</span><span class="meta-val">Критический</span></div>
-                  <div class="meta-row"><span class="meta-key">Прикрытие сил</span><span class="meta-val">СБ N-01 · ТУМОГ · МОГ</span></div>
-                  <div class="meta-row"><span class="meta-key">Контроль кадров</span><span class="meta-val">Усиленный надзор</span></div>
-                </div>
-              </div>
+              </article>
 
-              <div class="chronicle-controls">
-                <button type="button" class="chronicle-nav-btn" data-chron-prev>← Предыдущий этап</button>
-                <span class="chronicle-counter">1 / 5</span>
-                <button type="button" class="chronicle-nav-btn" data-chron-next>Следующий этап →</button>
+              <div class="story-footer-bar">
+                <button type="button" class="chronicle-nav-btn" data-story-prev>← Предыдущая глава</button>
+                <span class="chronicle-counter" data-story-counter>Глава 1 из 5</span>
+                <button type="button" class="chronicle-nav-btn" data-story-next>Следующая глава →</button>
               </div>
             </div>
           </div>
@@ -1534,6 +1766,6 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
