@@ -6928,6 +6928,12 @@ body[data-theme="scp-foundation"] .principles-strip {
   padding: 2px 8px;
 }
 
+.doc-punish.is-info {
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, 0.42);
+  background: rgba(96, 165, 250, 0.08);
+}
+
 .doc-rule > p {
   margin: 0 0 8px;
   font-size: 14.5px;
