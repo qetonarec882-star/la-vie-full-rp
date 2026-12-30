@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./styles.css?v=17">
 </head>
 <body>
 
@@ -70,6 +70,11 @@
               <span class="nav-subtile-scrim" aria-hidden="true"></span>
               <span class="nav-subtile-label">↳ Службы Фонда</span>
             </a>
+            <a href="#lore/scp-foundation/classification" class="nav-subtile is-nested" data-route="lore/scp-foundation/classification">
+              <img src="./assets/lore-classes.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
+              <span class="nav-subtile-scrim" aria-hidden="true"></span>
+              <span class="nav-subtile-label">↳ Классификация SCP</span>
+            </a>
             <a href="#lore/scp-foundation/site-23" class="nav-subtile is-nested" data-route="lore/scp-foundation/site-23">
               <img src="./assets/banner-site23.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
               <span class="nav-subtile-scrim" aria-hidden="true"></span>
@@ -79,11 +84,6 @@
               <img src="./assets/lore-chaos.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
               <span class="nav-subtile-scrim" aria-hidden="true"></span>
               <span class="nav-subtile-label">Повстанцы Хаоса</span>
-            </a>
-            <a href="#lore/classification" class="nav-subtile" data-route="lore/classification">
-              <img src="./assets/lore-classes.jpg" alt="" class="nav-subtile-bg" aria-hidden="true">
-              <span class="nav-subtile-scrim" aria-hidden="true"></span>
-              <span class="nav-subtile-label">Классификация SCP</span>
             </a>
           </div>
         </div>
@@ -221,7 +221,7 @@
               </div>
             </a>
 
-            <a href="#lore/classification" class="portal-banner tall" data-route="lore/classification">
+            <a href="#lore/scp-foundation/classification" class="portal-banner tall" data-route="lore/scp-foundation/classification">
               <img src="./assets/lore-classes.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -1095,7 +1095,7 @@
 
           <nav class="page-pager">
             <a href="#lore/scp-foundation" class="pager-link" data-route="lore/scp-foundation">Назад: SCP Foundation</a>
-            <a href="#lore/scp-foundation/site-23" class="pager-link" data-route="lore/scp-foundation/site-23">Далее: Зона-23 и Nisorios</a>
+            <a href="#lore/scp-foundation/classification" class="pager-link" data-route="lore/scp-foundation/classification">Далее: Классификация SCP</a>
           </nav>
         </div>
       </div>
@@ -1328,21 +1328,25 @@
           </div>
 
           <nav class="page-pager">
-            <a href="#lore/scp-foundation" class="pager-link" data-route="lore/scp-foundation">Назад: SCP Foundation</a>
-            <a href="#lore/classification" class="pager-link" data-route="lore/classification">Далее: Классификация SCP</a>
+            <a href="#lore/scp-foundation/site-23" class="pager-link" data-route="lore/scp-foundation/site-23">Назад: Зона-23 и Nisorios</a>
+            <a href="#rules" class="pager-link" data-route="rules">Перейти к «Правилам»</a>
           </nav>
         </div>
       </div>
 
       <!-- ================================================================
-           VIEW 2.3: ЛОР -> ПРАВИЛО КОРОБКИ И КЛАССИФИКАЦИЯ SCP
+           VIEW 2.1.2: ЛОР -> SCP FOUNDATION -> ПРАВИЛО КОРОБКИ И КЛАССИФИКАЦИЯ SCP
            ================================================================ -->
-      <div class="page-view" data-view="lore/classification">
+      <div class="page-view" data-view="lore/scp-foundation/classification">
         <header class="page-banner">
           <img src="./assets/lore-classes.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> <span>/</span> <span>Классификация SCP</span></div>
+            <div class="breadcrumb">
+              <a href="#lore" data-route="lore">Лор</a> <span>/</span>
+              <a href="#lore/scp-foundation" data-route="lore/scp-foundation">SCP Foundation</a> <span>/</span>
+              <span>Классификация SCP</span>
+            </div>
             <h1>Правило коробки и классификация SCP</h1>
             <p class="page-lead">Простой и понятный способ разобраться в классах аномалий Фонда SCP без лишней теории.</p>
           </div>
@@ -1609,8 +1613,8 @@
           </table>
 
           <nav class="page-pager">
-            <a href="#lore/chaos-insurgency" class="pager-link" data-route="lore/chaos-insurgency">Назад: Повстанцы Хаоса</a>
-            <a href="#rules" class="pager-link" data-route="rules">Перейти к «Правилам»</a>
+            <a href="#lore/scp-foundation/services" class="pager-link" data-route="lore/scp-foundation/services">Назад: Службы Фонда</a>
+            <a href="#lore/scp-foundation/site-23" class="pager-link" data-route="lore/scp-foundation/site-23">Далее: Зона-23 и Nisorios</a>
           </nav>
         </div>
       </div>
@@ -1840,7 +1844,7 @@
           </div>
 
           <nav class="page-pager">
-            <a href="#lore/scp-foundation/services" class="pager-link" data-route="lore/scp-foundation/services">Назад: Службы Фонда</a>
+            <a href="#lore/scp-foundation/classification" class="pager-link" data-route="lore/scp-foundation/classification">Назад: Классификация SCP</a>
             <a href="#lore/chaos-insurgency" class="pager-link" data-route="lore/chaos-insurgency">Далее: Повстанцы Хаоса</a>
           </nav>
         </div>
@@ -2305,6 +2309,6 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="./app.js?v=16"></script>
+  <script src="./app.js?v=17"></script>
 </body>
 </html>

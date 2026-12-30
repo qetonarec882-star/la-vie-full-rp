@@ -6,9 +6,9 @@
     'lore',
     'lore/scp-foundation',
     'lore/scp-foundation/services',
+    'lore/scp-foundation/classification',
     'lore/scp-foundation/site-23',
     'lore/chaos-insurgency',
-    'lore/classification',
     'rules',
     'rules/basic-rp'
   ];
@@ -18,9 +18,9 @@
     'lore': 'Лор сервера — La vie Full RP',
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
     'lore/scp-foundation/services': 'Службы Фонда — La vie Full RP',
+    'lore/scp-foundation/classification': 'Правило коробки и классификация SCP — La vie Full RP',
     'lore/scp-foundation/site-23': 'Исследовательская Зона Содержания-23 и проект Nisorios — La vie Full RP',
     'lore/chaos-insurgency': 'Повстанцы Хаоса — La vie Full RP',
-    'lore/classification': 'Правило коробки и классификация SCP — La vie Full RP',
     'rules': 'Правила сервера — La vie Full RP',
     'rules/basic-rp': 'Основные правила Full RP — La vie Full RP'
   };
@@ -62,6 +62,7 @@
   function getRouteFromHash() {
     let raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
     if (raw === 'lore/n01-nisorios' || raw === 'lore/site-23') raw = 'lore/scp-foundation/site-23';
+    if (raw === 'lore/classification') raw = 'lore/scp-foundation/classification';
     return VALID_ROUTES.includes(raw) ? raw : 'about';
   }
 
