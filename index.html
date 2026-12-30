@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La vie Full RP — Официальный сайт с лором и правилами</title>
   <meta name="description" content="Официальный сайт с лором и правилами сервера La vie Full RP.">
-  <link rel="icon" type="image/png" href="./assets/emblem.png?v=22">
+  <link rel="icon" type="image/png" href="./assets/emblem.png?v=24">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=22">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=24">
 </head>
-<body>
+<body data-theme="about">
 
   <!-- Mobile Top Bar -->
   <header class="mobile-bar">
     <a href="#about" class="mobile-brand" data-route="about">
-      <img src="./assets/emblem.png?v=22" alt="Эмблема La vie Full RP">
+      <img src="./assets/emblem.png?v=24" alt="Эмблема La vie Full RP">
       <span>LA VIE FULL RP</span>
     </a>
     <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню">Меню</button>
@@ -28,12 +28,20 @@
     <!-- Left Sidebar with Image-Banner Sections -->
     <aside class="sidebar" id="sidebar" aria-label="Навигация по разделам">
       <a href="#about" class="sidebar-brand" data-route="about">
-        <img src="./assets/emblem.png?v=22" alt="Эмблема La vie Full RP" class="sidebar-emblem">
+        <img src="./assets/emblem.png?v=24" alt="Эмблема La vie Full RP" class="sidebar-emblem">
         <div class="sidebar-brand-text">
           <span class="sidebar-title">La vie Full RP</span>
           <span class="sidebar-sub">Лор и правила сервера</span>
         </div>
       </a>
+
+      <button type="button" class="sidebar-search-btn" id="cmdTrigger" aria-label="Быстрый поиск по всему сайту">
+        <span class="sidebar-search-left">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"></circle><line x1="13.5" y1="13.5" x2="18" y2="18"></line></svg>
+          <span>Поиск по сайту</span>
+        </span>
+        <span class="sidebar-kbd">Ctrl K</span>
+      </button>
 
       <nav class="sidebar-nav">
         <!-- Раздел: О нас -->
@@ -137,75 +145,6 @@
         <div class="scroll-progress-fill" id="scrollProgressBar"></div>
       </div>
 
-      <!-- Ambient Neon-Blue Shimmering Side Rails (matching server emblem) -->
-      <div class="ambient-rails" aria-hidden="true">
-        <div class="ambient-rail rail-left">
-          <div class="rail-aura"></div>
-          <div class="rail-glow-beam"></div>
-          <svg class="ambient-rail-svg" viewBox="0 0 96 900" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="neonRailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-                <stop offset="18%" stop-color="#38bdf8" stop-opacity="0.88"/>
-                <stop offset="44%" stop-color="#60a5fa" stop-opacity="1"/>
-                <stop offset="68%" stop-color="#3b82f6" stop-opacity="0.92"/>
-                <stop offset="86%" stop-color="#818cf8" stop-opacity="0.82"/>
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="neonArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="38%" stop-color="#60a5fa"/>
-                <stop offset="72%" stop-color="#3b82f6"/>
-                <stop offset="100%" stop-color="#818cf8"/>
-              </linearGradient>
-            </defs>
-            <path class="rail-trace" d="M26 40 V250 L44 274 V420 L26 444 V650 L42 674 V860"/>
-            <path class="rail-trace-pulse" d="M26 40 V250 L44 274 V420 L26 444 V650 L42 674 V860"/>
-            <path class="rail-trace-fine" d="M14 90 V810"/>
-            <path class="rail-trace-fine" d="M56 180 V340 M56 540 V740"/>
-            <path class="rail-arc" d="M26 145 A28 28 0 0 1 54 173"/>
-            <path class="rail-arc alt" d="M26 205 A28 28 0 0 0 54 177"/>
-            <path class="rail-arc" d="M44 330 A34 34 0 0 1 76 364"/>
-            <path class="rail-arc alt" d="M26 520 A30 30 0 0 1 56 550"/>
-            <path class="rail-arc" d="M42 730 A26 26 0 0 1 68 756"/>
-            <circle class="rail-ring" cx="26" cy="175" r="14"/>
-            <circle class="rail-ring" cx="26" cy="555" r="15"/>
-            <polyline class="rail-chevron" points="35,256 44,265 53,256"/>
-            <polyline class="rail-chevron" points="18,452 26,460 34,452"/>
-            <polyline class="rail-chevron" points="34,682 42,690 50,682"/>
-            <polygon class="rail-node" points="26,170 31,175 26,180 21,175"/>
-            <polygon class="rail-node delay-1" points="44,347 49,352 44,357 39,352"/>
-            <polygon class="rail-node delay-2" points="26,550 31,555 26,560 21,555"/>
-            <circle class="rail-node delay-1" cx="42" cy="756" r="2.8"/>
-          </svg>
-        </div>
-
-        <div class="ambient-rail rail-right">
-          <div class="rail-aura"></div>
-          <div class="rail-glow-beam"></div>
-          <svg class="ambient-rail-svg" viewBox="0 0 96 900" preserveAspectRatio="xMidYMid meet">
-            <path class="rail-trace" d="M70 40 V250 L52 274 V420 L70 444 V650 L54 674 V860"/>
-            <path class="rail-trace-pulse" d="M70 40 V250 L52 274 V420 L70 444 V650 L54 674 V860"/>
-            <path class="rail-trace-fine" d="M82 90 V810"/>
-            <path class="rail-trace-fine" d="M40 180 V340 M40 540 V740"/>
-            <path class="rail-arc alt" d="M70 145 A28 28 0 0 0 42 173"/>
-            <path class="rail-arc" d="M70 205 A28 28 0 0 1 42 177"/>
-            <path class="rail-arc alt" d="M52 330 A34 34 0 0 0 20 364"/>
-            <path class="rail-arc" d="M70 520 A30 30 0 0 0 40 550"/>
-            <path class="rail-arc alt" d="M54 730 A26 26 0 0 0 28 756"/>
-            <circle class="rail-ring" cx="70" cy="175" r="14"/>
-            <circle class="rail-ring" cx="70" cy="555" r="15"/>
-            <polyline class="rail-chevron" points="61,256 52,265 43,256"/>
-            <polyline class="rail-chevron" points="78,452 70,460 62,452"/>
-            <polyline class="rail-chevron" points="62,682 54,690 46,682"/>
-            <polygon class="rail-node delay-1" points="70,170 75,175 70,180 65,175"/>
-            <polygon class="rail-node delay-2" points="52,347 57,352 52,357 47,352"/>
-            <polygon class="rail-node" points="70,550 75,555 70,560 65,555"/>
-            <circle class="rail-node delay-2" cx="54" cy="756" r="2.8"/>
-          </svg>
-        </div>
-      </div>
-
       <!-- ================================================================
            VIEW 1: О НАС (ГЛАВНАЯ)
            ================================================================ -->
@@ -214,7 +153,9 @@
           <img src="./assets/banner-site23.jpg" alt="" class="hero-bg" aria-hidden="true">
           <div class="hero-scrim" aria-hidden="true"></div>
           <div class="hero-inner">
-            <img src="./assets/emblem.png?v=22" alt="Эмблема La vie Full RP" class="hero-emblem">
+            <div class="hero-emblem-wrap">
+              <img src="./assets/emblem.png?v=24" alt="Эмблема La vie Full RP" class="hero-emblem">
+            </div>
             <h1 class="hero-title">LA VIE FULL RP</h1>
             <div class="hero-line" aria-hidden="true"></div>
             <div class="hero-subtitle">Официальный сайт с лором и правилами сервера</div>
@@ -222,54 +163,72 @@
         </header>
 
         <div class="wrap-wide">
-          <div class="about-columns">
+          <article class="about-lead-card">
+            <div class="about-lead-photo">
+              <img src="./assets/about-rp.jpg" alt="Full RP по SCP в Garry's Mod" data-zoom data-caption="Смена в арктической Зоне-23 (RUS-Site-23)">
+            </div>
+            <div class="about-lead-copy">
+              <h2>Full RP в арктической Зоне-23</h2>
+              <p>
+                <strong>La vie Full RP</strong> — проект строгого ролевого отыгрыша по общему лору SCP в Garry's Mod. Действие разворачивается на острове Северный архипелага Новая Земля, внутри новой интернациональной <strong>Исследовательской Зоны Содержания-23 (RUS-Site-23)</strong>.
+              </p>
+              <p>
+                Пропуска на КПП проверяют по форме, опыты с классом D идут по заявке под конвоем СБ, тяжёлые ранения требуют лечения в медблоке, а прорывы отрабатывают через коды изоляции Штаба O4 и встроенные системы САР.
+              </p>
+              <div class="about-lead-actions">
+                <a href="#lore/scp-foundation/site-23" class="about-cta" data-route="lore/scp-foundation/site-23">Интерактивный разрез Зоны-23 →</a>
+                <a href="#rules" class="about-cta secondary" data-route="rules">Правила и таблица КД</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="about-pair">
             <div class="about-item">
               <div class="about-photo">
-                <img src="./assets/about-community.jpg" alt="Комьюнити La vie Full RP" data-zoom data-caption="Комьюнити La vie Full RP">
+                <img src="./assets/about-community.jpg" alt="Открытое комьюнити La vie Full RP" data-zoom data-caption="Открытое комьюнити La vie Full RP">
               </div>
               <h2>Открытое комьюнити</h2>
               <p>
-                Мы собираем игроков, которым важны цельный сюжет, живой диалог и понятные правила без токсичности. Новичкам на первой смене не ставят подножек за оговорку в рации или незнакомый индекс отдела: старшие игроки и наставники спокойно объяснят пропускной режим, доклады и порядок действий, чтобы можно было сразу включиться в роль.
+                Мы собираем игроков, которым важны цельный сюжет, живой диалог и понятные правила без токсичности. Новичкам на первой смене не ставят подножек за оговорку в рации или незнакомый индекс отдела: старшие игроки спокойно объяснят пропускной режим, доклады и порядок действий, чтобы можно было сразу включиться в роль.
               </p>
             </div>
 
             <div class="about-item">
               <div class="about-photo">
-                <img src="./assets/about-rp.jpg" alt="Full RP по SCP в Garry's Mod" data-zoom data-caption="Full RP по вселенной SCP в Garry's Mod">
-              </div>
-              <h2>Full RP в Garry's Mod</h2>
-              <p>
-                <strong>La vie Full RP</strong> — сервер строгого ролевого отыгрыша по вселенной SCP в Garry's Mod, разворачивающийся в арктической <strong>Зоне-23 (RUS-Site-23)</strong>. Пропуска на КПП проверяют по форме, опыты с классом D проводят по заявке под конвоем СБ, тяжёлые ранения требуют лечения в медблоке, а прорывы отрабатывают через коды изоляции и системы САР.
-              </p>
-            </div>
-
-            <div class="about-item">
-              <div class="about-photo">
-                <img src="./assets/about-lore.jpg" alt="База знаний Зоны-23 и правила сервера" data-zoom data-caption="База знаний Зоны-23 и правила проекта">
+                <img src="./assets/about-lore.jpg" alt="База знаний Зоны-23 и устав сервера" data-zoom data-caption="База знаний Зоны-23 и устав сервера">
               </div>
               <h2>База знаний и устав</h2>
               <p>
-                На сайте собрано всё нужное до первого захода на сервер. В разделе лора разобраны общий канон Фонда SCP, <strong>Штаб O4</strong> (все 12 КИР, 7 САР, фаза эвакуации и 12 МОГ), 18 служб и отделов, «правило коробки», интерактивный разрез <strong>Зоны-23</strong> и история Повстанцев Хаоса. Рядом лежит полный свод правил с таблицей КД и прозрачной шкалой наказаний.
+                На сайте собрано всё необходимое до первого захода на сервер: устройство Фонда SCP, полные протоколы изоляции <strong>Штаба O4</strong> (12 КИР, 7 САР и 12 МОГ), 18 служб и отделов, «правило коробки» и история Повстанцев Хаоса. Рядом лежит чёткий свод правил в формате «Название / Описание / Наказание» со сводной таблицей КД.
               </p>
             </div>
           </div>
 
-          <div class="portal-row">
-            <a href="#lore" class="portal-banner" data-route="lore">
+          <div class="portal-row cols-3">
+            <a href="#lore" class="portal-banner" data-route="lore" data-portal-theme="lore">
               <img src="./assets/nav-lore.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
-                <h3>Лор</h3>
-                <p>Общий канон Фонда SCP, Штаб O4 (12 КИР, 7 САР, возврат аномалий и 12 МОГ), 18 служб и отделов, правило коробки, интерактивный разрез Зоны-23 и Повстанцы Хаоса.</p>
+                <h3>Лор сервера</h3>
+                <p>Общий канон Фонда SCP, 18 отделов, правило коробки, разрез Зоны-23 и Триада Повстанцев Хаоса.</p>
               </div>
             </a>
 
-            <a href="#rules" class="portal-banner" data-route="rules">
+            <a href="#lore/scp-foundation/o4-command" class="portal-banner" data-route="lore/scp-foundation/o4-command" data-portal-theme="o4-command">
+              <img src="./assets/banner-o4.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
+              <span class="portal-banner-scrim" aria-hidden="true"></span>
+              <div class="portal-banner-content">
+                <h3>Штаб O4: КИР и САР</h3>
+                <p>Интерактивный пульт 12 кодов изоляции, 7 систем САР, фаза эвакуации и справочник 12 МОГ.</p>
+              </div>
+            </a>
+
+            <a href="#rules" class="portal-banner" data-route="rules" data-portal-theme="rules">
               <img src="./assets/banner-rules-v2.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
-                <h3>Правила</h3>
-                <p>Основные правила Full RP, регламент администрации и ивентологии, уставы фракций Зоны-23, сводная таблица КД и прозрачная трёхступенчатая шкала наказаний.</p>
+                <h3>Правила и КД</h3>
+                <p>Сводная таблица таймеров на бунты, рейды и прорывы, 46 правил и взвешенная шкала санкций.</p>
               </div>
             </a>
           </div>
@@ -284,7 +243,6 @@
           <img src="./assets/nav-lore.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner wide">
-            <div class="breadcrumb"><a href="#about" data-route="about">О нас</a> <span>/</span> <span>Лор</span></div>
             <h1>Лор сервера</h1>
             <p class="page-lead">
               Общий канон Фонда SCP без узких фанон-веток: устройство Организации, протоколы изоляции Штаба O4, 18 служб и отделов, «правило коробки», арктическая Зона-23 (RUS-Site-23) и история Повстанцев Хаоса.
@@ -294,7 +252,7 @@
 
         <div class="wrap-wide">
           <div class="portal-grid">
-            <a href="#lore/scp-foundation" class="portal-banner tall" data-route="lore/scp-foundation">
+            <a href="#lore/scp-foundation" class="portal-banner tall" data-route="lore/scp-foundation" data-portal-theme="scp-foundation">
               <img src="./assets/banner-foundation-v2.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -303,7 +261,7 @@
               </div>
             </a>
 
-            <a href="#lore/scp-foundation/o4-command" class="portal-banner tall" data-route="lore/scp-foundation/o4-command">
+            <a href="#lore/scp-foundation/o4-command" class="portal-banner tall" data-route="lore/scp-foundation/o4-command" data-portal-theme="o4-command">
               <img src="./assets/banner-o4.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -312,7 +270,7 @@
               </div>
             </a>
 
-            <a href="#lore/scp-foundation/services" class="portal-banner tall" data-route="lore/scp-foundation/services">
+            <a href="#lore/scp-foundation/services" class="portal-banner tall" data-route="lore/scp-foundation/services" data-portal-theme="services">
               <img src="./assets/banner-services.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -321,7 +279,7 @@
               </div>
             </a>
 
-            <a href="#lore/scp-foundation/site-23" class="portal-banner tall" data-route="lore/scp-foundation/site-23">
+            <a href="#lore/scp-foundation/site-23" class="portal-banner tall" data-route="lore/scp-foundation/site-23" data-portal-theme="site-23">
               <img src="./assets/banner-site23.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -330,7 +288,7 @@
               </div>
             </a>
 
-            <a href="#lore/scp-foundation/classification" class="portal-banner tall" data-route="lore/scp-foundation/classification">
+            <a href="#lore/scp-foundation/classification" class="portal-banner tall" data-route="lore/scp-foundation/classification" data-portal-theme="classification">
               <img src="./assets/lore-classes.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -339,7 +297,7 @@
               </div>
             </a>
 
-            <a href="#lore/chaos-insurgency" class="portal-banner tall" data-route="lore/chaos-insurgency">
+            <a href="#lore/chaos-insurgency" class="portal-banner tall" data-route="lore/chaos-insurgency" data-portal-theme="chaos-insurgency">
               <img src="./assets/lore-chaos.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -359,7 +317,6 @@
           <img src="./assets/banner-foundation-v2.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> <span>/</span> <span>SCP Foundation</span></div>
             <h1>SCP Foundation</h1>
             <p class="page-lead">Тайная международная организация, удерживающая аномалии за «Завесой» вдали от обычного мира.</p>
           </div>
@@ -795,11 +752,6 @@
           <img src="./assets/banner-o4.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb">
-              <a href="#lore" data-route="lore">Лор</a> <span>/</span>
-              <a href="#lore/scp-foundation" data-route="lore/scp-foundation">SCP Foundation</a> <span>/</span>
-              <span>Штаб O4</span>
-            </div>
             <h1>Штаб O4</h1>
             <p class="page-lead">Официальные «Протоколы изоляции» Фонда SCP: Штаб O4, приоритеты A–E, все 12 КИР, 7 Систем Автоматического Реагирования, фаза эвакуации, протоколы повторного сдерживания и 12 МОГ.</p>
           </div>
@@ -866,8 +818,30 @@
             <span class="mtf-count" id="kirCount">12 кодов</span>
           </div>
 
+          <div class="kir-console" id="kirConsole" aria-live="polite">
+            <div class="kir-console-top">
+              <div>
+                <div class="rule-block-label" style="margin:0 0 4px;">Симулятор запроса КИР (нажмите приоритет и любой код ниже)</div>
+                <div class="kir-console-signal" id="kirSignalCode">23/A/КРАСНЫЙ</div>
+              </div>
+              <div class="kir-console-controls" role="group" aria-label="Выбор приоритета сигнала">
+                <button type="button" class="kir-prio-btn active" data-prio="A">A</button>
+                <button type="button" class="kir-prio-btn" data-prio="B">B</button>
+                <button type="button" class="kir-prio-btn" data-prio="C">C</button>
+                <button type="button" class="kir-prio-btn" data-prio="D">D</button>
+                <button type="button" class="kir-prio-btn" data-prio="E">E</button>
+                <button type="button" class="kir-reset-btn" id="kirResetBtn">Сброс</button>
+              </div>
+            </div>
+            <div class="kir-console-meta">
+              <div class="kir-console-cell"><span>Время реакции</span><strong id="kirSignalTime">&lt; 1 ч (критический максимум)</strong></div>
+              <div class="kir-console-cell"><span>Назначаемые МОГ</span><strong id="kirSignalMtf">Ню-7 («Удар молота»), Эта-5 («Бомбардиры Егеря»), Гамма-5</strong></div>
+              <div class="kir-console-cell"><span>Доступные САР</span><strong id="kirSignalSar">САР-1 (с санкции O4), САР-2 (КПЭ), САР-3–САР-7</strong></div>
+            </div>
+          </div>
+
           <div class="kir-grid">
-            <article class="kir-card kir-amber" data-kir-cat="hazard">
+            <article class="kir-card kir-amber" data-kir-code="ЯНТАРНЫЙ" data-kir-color="#ebb347" data-kir-rgb="235, 179, 71" data-kir-mtf="Эта-10 («Не вижу зла»), Эта-11 («Дикие звери»)" data-kir-cat="hazard">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Янтарный</h3>
                 <span class="kir-level">Меметика и инфоугроза</span>
@@ -879,7 +853,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-blue" data-kir-cat="escape">
+            <article class="kir-card kir-blue" data-kir-code="СИНИЙ" data-kir-color="#6eb8ff" data-kir-rgb="110, 184, 255" data-kir-mtf="Эпсилон-11 («Девятихвостая лиса»)" data-kir-cat="escape">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Синий</h3>
                 <span class="kir-level">Подвижный объект</span>
@@ -891,7 +865,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-superblue" data-kir-cat="escape">
+            <article class="kir-card kir-superblue" data-kir-code="СУПЕРСИНИЙ" data-kir-color="#38bdf8" data-kir-rgb="56, 189, 248" data-kir-mtf="Эпсилон-11 («Девятихвостая лиса»)" data-kir-cat="escape">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Суперсиний</h3>
                 <span class="kir-level">Разумный побег</span>
@@ -903,7 +877,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-green" data-kir-cat="hazard">
+            <article class="kir-card kir-green" data-kir-code="ЗЕЛЁНЫЙ" data-kir-color="#46d88b" data-kir-rgb="70, 216, 139" data-kir-mtf="Бета-7 («Шляпные болванчики») и резервные группы" data-kir-cat="hazard">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Зелёный</h3>
                 <span class="kir-level">Биоугроза и заражение</span>
@@ -915,7 +889,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-red" data-kir-cat="escape">
+            <article class="kir-card kir-red" data-kir-code="КРАСНЫЙ" data-kir-color="#ea5555" data-kir-rgb="234, 85, 85" data-kir-mtf="ВМОГ Ню-7 («Удар молота»), Эта-5 («Бомбардиры Егеря»), Гамма-5" data-kir-cat="escape">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Красный</h3>
                 <span class="kir-level">Крупномасштабный агрессор</span>
@@ -927,7 +901,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-black" data-kir-cat="escape">
+            <article class="kir-card kir-black" data-kir-code="ЧЁРНЫЙ" data-kir-color="#a6a6a6" data-kir-rgb="166, 166, 166" data-kir-mtf="Эпсилон-11 («Девятихвостая лиса»), Сигма-23 («Требуется подкрепление»)" data-kir-cat="escape">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Чёрный</h3>
                 <span class="kir-level">Неликвидируемая угроза</span>
@@ -939,7 +913,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-white" data-kir-cat="assault">
+            <article class="kir-card kir-white" data-kir-code="БЕЛЫЙ" data-kir-color="#f0f0f0" data-kir-rgb="240, 240, 240" data-kir-mtf="Батальонные ВМОГ, включая Ню-7 («Удар молота»)" data-kir-cat="assault">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Белый</h3>
                 <span class="kir-level">Внешнее вторжение</span>
@@ -951,7 +925,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-gray" data-kir-cat="assault">
+            <article class="kir-card kir-gray" data-kir-code="СЕРЫЙ" data-kir-color="#8b929a" data-kir-rgb="139, 146, 154" data-kir-mtf="Батальонные ВМОГ (Ню-7) и ОВБ при проверке состава" data-kir-cat="assault">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Серый</h3>
                 <span class="kir-level">Внутреннее проникновение</span>
@@ -963,7 +937,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-magenta" data-kir-cat="hazard">
+            <article class="kir-card kir-magenta" data-kir-code="МАДЖЕНТА" data-kir-color="#d946ef" data-kir-rgb="217, 70, 239" data-kir-mtf="Дзета-9 («Кротокрысы»), Лямбда-5 («Белые кролики»), Мю-13" data-kir-cat="hazard">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Пурпурный (Маджента)</h3>
                 <span class="kir-level">Межмерная и пространственная угроза</span>
@@ -975,7 +949,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-blank" data-kir-cat="special">
+            <article class="kir-card kir-blank" data-kir-code="ПУСТОЙ" data-kir-color="#7c8594" data-kir-rgb="124, 133, 148" data-kir-mtf="Назначается Штабом O4 после первичной разведки" data-kir-cat="special">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Пустой</h3>
                 <span class="kir-level">Неописанная угроза</span>
@@ -987,7 +961,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-superblank" data-kir-cat="special">
+            <article class="kir-card kir-superblank" data-kir-code="СУПЕРПУСТОЙ" data-kir-color="#5c6575" data-kir-rgb="92, 101, 117" data-kir-mtf="Закрытые антимеметические группы по линии O4" data-kir-cat="special">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Суперпустой</h3>
                 <span class="kir-level">Неописуемая угроза</span>
@@ -999,7 +973,7 @@
               </div>
             </article>
 
-            <article class="kir-card kir-coldsilver" data-kir-cat="special">
+            <article class="kir-card kir-coldsilver" data-kir-code="ХОЛОДНОЕ СЕРЕБРО" data-kir-color="#cbd5e1" data-kir-rgb="203, 213, 225" data-kir-mtf="Особые протоколы сохранения активов Фонда" data-kir-cat="special">
               <div class="kir-head">
                 <h3 class="kir-name">Код: Холодное серебро</h3>
                 <span class="kir-level">Фатальный ущерб Фонду</span>
@@ -1019,7 +993,7 @@
 
           <div class="sar-feature">
             <figure class="sar-media">
-              <img src="./assets/o4-sar-response.jpg?v=22" alt="Срабатывание систем автоматического реагирования САР в подземном коридоре Зоны-23" data-zoom data-caption="Автоматический комплекс САР в действии: блокировка гермошлюзов САР-5, дуги Тесла САР-4, газовые форсунки САР-6 и стационарный якорь реальности САР-7">
+              <img src="./assets/o4-sar-response.jpg?v=23" alt="Срабатывание систем автоматического реагирования САР в подземном коридоре Зоны-23" data-zoom data-caption="Автоматический комплекс САР в действии: блокировка гермошлюзов САР-5, дуги Тесла САР-4, газовые форсунки САР-6 и стационарный якорь реальности САР-7">
               <figcaption class="sar-caption">Системы САР: герметизация шлюзов («День закрытых дверей»), ворота Тесла («Большой тостер»), газ и якорь реальности</figcaption>
             </figure>
 
@@ -1389,11 +1363,6 @@
           <img src="./assets/banner-services.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb">
-              <a href="#lore" data-route="lore">Лор</a> <span>/</span>
-              <a href="#lore/scp-foundation" data-route="lore/scp-foundation">SCP Foundation</a> <span>/</span>
-              <span>Службы и отделы Фонда</span>
-            </div>
             <h1>Службы и отделы Фонда</h1>
             <p class="page-lead">Восемнадцать официальных служб и научных отделов общего лора Фонда SCP: ежедневные задачи на смене и рабочее взаимодействие внутри Зоны-23 (RUS-Site-23).</p>
           </div>
@@ -1965,11 +1934,6 @@
           <img src="./assets/lore-classes.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb">
-              <a href="#lore" data-route="lore">Лор</a> <span>/</span>
-              <a href="#lore/scp-foundation" data-route="lore/scp-foundation">SCP Foundation</a> <span>/</span>
-              <span>Классификация SCP</span>
-            </div>
             <h1>Правило коробки и классификация SCP</h1>
             <p class="page-lead">Простое и понятное объяснение классов содержания Фонда SCP без лишней теории.</p>
           </div>
@@ -2228,11 +2192,6 @@
           <img src="./assets/banner-site23.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb">
-              <a href="#lore" data-route="lore">Лор</a> <span>/</span>
-              <a href="#lore/scp-foundation" data-route="lore/scp-foundation">SCP Foundation</a> <span>/</span>
-              <span>Зона-23 (RUS-Site-23)</span>
-            </div>
             <h1>Исследовательская Зона Содержания-23</h1>
             <p class="page-lead">Интернациональный исследовательский комплекс при Российском филиале Фонда SCP на острове Северный (RUS-Site-23).</p>
           </div>
@@ -2323,7 +2282,7 @@
 
           <div class="cutaway-workspace" data-cutaway>
             <div class="cutaway-stage">
-              <img src="./assets/site23-cutaway.jpg?v=22" alt="Интерактивный разрез арктического комплекса Зоны-23 от поверхности до глубинных реакторов" class="cutaway-img">
+              <img src="./assets/site23-cutaway.jpg?v=23" alt="Интерактивный разрез арктического комплекса Зоны-23 от поверхности до глубинных реакторов" class="cutaway-img">
 
               <button type="button" class="cutaway-band active" data-cutaway-target="cut-surface" style="top:0%;height:28%;" aria-pressed="true" aria-label="Поверхность: Арктический порт, ВПП и Внешние Врата">
                 <span class="cutaway-band-tag">Поверхность</span>
@@ -2501,7 +2460,6 @@
           <img src="./assets/lore-chaos.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> <span>/</span> <span>Повстанцы Хаоса</span></div>
             <h1>Повстанцы Хаоса</h1>
             <p class="page-lead">Тайная история Гражданской войны в Фонде 1924–1926 годов (досье «Графитовый гром»), Триада, устройство подпольных ячеек и арктический пост на Новой Земле.</p>
           </div>
@@ -2771,7 +2729,6 @@
           <img src="./assets/banner-rules-v2.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner wide">
-            <div class="breadcrumb"><a href="#about" data-route="about">О нас</a> <span>/</span> <span>Правила</span></div>
             <h1>Правила сервера</h1>
             <p class="page-lead">
               Полный свод норм Full RP в строгом формате «Название / Описание / Наказание», единая таблица КД, онлайна и таймеров для всех событий Зоны-23, а также взвешенная система санкций.
@@ -2781,7 +2738,7 @@
 
         <div class="wrap-wide">
           <div class="portal-grid cols-3">
-            <a href="#rules/basic-rp" class="portal-banner tall" data-route="rules/basic-rp">
+            <a href="#rules/basic-rp" class="portal-banner tall" data-route="rules/basic-rp" data-portal-theme="rules-basic">
               <img src="./assets/banner-rules-v2.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -2790,7 +2747,7 @@
               </div>
             </a>
 
-            <a href="#rules/admin" class="portal-banner tall" data-route="rules/admin">
+            <a href="#rules/admin" class="portal-banner tall" data-route="rules/admin" data-portal-theme="rules-admin">
               <img src="./assets/banner-admin.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -2799,7 +2756,7 @@
               </div>
             </a>
 
-            <a href="#rules/factions" class="portal-banner tall" data-route="rules/factions">
+            <a href="#rules/factions" class="portal-banner tall" data-route="rules/factions" data-portal-theme="rules-factions">
               <img src="./assets/banner-factions.jpg" alt="" class="portal-banner-bg" aria-hidden="true">
               <span class="portal-banner-scrim" aria-hidden="true"></span>
               <div class="portal-banner-content">
@@ -2956,7 +2913,6 @@
           <img src="./assets/banner-rules-v2.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#rules" data-route="rules">Правила</a> <span>/</span> <span>Основные правила сервера</span></div>
             <h1>Основные правила сервера</h1>
             <p class="page-lead">Свод из 21 правила Full RP в строгом формате «Название / Описание / Наказание» с точными сроками КД, минимальным онлайном, таймерами механик и справедливой шкалой санкций.</p>
           </div>
@@ -3928,7 +3884,6 @@
           <img src="./assets/banner-admin.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#rules" data-route="rules">Правила</a> <span>/</span> <span>Администрация и ивентология</span></div>
             <h1>Правила администрации и ивентологии</h1>
             <p class="page-lead">Единый регламент работы состава и проведения ивентов в формате «Название / Описание / Наказание» с точными сроками хранения логов, снятия выговоров и КД событий.</p>
           </div>
@@ -4491,7 +4446,6 @@
           <img src="./assets/banner-factions.jpg" alt="" class="page-banner-bg" aria-hidden="true">
           <div class="page-banner-scrim" aria-hidden="true"></div>
           <div class="page-banner-inner">
-            <div class="breadcrumb"><a href="#rules" data-route="rules">Правила</a> <span>/</span> <span>Правила фракций</span></div>
             <h1>Правила фракций</h1>
             <p class="page-lead">Служебные уставы отделов Зоны-23, пошаговый порядок запуска бунтов класса D, лимиты рейдов Повстанцев Хаоса и условия прорывов SCP в формате «Название / Описание / Наказание».</p>
           </div>
@@ -5102,6 +5056,18 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="./app.js?v=22"></script>
+  <!-- Global Quick-Jump Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Быстрый поиск по сайту">
+    <div class="cmd-dialog">
+      <div class="cmd-head">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"></circle><line x1="13.5" y1="13.5" x2="18" y2="18"></line></svg>
+        <input type="search" class="cmd-input" id="cmdInput" placeholder="Найти правило, КИР, САР, отдел, МОГ или ярус Зоны-23..." autocomplete="off">
+        <button type="button" class="cmd-close" id="cmdClose">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=24"></script>
 </body>
 </html>

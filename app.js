@@ -104,7 +104,34 @@
     return VALID_ROUTES.includes(raw) ? raw : 'about';
   }
 
+  const ROUTE_THEMES = {
+    'about': 'about',
+    'lore': 'lore',
+    'lore/scp-foundation': 'scp-foundation',
+    'lore/scp-foundation/o4-command': 'o4-command',
+    'lore/scp-foundation/services': 'services',
+    'lore/scp-foundation/classification': 'classification',
+    'lore/scp-foundation/site-23': 'site-23',
+    'lore/chaos-insurgency': 'chaos-insurgency',
+    'rules': 'rules',
+    'rules/basic-rp': 'rules-basic',
+    'rules/admin': 'rules-admin',
+    'rules/factions': 'rules-factions'
+  };
+
+  function navigate(route) {
+    if (!VALID_ROUTES.includes(route)) route = 'about';
+    if (window.location.hash !== '#' + route) {
+      window.location.hash = '#' + route;
+    } else {
+      renderRoute(route, true);
+    }
+  }
+
   function renderRoute(route, shouldScroll) {
+    const theme = ROUTE_THEMES[route] || 'about';
+    document.body.setAttribute('data-theme', theme);
+
     document.querySelectorAll('.page-view').forEach(view => {
       view.classList.toggle('active', view.getAttribute('data-view') === route);
     });
@@ -699,6 +726,264 @@
     const activePanel = panels.find(p => p.classList.contains('active')) || panels[0];
     selectFloor(activePanel.getAttribute('data-cutaway-panel'));
   });
+
+  // =========================================================================
+  // INTERACTIVE KIR DISPATCH SIMULATOR (#kirConsole)
+  // =========================================================================
+  const kirConsole = document.getElementById('kirConsole');
+  if (kirConsole) {
+    const signalEl = document.getElementById('kirSignalCode');
+    const timeEl = document.getElementById('kirSignalTime');
+    const mtfEl = document.getElementById('kirSignalMtf');
+    const sarEl = document.getElementById('kirSignalSar');
+    const resetBtn = document.getElementById('kirResetBtn');
+    const prioBtns = Array.from(kirConsole.querySelectorAll('.kir-prio-btn[data-prio]'));
+    const o4View = kirConsole.closest('.page-view');
+    const kirCards = o4View ? Array.from(o4View.querySelectorAll('.kir-card[data-kir-code]')) : [];
+
+    const PRIO_INFO = {
+      A: { time: '< 1 ч (критический максимум)', sar: 'САР-1 (с санкции O4), САР-2 (КПЭ), САР-3–САР-7' },
+      B: { time: '< 2 ч (срочный ввод МОГ)', sar: 'САР-1 (порог B, санкция O4), САР-3, САР-4, САР-5, САР-6, САР-7' },
+      C: { time: '< 5 ч (локальная эскалация)', sar: 'САР-4 («Большой тостер», порог C), САР-5 («День закрытых дверей»), САР-7' },
+      D: { time: '< 24 ч (умеренный инцидент)', sar: 'САР-5 («День закрытых дверей») в затронутом крыле' },
+      E: { time: '< 72 ч (плановое реагирование)', sar: 'Мониторинг и изоляция архивов (Протокол 15-А при риске)' }
+    };
+
+    let currentPrio = 'A';
+    let selectedCard = kirCards.find(c => c.getAttribute('data-kir-code') === 'КРАСНЫЙ') || kirCards[0];
+
+    function updateKirConsole() {
+      if (!selectedCard) return;
+      const code = selectedCard.getAttribute('data-kir-code') || 'КРАСНЫЙ';
+      const color = selectedCard.getAttribute('data-kir-color') || '#ea5555';
+      const rgb = selectedCard.getAttribute('data-kir-rgb') || '234, 85, 85';
+      const mtf = selectedCard.getAttribute('data-kir-mtf') || 'По решению Штаба O4';
+      const prio = PRIO_INFO[currentPrio] || PRIO_INFO.A;
+
+      kirConsole.style.setProperty('--con-color', color);
+      kirConsole.style.setProperty('--con-rgb', rgb);
+      if (signalEl) signalEl.textContent = '23/' + currentPrio + '/' + code;
+      if (timeEl) timeEl.textContent = prio.time;
+      if (mtfEl) mtfEl.textContent = mtf;
+      if (sarEl) sarEl.textContent = prio.sar;
+
+      kirCards.forEach(c => c.classList.toggle('is-selected', c === selectedCard));
+      prioBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-prio') === currentPrio));
+    }
+
+    prioBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPrio = btn.getAttribute('data-prio') || 'A';
+        updateKirConsole();
+      });
+    });
+
+    kirCards.forEach(card => {
+      card.addEventListener('click', () => {
+        selectedCard = card;
+        updateKirConsole();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        currentPrio = 'A';
+        selectedCard = kirCards.find(c => c.getAttribute('data-kir-code') === 'КРАСНЫЙ') || kirCards[0];
+        updateKirConsole();
+      });
+    }
+
+    updateKirConsole();
+  }
+
+  // =========================================================================
+  // GLOBAL QUICK-JUMP COMMAND PALETTE (CTRL+K / #cmdTrigger)
+  // =========================================================================
+  const cmdPalette = document.getElementById('cmdPalette');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdResults = document.getElementById('cmdResults');
+  const cmdClose = document.getElementById('cmdClose');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+
+  if (cmdPalette && cmdInput && cmdResults) {
+    const ROUTE_LABELS = {
+      'about': 'О нас',
+      'lore': 'Лор',
+      'lore/scp-foundation': 'SCP Foundation',
+      'lore/scp-foundation/o4-command': 'Штаб O4',
+      'lore/scp-foundation/services': 'Службы и отделы',
+      'lore/scp-foundation/classification': 'Классификация SCP',
+      'lore/scp-foundation/site-23': 'Зона-23',
+      'lore/chaos-insurgency': 'Повстанцы Хаоса',
+      'rules': 'Правила',
+      'rules/basic-rp': 'Правила сервера',
+      'rules/admin': 'Администрация',
+      'rules/factions': 'Правила фракций'
+    };
+
+    const indexItems = [];
+
+    // 1. Pages
+    VALID_ROUTES.forEach(r => {
+      const view = document.querySelector('.page-view[data-view="' + r + '"]');
+      const h1 = view ? (view.querySelector('h1') ? view.querySelector('h1').textContent.trim() : ROUTE_LABELS[r]) : ROUTE_LABELS[r];
+      const lead = view && view.querySelector('.page-lead') ? view.querySelector('.page-lead').textContent.trim() : '';
+      indexItems.push({
+        title: h1,
+        sub: lead.slice(0, 92),
+        section: 'Раздел',
+        route: r,
+        corpus: buildSearchCorpus(h1 + ' ' + ROUTE_LABELS[r] + ' ' + lead)
+      });
+    });
+
+    // 2. Dossier rows (rules, services, org-chart, clearance, classes)
+    document.querySelectorAll('.page-view[data-view]').forEach(view => {
+      const route = view.getAttribute('data-view');
+      const sec = ROUTE_LABELS[route] || route;
+      view.querySelectorAll('.dossier-row[data-target]').forEach(row => {
+        const targetId = row.getAttribute('data-target');
+        const nameEl = row.querySelector('.dossier-row-name');
+        const subEl = row.querySelector('.dossier-row-sub');
+        const panel = view.querySelector('.dossier-panel[data-panel="' + targetId + '"]');
+        const title = nameEl ? nameEl.textContent.trim() : targetId;
+        const sub = subEl ? subEl.textContent.trim() : '';
+        indexItems.push({
+          title,
+          sub,
+          section: sec,
+          route,
+          dossierRow: row,
+          corpus: buildSearchCorpus(title + ' ' + sub + ' ' + (panel ? panel.textContent : ''))
+        });
+      });
+
+      // 3. KIR, SAR, MTF, Cutaway floors
+      view.querySelectorAll('.kir-card, .sar-card, .mtf-card, .cutaway-panel').forEach(card => {
+        const h = card.querySelector('h3');
+        if (!h) return;
+        const codeEl = card.querySelector('.sar-code, .mtf-code, .kir-level, .cutaway-clearance');
+        const title = (card.classList.contains('sar-card') || card.classList.contains('mtf-card')) && codeEl
+          ? codeEl.textContent.trim() + ' — ' + h.textContent.trim()
+          : h.textContent.trim();
+        const sub = card.querySelector('p') ? card.querySelector('p').textContent.trim().slice(0, 96) : '';
+        indexItems.push({
+          title,
+          sub,
+          section: sec,
+          route,
+          targetEl: card,
+          cutawayId: card.getAttribute('data-cutaway-panel') || null,
+          corpus: buildSearchCorpus(title + ' ' + card.textContent)
+        });
+      });
+    });
+
+    let currentMatches = [];
+    let selectedIdx = 0;
+
+    function openCmd() {
+      cmdPalette.classList.add('open');
+      cmdInput.value = '';
+      renderCmdResults('');
+      setTimeout(() => cmdInput.focus(), 20);
+    }
+
+    function closeCmd() {
+      cmdPalette.classList.remove('open');
+    }
+
+    function jumpToItem(item) {
+      closeCmd();
+      navigate(item.route);
+      setTimeout(() => {
+        if (item.dossierRow) {
+          const pane = item.dossierRow.closest('.tab-pane[data-tab-pane]');
+          const tabsRoot = item.dossierRow.closest('[data-tabs]');
+          if (pane && tabsRoot) {
+            const tabBtn = tabsRoot.querySelector('.mode-tab[data-tab-target="' + pane.getAttribute('data-tab-pane') + '"]');
+            if (tabBtn) activateTab(tabsRoot, tabBtn);
+          }
+          const dossier = item.dossierRow.closest('[data-dossier]');
+          if (dossier) activateDossierTrigger(dossier, item.dossierRow);
+          item.dossierRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (item.cutawayId) {
+          const trigger = document.querySelector('[data-cutaway-target="' + item.cutawayId + '"]');
+          if (trigger) trigger.click();
+          const ws = document.querySelector('[data-cutaway]');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (item.targetEl) {
+          if (item.targetEl.classList.contains('kir-card')) item.targetEl.click();
+          item.targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function renderCmdResults(raw) {
+      const q = normalizeSearchText(raw);
+      currentMatches = q
+        ? indexItems.filter(it => matchesQuery(it.corpus, q)).slice(0, 14)
+        : indexItems.slice(0, 12);
+      selectedIdx = 0;
+      cmdResults.innerHTML = '';
+
+      if (!currentMatches.length) {
+        cmdResults.innerHTML = '<div class="cmd-empty">По запросу ничего не найдено. Попробуйте: «бунт», «САР-5», «Уровень -4», «Эпсилон-11», «RDM» или «Триада».</div>';
+        return;
+      }
+
+      currentMatches.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item' + (idx === 0 ? ' is-selected' : '');
+        btn.innerHTML =
+          '<div><span class="cmd-item-title"></span><span class="cmd-item-sub"></span></div>' +
+          '<span class="cmd-item-section"></span>';
+        btn.querySelector('.cmd-item-title').textContent = item.title;
+        btn.querySelector('.cmd-item-sub').textContent = item.sub;
+        btn.querySelector('.cmd-item-section').textContent = item.section;
+        btn.addEventListener('click', () => jumpToItem(item));
+        cmdResults.appendChild(btn);
+      });
+    }
+
+    function syncSelected() {
+      Array.from(cmdResults.querySelectorAll('.cmd-item')).forEach((el, idx) => {
+        el.classList.toggle('is-selected', idx === selectedIdx);
+        if (idx === selectedIdx) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
+    if (cmdClose) cmdClose.addEventListener('click', closeCmd);
+    cmdPalette.addEventListener('click', (e) => { if (e.target === cmdPalette) closeCmd(); });
+    cmdInput.addEventListener('input', () => renderCmdResults(cmdInput.value));
+    cmdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && currentMatches.length) {
+        e.preventDefault();
+        selectedIdx = (selectedIdx + 1) % currentMatches.length;
+        syncSelected();
+      } else if (e.key === 'ArrowUp' && currentMatches.length) {
+        e.preventDefault();
+        selectedIdx = (selectedIdx - 1 + currentMatches.length) % currentMatches.length;
+        syncSelected();
+      } else if (e.key === 'Enter' && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        jumpToItem(currentMatches[selectedIdx]);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCmd();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdPalette.classList.contains('open')) closeCmd();
+        else openCmd();
+      }
+    });
+  }
 
   // =========================================================================
   // LIGHTBOX IMAGE ZOOM
