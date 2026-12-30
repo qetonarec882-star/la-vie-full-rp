@@ -5,6 +5,7 @@
     'about',
     'lore',
     'lore/scp-foundation',
+    'lore/scp-foundation/o4-command',
     'lore/scp-foundation/services',
     'lore/scp-foundation/classification',
     'lore/scp-foundation/site-23',
@@ -19,6 +20,7 @@
     'about': 'La vie Full RP — О нас',
     'lore': 'Лор сервера — La vie Full RP',
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
+    'lore/scp-foundation/o4-command': 'Штаб O4: КИР, САР и МОГ — La vie Full RP',
     'lore/scp-foundation/services': 'Службы и отделы Фонда — La vie Full RP',
     'lore/scp-foundation/classification': 'Правило коробки и классификация SCP — La vie Full RP',
     'lore/scp-foundation/site-23': 'Исследовательская Зона Содержания-23 (RUS-Site-23) — La vie Full RP',
@@ -98,6 +100,7 @@
     let raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
     if (raw === 'lore/site-23') raw = 'lore/scp-foundation/site-23';
     if (raw === 'lore/classification') raw = 'lore/scp-foundation/classification';
+    if (raw === 'lore/o4-command' || raw === 'lore/o4') raw = 'lore/scp-foundation/o4-command';
     return VALID_ROUTES.includes(raw) ? raw : 'about';
   }
 
@@ -287,6 +290,26 @@
     return extras.length ? text + ' ' + extras.join(' ') : text;
   }
 
+  function stemRuWord(word) {
+    if (word.length < 5 || !/^[а-яё-]+$/.test(word)) return word;
+    const s2 = word.replace(/(ами|ями|ого|его|ому|ему|ими|ыми|ою|ею|ей|ой|ий|ый|ая|яя|ое|ее|ие|ые|ов|ев|ом|ем|ам|ям|ах|ях|ую|юю)$/, '');
+    if (s2 !== word && s2.length >= 4) return s2;
+    const s1 = word.replace(/[аяиыуюеоьй]$/, '');
+    return s1.length >= 4 ? s1 : word;
+  }
+
+  function matchesQuery(text, q) {
+    if (!q) return true;
+    if (text.includes(q)) return true;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    if (!tokens.length) return true;
+    return tokens.every(tok => {
+      if (text.includes(tok)) return true;
+      const stemmed = stemRuWord(tok);
+      return stemmed !== tok && text.includes(stemmed);
+    });
+  }
+
   // =========================================================================
   // GENERALIZED FLAT-LIST TOGGLE & INSTANT SEARCH ACROSS RULE/DIRECTORY PAGES
   // =========================================================================
@@ -381,7 +404,7 @@
         let activeRowStillVisible = false;
 
         meta.rowEntries.forEach(entry => {
-          const hit = !isFiltering || entry.text.includes(q);
+          const hit = !isFiltering || matchesQuery(entry.text, q);
           entry.row.classList.toggle('is-filtered-out', !hit);
           if (hit) {
             tabMatches++;
@@ -417,7 +440,7 @@
       // Filter flat-list items
       let flatMatches = 0;
       flatEntries.forEach(entry => {
-        const hit = !isFiltering || entry.text.includes(q);
+        const hit = !isFiltering || matchesQuery(entry.text, q);
         entry.item.classList.toggle('is-filtered-out', !hit);
         if (hit) flatMatches++;
       });
@@ -472,6 +495,52 @@
 
     // Initialize clean badge counts & tab counters on load
     applyFilter();
+  });
+
+  // =========================================================================
+  // MTF DIRECTORY CATEGORY FILTER (.mtf-filter-bar -> .mtf-card)
+  // =========================================================================
+  document.querySelectorAll('.mtf-filter-bar').forEach(bar => {
+    const scope = bar.closest('.page-view') || document;
+    const buttons = Array.from(bar.querySelectorAll('.mtf-filter-btn[data-mtf-filter]'));
+    const cards = Array.from(scope.querySelectorAll('.mtf-card[data-mtf-cat]'));
+    const countEl = scope.querySelector('.mtf-count, #mtfCount, [data-mtf-count]');
+    if (!buttons.length || !cards.length) return;
+
+    function applyMtfFilter(cat) {
+      let shown = 0;
+      cards.forEach(card => {
+        const rawCats = (card.getAttribute('data-mtf-cat') || '').toLowerCase().split(/[\s,]+/).filter(Boolean);
+        const hit = cat === 'all' || rawCats.includes(cat);
+        card.classList.toggle('is-filtered-out', !hit);
+        card.hidden = !hit;
+        if (hit) shown++;
+      });
+
+      buttons.forEach(b => {
+        const isActive = (b.getAttribute('data-mtf-filter') || 'all') === cat;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      if (countEl) {
+        if (cat === 'all') {
+          countEl.textContent = cards.length + ' ' + pluralRu(cards.length, ['опергруппа', 'опергруппы', 'опергрупп']);
+        } else {
+          countEl.textContent = 'Показано: ' + shown + ' из ' + cards.length;
+        }
+      }
+      scheduleScrollProgress();
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyMtfFilter((btn.getAttribute('data-mtf-filter') || 'all').toLowerCase());
+      });
+    });
+
+    const initialBtn = buttons.find(b => b.classList.contains('active')) || buttons[0];
+    applyMtfFilter((initialBtn.getAttribute('data-mtf-filter') || 'all').toLowerCase());
   });
 
   // =========================================================================

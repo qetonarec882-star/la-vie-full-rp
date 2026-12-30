@@ -626,8 +626,7 @@ input:focus-visible,
 .hero-emblem,
 .hero-title,
 .hero-line,
-.hero-subtitle,
-.hero-meta {
+.hero-subtitle {
   position: relative;
   z-index: 2;
 }
@@ -653,10 +652,26 @@ input:focus-visible,
 }
 
 .hero-line {
-  width: 150px;
+  width: 164px;
   height: 1px;
   margin: 16px auto 14px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  background: linear-gradient(90deg, transparent 0%, rgba(168, 210, 255, 0.45) 22%, #ffffff 50%, rgba(168, 210, 255, 0.45) 78%, transparent 100%);
+  transform-origin: center;
+  animation: heroLinePulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heroLinePulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scaleX(0.84);
+    box-shadow: 0 0 4px rgba(168, 210, 255, 0.14);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.12);
+    box-shadow: 0 0 14px rgba(168, 210, 255, 0.52), 0 0 28px rgba(255, 255, 255, 0.22);
+  }
 }
 
 .hero-subtitle {
@@ -665,28 +680,6 @@ input:focus-visible,
   letter-spacing: 0.025em;
   color: #dfdfdf;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
-}
-
-.hero-meta {
-  margin-top: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-family: var(--font-head);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-  color: #bdbdbd;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
-}
-
-.hero-meta-sep {
-  color: rgba(255, 255, 255, 0.34);
 }
 
 /* ==========================================================================
@@ -1702,27 +1695,33 @@ input:focus-visible,
   to { opacity: 1; transform: translateX(0); }
 }
 
-.dossier-kicker-row {
+/* Restrained Editorial Panel Header & Category Label (Zero Caps-Kicker Slop) */
+.panel-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 13px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
 }
 
-.dossier-kicker-row .dossier-kicker {
-  margin-bottom: 0;
+.panel-head h3 {
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
 }
 
-.dossier-kicker {
-  font-family: var(--font-head);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--active-accent, var(--panel-accent));
-  margin-bottom: 6px;
+.panel-meta {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8c8c8c;
+  margin-bottom: 4px;
 }
 
 /* Sharp Editorial Severity Tags (Hairline Rectangles — Zero Rounded Pills) */
@@ -1779,7 +1778,7 @@ input:focus-visible,
   margin: 0 0 12px;
 }
 
-.dossier-kicker + .rule-severity {
+.panel-meta + .rule-severity {
   margin-top: 2px;
   margin-bottom: 10px;
 }
@@ -2349,6 +2348,568 @@ input:focus-visible,
 
 .sanction-step.is-severe strong {
   color: #ffecec;
+}
+
+/* ==========================================================================
+   V20 EDITORIAL BLOCKS: КИР, САР, МОГ, СЕКТОРА ЗОНЫ-23, ХРОНОЛОГИЯ ПХ
+   ========================================================================== */
+
+/* 1. КИР (Коды изоляционного реагирования) — Structured Role Protocol Grid */
+.kir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 16px 0 26px;
+}
+
+.kir-card {
+  --kir-color: #ffffff;
+  --kir-rgb: 255, 255, 255;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--kir-color);
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--kir-rgb), 0.075) 0%, #000000 68%),
+    #000000;
+  transition: border-color 0.22s ease;
+}
+
+.kir-card:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  border-left-color: var(--kir-color);
+}
+
+.kir-card.kir-white  { --kir-color: #f0f0f0; --kir-rgb: 240, 240, 240; }
+.kir-card.kir-blue   { --kir-color: #6eb8ff; --kir-rgb: 110, 184, 255; }
+.kir-card.kir-green  { --kir-color: #46d88b; --kir-rgb: 70, 216, 139; }
+.kir-card.kir-yellow { --kir-color: #ebb347; --kir-rgb: 235, 179, 71; }
+.kir-card.kir-orange { --kir-color: #f08c4b; --kir-rgb: 240, 140, 75; }
+.kir-card.kir-red    { --kir-color: #ea5555; --kir-rgb: 234, 85, 85; }
+.kir-card.kir-black  { --kir-color: #a6a6a6; --kir-rgb: 166, 166, 166; border-left-style: double; border-left-width: 4px; }
+.kir-card.kir-gray,
+.kir-card.kir-grey   { --kir-color: #8b929a; --kir-rgb: 139, 146, 154; }
+
+.kir-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kir-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.kir-name::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--kir-color);
+}
+
+.kir-level {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--kir-color);
+}
+
+.kir-trigger {
+  font-size: 14px;
+  line-height: 1.58;
+  color: #e0e0e0;
+  margin: 0;
+}
+
+.kir-roles {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.kir-role-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13.2px;
+  line-height: 1.5;
+}
+
+.kir-role {
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #bdbdbd;
+}
+
+.kir-duty {
+  color: #d6d6d6;
+}
+
+.kir-note {
+  margin: -10px 0 28px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 2px solid rgba(255, 255, 255, 0.42);
+  background: #000000;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+
+/* 2. САР (Служба / Силы аварийного реагирования) — Asymmetric 2-Col Feature */
+.sar-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  border: 1px solid var(--line);
+  background: #000000;
+  margin: 16px 0 30px;
+}
+
+.sar-media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: #000000;
+  overflow: hidden;
+}
+
+.sar-media img {
+  width: 100%;
+  flex: 1;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  filter: brightness(0.88) contrast(1.06) saturate(0.94);
+  transition: filter 0.38s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.sar-media:hover img {
+  filter: brightness(1.02) contrast(1.04) saturate(1.06);
+  transform: scale(1.03);
+}
+
+.sar-caption {
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
+  background: #000000;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.sar-body {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sar-body h3 {
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.sar-body p {
+  font-size: 14.8px;
+  line-height: 1.68;
+  color: #dfdfdf;
+  margin: 0;
+}
+
+.sar-specs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.sar-spec-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 13.8px;
+  line-height: 1.54;
+}
+
+.sar-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sar-spec-label {
+  font-family: var(--font-head);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #a8a8a8;
+}
+
+.sar-spec-val {
+  color: #e2e2e2;
+}
+
+.sar-boundary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  margin-top: 4px;
+}
+
+.sar-tier {
+  padding: 10px 12px;
+  border-right: 1px solid var(--line);
+  background: #000000;
+}
+
+.sar-tier:last-child {
+  border-right: none;
+}
+
+.sar-tier-name {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.sar-tier p {
+  font-size: 12.6px;
+  line-height: 1.48;
+  color: #c4c4c4;
+}
+
+/* 3. МОГ Filterable Directory (.mtf-filter-bar + .mtf-grid + .mtf-card) */
+.mtf-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 16px;
+}
+
+.mtf-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  background: #000000;
+  max-width: 100%;
+}
+
+.mtf-filter-btn {
+  position: relative;
+  background: #000000;
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--text-muted);
+  padding: 9px 15px;
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mtf-filter-btn:last-child {
+  border-right: none;
+}
+
+.mtf-filter-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mtf-filter-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.mtf-filter-btn.active {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.11) 100%);
+}
+
+.mtf-filter-btn.active::after {
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.mtf-count {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.mtf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 0 0 28px;
+}
+
+.mtf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-top: 2px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  background: #000000;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.mtf-card:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  border-top-color: #ffffff;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.mtf-card[hidden],
+.mtf-card.is-filtered-out {
+  display: none;
+}
+
+.mtf-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mtf-code {
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8cc4ff;
+}
+
+.mtf-profile {
+  font-size: 12px;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 2px 8px;
+  border-radius: 0;
+}
+
+.mtf-card h3,
+.mtf-card h4,
+.mtf-nickname {
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.mtf-card p,
+.mtf-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #dadada;
+  margin: 0;
+}
+
+.mtf-site23 {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  line-height: 1.52;
+  color: #bcbcbc;
+}
+
+/* 4. Site-23 Sector Stack (.sector-stack + .sector-row) & Full-Width Photo */
+.sector-stack {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 16px 0 28px;
+  background: #000000;
+}
+
+.sector-row {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s ease;
+}
+
+.sector-row:last-child {
+  border-bottom: none;
+}
+
+.sector-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sector-depth {
+  padding: 16px 16px 16px 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.sector-level {
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sector-clearance {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sector-info {
+  padding: 16px 0 16px 20px;
+}
+
+.sector-info h3,
+.sector-info h4,
+.sector-name {
+  font-family: var(--font-head);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 5px;
+}
+
+.sector-info p {
+  font-size: 14.4px;
+  line-height: 1.62;
+  color: #dcdcdc;
+  margin: 0;
+}
+
+.feature-photo-wide {
+  margin: 22px 0 28px;
+  border: 1px solid var(--line);
+  background: #000000;
+  overflow: hidden;
+}
+
+.feature-photo-wide img {
+  width: 100%;
+  max-height: 410px;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  filter: brightness(0.90) contrast(1.06) saturate(0.94);
+  transition: filter 0.4s var(--ease-out), transform 0.55s var(--ease-out);
+}
+
+.feature-photo-wide:hover img {
+  filter: brightness(1.02) contrast(1.04) saturate(1.06);
+  transform: scale(1.02);
+}
+
+.feature-photo-wide figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: #000000;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a4a4a4;
+}
+
+/* 5. Civil War Chronology Timeline (.timeline-strip + .timeline-item) */
+.timeline-strip {
+  --tl-accent: #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 18px 0 30px;
+  padding-left: 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.timeline-strip.theme-chaos {
+  --tl-accent: #46d88b;
+  border-left-color: rgba(70, 216, 139, 0.36);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 22px 0;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  background: var(--tl-accent);
+  border-radius: 0;
+}
+
+.timeline-date {
+  display: block;
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tl-accent);
+  margin-bottom: 4px;
+}
+
+.timeline-item h3,
+.timeline-item h4 {
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.timeline-item p {
+  font-size: 14.6px;
+  line-height: 1.66;
+  color: #dcdcdc;
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -2988,6 +3549,26 @@ input:focus-visible,
   100% { transform: translateX(-50%); }
 }
 
+@media (max-width: 960px) {
+  .kir-grid {
+    grid-template-columns: 1fr;
+  }
+  .sar-feature {
+    grid-template-columns: 1fr;
+  }
+  .sar-media {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .sar-media img {
+    min-height: 220px;
+    max-height: 300px;
+  }
+  .sar-body {
+    padding: 20px 18px;
+  }
+}
+
 @media (max-width: 860px) {
   .mobile-bar { display: flex; }
   .sidebar {
@@ -3003,9 +3584,14 @@ input:focus-visible,
   .wrap-wide, .wrap-article { padding: 20px 16px 32px; }
   .hero-header { padding: 40px 16px 30px; }
   .page-banner { padding: 26px 16px 22px; }
-  .portal-row, .portal-grid, .portal-grid.cols-3, .principles-strip, .rule-compare, .site-facts {
+  .portal-row, .portal-grid, .portal-grid.cols-3, .principles-strip, .rule-compare, .site-facts, .mtf-grid, .sar-boundary {
     grid-template-columns: 1fr;
   }
+  .sar-tier {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .sar-tier:last-child { border-bottom: none; }
   .portal-grid:has(> .portal-banner:nth-child(3):last-child) > .portal-banner:first-child {
     grid-column: auto;
     min-height: 176px;
@@ -3016,11 +3602,13 @@ input:focus-visible,
     padding: 14px 0 !important;
   }
   .principle-col:last-child, .site-fact:last-child { border-bottom: none; }
-  .mode-tabs {
+  .mode-tabs,
+  .mtf-filter-bar {
     display: flex;
     width: 100%;
   }
-  .mode-tab {
+  .mode-tab,
+  .mtf-filter-btn {
     flex: 1 1 auto;
     text-align: center;
     padding: 9px 12px;
@@ -3046,12 +3634,32 @@ input:focus-visible,
   .story-tab { border-bottom: 1px solid var(--line); }
   .story-copy { padding: 20px 16px; }
   .story-footer-bar { padding: 12px 16px; flex-wrap: wrap; }
+  .feature-photo-wide img { aspect-ratio: 16 / 9; }
 }
 
 @media (max-width: 680px) {
   .sanction-matrix,
   .codes-grid {
     grid-template-columns: 1fr;
+  }
+  .sector-row {
+    grid-template-columns: 1fr;
+  }
+  .sector-depth {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 0 8px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .sector-info {
+    padding: 10px 0 16px;
+  }
+  .kir-role-row,
+  .sar-spec-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
   .org-tier-row,
   .org-exec-row {
@@ -3093,6 +3701,11 @@ input:focus-visible,
   .rules-empty-state.open,
   .rules-empty-state.is-visible {
     animation: none;
+  }
+  .hero-line {
+    animation: none;
+    opacity: 0.85;
+    transform: none;
   }
   .film-track {
     animation: none;
