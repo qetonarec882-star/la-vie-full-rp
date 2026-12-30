@@ -63,24 +63,20 @@
   }
 
   function renderRoute(route, shouldScroll) {
-    // Switch active page view
     document.querySelectorAll('.page-view').forEach(view => {
       view.classList.toggle('active', view.getAttribute('data-view') === route);
     });
 
-    // Update top-level sidebar image tiles
     document.querySelectorAll('.nav-tile-wrap[data-tile-route]').forEach(wrap => {
       const target = wrap.getAttribute('data-tile-route');
       const isMatch = route === target || (target !== 'about' && route.startsWith(target + '/'));
       wrap.classList.toggle('is-active', isMatch);
     });
 
-    // Update sub-section sidebar banner strips
     document.querySelectorAll('.nav-subtile[data-route]').forEach(sub => {
       sub.classList.toggle('active', sub.getAttribute('data-route') === route);
     });
 
-    // Auto-expand parent sidebar group for subpage routes
     if (route.startsWith('lore/')) {
       const g = document.getElementById('navGroupLore');
       if (g) g.classList.remove('collapsed');
@@ -97,7 +93,6 @@
     }
   }
 
-  // Smooth link interception
   document.querySelectorAll('a[data-route]').forEach(link => {
     link.addEventListener('click', (e) => {
       const route = link.getAttribute('data-route');
@@ -115,7 +110,93 @@
     renderRoute(getRouteFromHash(), true);
   });
 
-  // Lightbox image zoom
+  // =========================================================================
+  // INTERACTIVE DOSSIER SPLIT TABLES (LEFT ROW -> RIGHT DETAIL WITH GLOW)
+  // =========================================================================
+  document.querySelectorAll('[data-dossier]').forEach(container => {
+    const rows = container.querySelectorAll('.dossier-row[data-target]');
+    const panels = container.querySelectorAll('.dossier-panel[data-panel]');
+    const detailWrap = container.querySelector('.dossier-detail-wrap');
+
+    function activateRow(row) {
+      const targetId = row.getAttribute('data-target');
+      rows.forEach(r => {
+        const isActive = r === row;
+        r.classList.toggle('active', isActive);
+        r.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const customAccent = row.getAttribute('data-accent');
+      const customRgb = row.getAttribute('data-rgb');
+      if (detailWrap && customAccent && customRgb) {
+        detailWrap.style.setProperty('--active-accent', customAccent);
+        detailWrap.style.setProperty('--panel-accent-rgb', customRgb);
+      }
+
+      panels.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-panel') === targetId);
+      });
+    }
+
+    rows.forEach(row => {
+      row.addEventListener('click', () => activateRow(row));
+    });
+
+    // Sync initial active row accent if present
+    const initial = container.querySelector('.dossier-row.active');
+    if (initial) activateRow(initial);
+  });
+
+  // =========================================================================
+  // MODE TABS (e.g. Уровни допуска 0–5 / Классы персонала A–E)
+  // =========================================================================
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const buttons = group.querySelectorAll('.mode-tab[data-tab-target]');
+    const panes = group.querySelectorAll('.tab-pane[data-tab-pane]');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tab-target');
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+        panes.forEach(p => p.classList.toggle('active', p.getAttribute('data-tab-pane') === id));
+      });
+    });
+  });
+
+  // =========================================================================
+  // INTERACTIVE ACS HORIZONTAL SCALE
+  // =========================================================================
+  document.querySelectorAll('[data-acs]').forEach(acs => {
+    const steps = acs.querySelectorAll('.acs-step[data-acs-target]');
+    const panels = acs.querySelectorAll('.acs-panel[data-acs-panel]');
+
+    steps.forEach(step => {
+      step.addEventListener('click', () => {
+        const id = step.getAttribute('data-acs-target');
+        steps.forEach(s => s.classList.toggle('active', s === step));
+        panels.forEach(p => p.classList.toggle('active', p.getAttribute('data-acs-panel') === id));
+      });
+    });
+  });
+
+  // =========================================================================
+  // RP RULES VIEW TOGGLE (INTERACTIVE TABLE vs FULL FLAT LIST)
+  // =========================================================================
+  const rulesToggleBtn = document.getElementById('toggleRulesFlat');
+  const rulesInteractive = document.getElementById('rulesInteractive');
+  const rulesFlatList = document.getElementById('rulesFlatList');
+
+  if (rulesToggleBtn && rulesInteractive && rulesFlatList) {
+    rulesToggleBtn.addEventListener('click', () => {
+      const showingFlat = rulesFlatList.classList.toggle('open');
+      rulesInteractive.style.display = showingFlat ? 'none' : '';
+      rulesToggleBtn.textContent = showingFlat ? 'Интерактивный режим' : 'Показать все правила списком';
+    });
+  }
+
+  // =========================================================================
+  // LIGHTBOX IMAGE ZOOM
+  // =========================================================================
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
