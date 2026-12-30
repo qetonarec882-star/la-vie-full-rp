@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const VALID_ROUTES = new Set([
+  const VALID_ROUTES = [
     'about',
     'lore',
     'lore/scp-foundation',
@@ -10,9 +10,9 @@
     'lore/n01-nisorios',
     'rules',
     'rules/basic-rp'
-  ]);
+  ];
 
-  const PAGE_TITLES = {
+  const ROUTE_TITLES = {
     'about': 'La vie Full RP — О нас',
     'lore': 'Лор сервера — La vie Full RP',
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
@@ -27,111 +27,128 @@
   const backdrop = document.getElementById('sidebarBackdrop');
   const burgerBtn = document.getElementById('burgerBtn');
 
-  function closeSidebar() {
-    sidebar?.classList.remove('open');
-    backdrop?.classList.remove('open');
+  function openMobileMenu() {
+    sidebar.classList.add('open');
+    backdrop.classList.add('open');
   }
 
-  burgerBtn?.addEventListener('click', () => {
-    sidebar?.classList.toggle('open');
-    backdrop?.classList.toggle('open');
-  });
+  function closeMobileMenu() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
 
-  backdrop?.addEventListener('click', closeSidebar);
+  if (burgerBtn) {
+    burgerBtn.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) closeMobileMenu();
+      else openMobileMenu();
+    });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', closeMobileMenu);
+  }
 
-  // Sidebar collapsible groups
-  document.querySelectorAll('[data-toggle-group]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-toggle-group');
-      document.getElementById(id)?.classList.toggle('collapsed');
+  // Collapsible sidebar groups
+  document.querySelectorAll('[data-toggle-group]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const group = document.getElementById(btn.getAttribute('data-toggle-group'));
+      if (group) group.classList.toggle('collapsed');
     });
   });
 
-  function renderRoute(rawRoute) {
-    const route = VALID_ROUTES.has(rawRoute) ? rawRoute : 'about';
+  function getRouteFromHash() {
+    const raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
+    return VALID_ROUTES.includes(raw) ? raw : 'about';
+  }
 
-    document.querySelectorAll('.page-view').forEach((view) => {
+  function renderRoute(route, shouldScroll) {
+    // Switch active page view
+    document.querySelectorAll('.page-view').forEach(view => {
       view.classList.toggle('active', view.getAttribute('data-view') === route);
     });
 
-    document.querySelectorAll('[data-route]').forEach((link) => {
-      if (link.classList.contains('nav-link') || link.classList.contains('nav-sublink')) {
-        link.classList.toggle('active', link.getAttribute('data-route') === route);
-      }
+    // Update top-level sidebar image tiles
+    document.querySelectorAll('.nav-tile-wrap[data-tile-route]').forEach(wrap => {
+      const target = wrap.getAttribute('data-tile-route');
+      const isMatch = route === target || (target !== 'about' && route.startsWith(target + '/'));
+      wrap.classList.toggle('is-active', isMatch);
     });
 
-    // Ensure parent nav group is expanded when viewing a subpage
-    if (route.startsWith('lore')) {
-      document.getElementById('navGroupLore')?.classList.remove('collapsed');
-    } else if (route.startsWith('rules')) {
-      document.getElementById('navGroupRules')?.classList.remove('collapsed');
+    // Update sub-section sidebar banner strips
+    document.querySelectorAll('.nav-subtile[data-route]').forEach(sub => {
+      sub.classList.toggle('active', sub.getAttribute('data-route') === route);
+    });
+
+    // Auto-expand parent sidebar group for subpage routes
+    if (route.startsWith('lore/')) {
+      const g = document.getElementById('navGroupLore');
+      if (g) g.classList.remove('collapsed');
+    } else if (route.startsWith('rules/')) {
+      const g = document.getElementById('navGroupRules');
+      if (g) g.classList.remove('collapsed');
     }
 
-    document.title = PAGE_TITLES[route] || 'La vie Full RP';
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    closeSidebar();
+    document.title = ROUTE_TITLES[route] || 'La vie Full RP';
+    closeMobileMenu();
+
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }
 
-  function currentHashRoute() {
-    return (window.location.hash || '#about').replace(/^#\/?/, '') || 'about';
-  }
-
-  window.addEventListener('hashchange', () => renderRoute(currentHashRoute()));
-
-  document.querySelectorAll('a[data-route]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const r = a.getAttribute('data-route');
-      if (r && VALID_ROUTES.has(r)) {
-        e.preventDefault();
-        if (currentHashRoute() !== r) {
-          window.location.hash = '#' + r;
-        } else {
-          renderRoute(r);
-        }
+  // Smooth link interception
+  document.querySelectorAll('a[data-route]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const route = link.getAttribute('data-route');
+      if (!VALID_ROUTES.includes(route)) return;
+      e.preventDefault();
+      if (window.location.hash !== '#' + route) {
+        window.location.hash = '#' + route;
+      } else {
+        renderRoute(route, true);
       }
     });
   });
 
-  // Expand / collapse all accordion items inside a container
-  document.querySelectorAll('[data-toggle-all]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const container = document.getElementById(btn.getAttribute('data-toggle-all'));
-      if (!container) return;
-      const items = Array.from(container.querySelectorAll('details'));
-      const anyClosed = items.some((d) => !d.open);
-      items.forEach((d) => { d.open = anyClosed; });
-    });
+  window.addEventListener('hashchange', () => {
+    renderRoute(getRouteFromHash(), true);
   });
 
-  // Image lightbox zoom
+  // Lightbox image zoom
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
 
-  function closeLightbox() {
-    lightbox?.classList.remove('open');
+  function openLightbox(src, caption) {
+    lightboxImg.src = src;
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
   }
 
-  document.querySelectorAll('img[data-zoom]').forEach((img) => {
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  }
+
+  document.querySelectorAll('img[data-zoom]').forEach(img => {
     img.addEventListener('click', () => {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = img.getAttribute('src') || '';
-      lightboxImg.alt = img.getAttribute('alt') || '';
-      if (lightboxCaption) {
-        lightboxCaption.textContent = img.getAttribute('data-caption') || img.getAttribute('alt') || '';
-      }
-      lightbox.classList.add('open');
+      openLightbox(img.src, img.getAttribute('data-caption') || img.alt);
     });
   });
 
-  lightboxClose?.addEventListener('click', closeLightbox);
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
   });
 
-  renderRoute(currentHashRoute());
+  renderRoute(getRouteFromHash(), false);
 })();
