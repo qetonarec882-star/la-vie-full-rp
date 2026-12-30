@@ -163,6 +163,60 @@
   });
 
   // =========================================================================
+  // PROJECT «NISORIOS» HORIZONTAL ORBITAL CHRONICLE
+  // =========================================================================
+  document.querySelectorAll('[data-chronicle]').forEach(root => {
+    const steps = Array.from(root.querySelectorAll('.chronicle-step[data-step-idx]'));
+    const panes = Array.from(root.querySelectorAll('.chronicle-pane[data-pane-idx]'));
+    const progressBar = root.querySelector('.chronicle-progress');
+    const briefBox = root.querySelector('.chronicle-brief');
+    const prevBtn = root.querySelector('[data-chron-prev]');
+    const nextBtn = root.querySelector('[data-chron-next]');
+    const counter = root.querySelector('.chronicle-counter');
+    let current = 0;
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= steps.length) return;
+      current = idx;
+
+      steps.forEach((step, i) => {
+        step.classList.toggle('active', i === current);
+        step.classList.toggle('passed', i < current);
+        step.setAttribute('aria-selected', i === current ? 'true' : 'false');
+      });
+
+      panes.forEach((pane, i) => {
+        pane.classList.toggle('active', i === current);
+      });
+
+      if (progressBar && steps.length > 1) {
+        const pct = (current / (steps.length - 1)) * 80;
+        progressBar.style.width = pct + '%';
+      }
+
+      const activeStep = steps[current];
+      if (briefBox && activeStep) {
+        const acc = activeStep.getAttribute('data-accent') || '#6eb8ff';
+        const rgb = activeStep.getAttribute('data-rgb') || '110, 184, 255';
+        briefBox.style.setProperty('--brief-accent', acc);
+        briefBox.style.setProperty('--brief-rgb', rgb);
+      }
+
+      if (prevBtn) prevBtn.disabled = current === 0;
+      if (nextBtn) nextBtn.disabled = current === steps.length - 1;
+      if (counter) counter.textContent = (current + 1) + ' / ' + steps.length;
+    }
+
+    steps.forEach((step, i) => {
+      step.addEventListener('click', () => goTo(i));
+    });
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    goTo(0);
+  });
+
+  // =========================================================================
   // INTERACTIVE ACS HORIZONTAL SCALE
   // =========================================================================
   document.querySelectorAll('[data-acs]').forEach(acs => {
