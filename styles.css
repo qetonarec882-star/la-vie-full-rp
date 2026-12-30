@@ -832,37 +832,41 @@ a {
 }
 
 /* ==========================================================================
-   INTRO PROSE + MOVING VERTICAL ARCHIVE FILMSTRIP (PAUSES & COLORS ON HOVER)
+   INTRO PROSE + FULL-HEIGHT MOVING VERTICAL ARCHIVE FILMSTRIP
    ========================================================================== */
 .prose-with-strip {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
   gap: 32px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .film-reel {
   position: relative;
-  height: 440px;
+  align-self: stretch;
+  min-height: 360px;
   overflow: hidden;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
   background: #000000;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .film-reel.compact {
-  height: 360px;
+  min-height: 320px;
 }
 
 .film-track {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   will-change: transform;
-  animation: filmScrollUp 30s linear infinite;
+  animation: filmScrollUp 32s linear infinite;
 }
 
 .film-reel:hover .film-track {
@@ -1763,7 +1767,163 @@ a {
 }
 
 /* ==========================================================================
-   INTERACTIVE KAO CONSTRUCTOR (КАОМ / КАОНМ + 5 SCALES + LIVE CLASSIFIER)
+   KAO THEORY REFERENCE TABLES (SUBTYPES & 5-INDEX SPECIFICATION)
+   ========================================================================== */
+.kao-branch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--line);
+  margin: 14px 0 26px;
+}
+
+.kao-branch-col {
+  padding: 20px 22px;
+  border-right: 1px solid var(--line);
+  background: #000000;
+}
+
+.kao-branch-col:last-child {
+  border-right: none;
+}
+
+.kao-branch-code {
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.kao-branch-col h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.kao-branch-col > p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #d6d6d6;
+  margin-bottom: 14px;
+}
+
+.kao-subtype-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.kao-subtype-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  line-height: 1.58;
+  color: #dadada;
+}
+
+.kao-subtype-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.kao-sub-tag {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 6px;
+  margin-right: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  color: #ffffff;
+}
+
+.kao-index-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 26px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.kao-index-table th,
+.kao-index-table td {
+  padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kao-index-table th {
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.kao-index-table td {
+  color: #d8d8d8;
+  line-height: 1.55;
+}
+
+.kao-idx-code {
+  font-family: var(--font-head);
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.kao-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.kao-subtype-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kao-sub-btn {
+  background: #000000;
+  border: 1px solid var(--line);
+  color: #bdbdbd;
+  padding: 5px 11px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.kao-sub-btn:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.kao-sub-btn.active {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ==========================================================================
+   INTERACTIVE KAO CONSTRUCTOR (КАОМ / КАОНМ + SUBTYPES + 5 SCALES)
    ========================================================================== */
 .kao-builder {
   border: 1px solid var(--line);
@@ -2287,10 +2447,13 @@ a {
 @media (max-width: 1120px) {
   .about-columns { grid-template-columns: 1fr; gap: 24px; }
   .prose-with-strip { grid-template-columns: 1fr; gap: 20px; }
-  .film-reel, .film-reel.compact { height: 220px; border-left: none; border-right: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
-  .film-track { flex-direction: row; width: max-content; animation: filmScrollLeft 32s linear infinite; }
+  .film-reel, .film-reel.compact { height: 220px; min-height: 220px; border-left: none; border-right: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
+  .film-track { position: static; flex-direction: row; width: max-content; animation: filmScrollLeft 32s linear infinite; }
   .film-track .strip-frame { width: 260px; }
   .dossier-split { grid-template-columns: 260px 1fr; }
+  .kao-branch-grid { grid-template-columns: 1fr; }
+  .kao-branch-col { border-right: none; border-bottom: 1px solid var(--line); }
+  .kao-branch-col:last-child { border-bottom: none; }
   .kao-body { grid-template-columns: 1fr; }
   .kao-controls { border-right: none; border-bottom: 1px solid var(--line); }
   .story-chapter.active { grid-template-columns: 1fr; }
