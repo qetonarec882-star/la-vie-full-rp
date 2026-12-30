@@ -1650,12 +1650,24 @@ a {
   display: block;
 }
 
-/* Interactive ACS Horizontal Scale (Dark -> Vlam -> Keneq -> Ekhi -> Amida) */
+/* Interactive Horizontal Scales (VEDIST 6-step / ACS 5-step) */
 .acs-bar {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   border: 1px solid var(--line);
   margin: 14px 0 0;
+}
+
+.acs-bar.six-cols {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.acs-bar.six-cols .acs-step {
+  padding: 12px 6px;
+}
+
+.acs-bar.six-cols .acs-step-ru {
+  font-size: 12.4px;
 }
 
 .acs-step {
@@ -1805,6 +1817,227 @@ a {
   font-weight: 800;
   color: #ffffff;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   S7-APCS INTEGRAL THREAT INDEX (ИПУ) INTERACTIVE MATRIX & REFERENCE GRIDS
+   ========================================================================== */
+.ipu-workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 1.15fr) minmax(320px, 1fr);
+  border: 1px solid var(--line);
+  background: #000000;
+  margin: 14px 0 26px;
+}
+
+.ipu-grid-side {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ipu-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+
+.ipu-table th {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.ipu-table th.ipu-row-head {
+  text-align: left;
+  padding-right: 8px;
+  white-space: nowrap;
+  color: #cfcfcf;
+}
+
+.ipu-cell {
+  width: 100%;
+  height: 36px;
+  border: 1px solid rgba(var(--cell-rgb), 0.34);
+  background: rgba(var(--cell-rgb), 0.09);
+  color: #ededed;
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, color 0.18s ease;
+}
+
+.ipu-cell.zone-green { --cell-color: #46d88b; --cell-rgb: 70, 216, 139; }
+.ipu-cell.zone-amber { --cell-color: #ebb347; --cell-rgb: 235, 179, 71; }
+.ipu-cell.zone-red   { --cell-color: #ea5555; --cell-rgb: 234, 85, 85; }
+.ipu-cell.zone-k     { --cell-color: #ff3355; --cell-rgb: 255, 51, 85; }
+.ipu-cell.zone-blue  { --cell-color: #64b2ff; --cell-rgb: 100, 178, 255; }
+.ipu-cell.zone-vio   { --cell-color: #b888f5; --cell-rgb: 184, 136, 245; }
+.ipu-cell.zone-gray  { --cell-color: #a6a6a6; --cell-rgb: 166, 166, 166; }
+
+.ipu-cell:hover {
+  border-color: var(--cell-color);
+  background: rgba(var(--cell-rgb), 0.22);
+  color: #ffffff;
+}
+
+.ipu-cell.active {
+  border-color: var(--cell-color);
+  background: rgba(var(--cell-rgb), 0.30);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(var(--cell-rgb), 0.45), inset 0 0 0 1px rgba(var(--cell-rgb), 0.45);
+}
+
+.ipu-special-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.ipu-special-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.ipu-special-bar .ipu-cell {
+  width: auto;
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.ipu-detail {
+  --det-color: #ebb347;
+  --det-rgb: 235, 179, 71;
+  padding: 22px 24px;
+  background: radial-gradient(ellipse 80% 55% at 100% 0%, rgba(var(--det-rgb), 0.12) 0%, transparent 65%), #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ipu-detail-kicker {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--det-color);
+  margin-bottom: 4px;
+}
+
+.ipu-detail-code {
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(var(--det-rgb), 0.4);
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ipu-detail p {
+  font-size: 14.6px;
+  line-height: 1.66;
+  color: #e0e0e0;
+  margin-bottom: 10px;
+}
+
+.ipu-detail-meta {
+  margin-top: 6px;
+  padding: 5px 0 5px 13px;
+  border-left: 2px solid var(--det-color);
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: #cfcfcf;
+}
+
+.ipu-detail-meta div {
+  margin-bottom: 4px;
+}
+
+.ipu-detail-meta div:last-child {
+  margin-bottom: 0;
+}
+
+/* Two-column clean ruled reference grid (for Activation types, K-scenarios, Hazard tags) */
+.s7-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0 28px;
+}
+
+.s7-ref-item {
+  padding: 13px 18px 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid var(--line);
+}
+
+.s7-ref-item:nth-child(2n) {
+  padding-left: 18px;
+  padding-right: 0;
+  border-right: none;
+}
+
+.s7-ref-item:last-child {
+  border-bottom: none;
+}
+
+.s7-ref-item:nth-last-child(2):nth-child(odd) {
+  border-bottom: none;
+}
+
+.s7-ref-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: none;
+  padding-right: 0;
+}
+
+.s7-ref-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.s7-tag-num {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.s7-ref-item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.s7-ref-item p {
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: #d0d0d0;
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -2149,6 +2382,8 @@ a {
   .film-track { position: static; flex-direction: row; width: max-content; animation: filmScrollLeft 32s linear infinite; }
   .film-track .strip-frame { width: 260px; }
   .dossier-split { grid-template-columns: 260px 1fr; }
+  .ipu-workspace { grid-template-columns: 1fr; }
+  .ipu-grid-side { border-right: none; border-bottom: 1px solid var(--line); }
   .story-chapter.active { grid-template-columns: 1fr; }
   .story-visual { border-right: none; border-bottom: 1px solid var(--line); max-height: 260px; }
 }
@@ -2180,8 +2415,11 @@ a {
   .dossier-split { grid-template-columns: 1fr; }
   .dossier-list { border-right: none; border-bottom: 1px solid var(--line); }
   .dossier-detail-wrap { padding: 18px 16px; }
-  .acs-bar { grid-template-columns: repeat(2, 1fr); }
+  .acs-bar, .acs-bar.six-cols { grid-template-columns: repeat(2, 1fr); }
   .acs-step { border-bottom: 1px solid var(--line); }
+  .s7-ref-grid { grid-template-columns: 1fr; }
+  .s7-ref-item { padding: 12px 0 !important; border-right: none !important; border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
+  .s7-ref-item:last-child { border-bottom: none !important; }
   .story-tabs { grid-template-columns: repeat(2, 1fr); }
   .story-tab { border-bottom: 1px solid var(--line); }
   .story-copy { padding: 20px 16px; }
