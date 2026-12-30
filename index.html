@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
 
@@ -260,6 +260,9 @@
             <p>
               Веками люди жили в страхе перед неизвестным. Смысл существования Фонда в том, чтобы человечество жило в привычном, нормальном мире — даже не подозревая, что за невидимым барьером, называемым <strong>«Завесой»</strong>, скрываются аномалии, способные сломать законы физики или стереть цивилизацию.
             </p>
+            <p>
+              Масштаб организации выходит за пределы одной Земли: Фонд располагает <strong>технологиями связи и перехода между параллельными вселенными</strong> и входит в контур <strong>Межвселенского Союза Фонда (МСФ)</strong>. Однако к межреальностным переходам прибегают лишь в самых крайних случаях — любой прокол границы между мирами несёт риск пространственной нестабильности, заноса чужих аномалий и обрушения «Завесы». Поэтому каждое отделение старается удерживать угрозы своими силами.
+            </p>
             <blockquote>
               Мы действуем в тени, чтобы остальные могли жить на свету.
             </blockquote>
@@ -280,161 +283,243 @@
             </div>
           </div>
 
-          <h2>Внутренние службы и структура Фонда</h2>
-          <p class="section-hint">Нажми на любой орган или службу в таблице слева, чтобы открыть подробное описание сбоку.</p>
+          <h2>Иерархия и структура Фонда</h2>
+          <p class="section-hint">Нажми на любой узел схемы слева — сбоку откроется подробное описание его полномочий и места в системе.</p>
 
-          <div class="dossier-split" data-dossier>
-            <div class="dossier-list" role="tablist">
-              <button type="button" class="dossier-row active" data-target="scp-o5" data-accent="#ffffff" data-rgb="255, 255, 255" role="tab" aria-selected="true">
-                <span class="dossier-symbol">O5</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Совет O5 и Администратор</span>
-                  <span class="dossier-row-sub">Верховное управление Фондом</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+          <div class="org-workspace" data-dossier>
+            <div class="org-tree-canvas">
+              <div class="org-tree" role="tablist">
+                <!-- Уровень 1: МСФ -->
+                <div class="tree-branch">
+                  <button type="button" class="org-node apex active" data-target="scp-msf" data-accent="#86b6e8" data-rgb="134, 182, 232" style="--node-accent:#86b6e8; --node-rgb:134,182,232;" role="tab" aria-selected="true">
+                    <span class="org-node-title">МСФ</span>
+                    <span class="org-node-sub">Межвселенский Союз</span>
+                  </button>
 
-              <button type="button" class="dossier-row" data-target="scp-ec" data-accent="#9dc4ff" data-rgb="157, 196, 255" role="tab" aria-selected="false">
-                <span class="dossier-symbol">КПЭ</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Комитет по этике</span>
-                  <span class="dossier-row-sub">Контроль границ допустимого</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                  <!-- Уровень 2: Совет O5 и КПЭ на одном уровне (паритет 1965 г.) -->
+                  <div class="tree-children">
+                    <span class="org-parity-badge">Паритет с 1965 г.</span>
 
-              <button type="button" class="dossier-row" data-target="scp-sci" data-accent="#7ec8f8" data-rgb="126, 200, 248" role="tab" aria-selected="false">
-                <span class="dossier-symbol">НС</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Научная служба</span>
-                  <span class="dossier-row-sub">Исследования и эксперименты</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                    <!-- Левая ветвь: Совет O5 -->
+                    <div class="tree-branch">
+                      <button type="button" class="org-node wide" data-target="scp-o5" data-accent="#ffffff" data-rgb="255, 255, 255" style="--node-accent:#ffffff; --node-rgb:255,255,255;" role="tab" aria-selected="false">
+                        <span class="org-node-title">Совет O5</span>
+                        <span class="org-node-sub">Совет Смотрителей</span>
+                      </button>
 
-              <button type="button" class="dossier-row" data-target="scp-sec" data-accent="#d9e0ea" data-rgb="217, 224, 234" role="tab" aria-selected="false">
-                <span class="dossier-symbol">СБ</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Служба безопасности</span>
-                  <span class="dossier-row-sub">Охрана комплексов и персонала</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                      <!-- Уровень 3 (левая ветвь): Штаб O4, DIRA, МОГ -->
+                      <div class="tree-children">
+                        <div class="tree-branch">
+                          <button type="button" class="org-node" data-target="scp-o4" data-accent="#d4e4f7" data-rgb="212, 228, 247" style="--node-accent:#d4e4f7; --node-rgb:212,228,247;" role="tab" aria-selected="false">
+                            <span class="org-node-title">Штаб O4</span>
+                            <span class="org-node-sub">Управление</span>
+                          </button>
 
-              <button type="button" class="dossier-row" data-target="scp-isd" data-accent="#eb7878" data-rgb="235, 120, 120" role="tab" aria-selected="false">
-                <span class="dossier-symbol">ОВБ</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Отдел внутренней безопасности</span>
-                  <span class="dossier-row-sub">Контрразведка и лояльность</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                          <!-- Уровень 4 (под Штабом O4): ЛРР и ОТУР -->
+                          <div class="tree-children">
+                            <div class="tree-branch">
+                              <button type="button" class="org-node" data-target="scp-lrr" data-accent="#9dc4ff" data-rgb="157, 196, 255" style="--node-accent:#9dc4ff; --node-rgb:157,196,255;" role="tab" aria-selected="false">
+                                <span class="org-node-title">ЛРР</span>
+                                <span class="org-node-sub">На местах</span>
+                              </button>
+                            </div>
+                            <div class="tree-branch">
+                              <button type="button" class="org-node" data-target="scp-otur" data-accent="#9dc4ff" data-rgb="157, 196, 255" style="--node-accent:#9dc4ff; --node-rgb:157,196,255;" role="tab" aria-selected="false">
+                                <span class="org-node-title">ОТУР</span>
+                                <span class="org-node-sub">Планирование</span>
+                              </button>
+                            </div>
+                          </div>
 
-              <button type="button" class="dossier-row" data-target="scp-mtf" data-accent="#86b6e8" data-rgb="134, 182, 232" role="tab" aria-selected="false">
-                <span class="dossier-symbol">МОГ</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Мобильные оперативные группы</span>
-                  <span class="dossier-row-sub">Элита быстрого реагирования</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                          <!-- Уровень 5: Службы Фонда -->
+                          <div class="tree-converge">
+                            <button type="button" class="org-node base-wide" data-target="scp-services" data-accent="#cfcfcf" data-rgb="207, 207, 207" style="--node-accent:#cfcfcf; --node-rgb:207,207,207;" role="tab" aria-selected="false">
+                              <span class="org-node-title">Службы Фонда</span>
+                              <span class="org-node-sub">Зоны и Участки</span>
+                            </button>
+                          </div>
+                        </div>
 
-              <button type="button" class="dossier-row" data-target="scp-sites" data-accent="#bdbdbd" data-rgb="189, 189, 189" role="tab" aria-selected="false">
-                <span class="dossier-symbol">З/У</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Зоны, Участки и медотдел</span>
-                  <span class="dossier-row-sub">Инфраструктура и обеспечение</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                        <div class="tree-branch">
+                          <button type="button" class="org-node" data-target="scp-dira" data-accent="#6eb8ff" data-rgb="110, 184, 255" style="--node-accent:#6eb8ff; --node-rgb:110,184,255;" role="tab" aria-selected="false">
+                            <span class="org-node-title">DIRA</span>
+                            <span class="org-node-sub">Спецпроекты</span>
+                          </button>
+                        </div>
+
+                        <div class="tree-branch">
+                          <button type="button" class="org-node" data-target="scp-mtf" data-accent="#86b6e8" data-rgb="134, 182, 232" style="--node-accent:#86b6e8; --node-rgb:134,182,232;" role="tab" aria-selected="false">
+                            <span class="org-node-title">МОГ</span>
+                            <span class="org-node-sub">Опергруппы</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Правая ветвь: КПЭ -->
+                    <div class="tree-branch">
+                      <button type="button" class="org-node wide" data-target="scp-ec" data-accent="#ebb347" data-rgb="235, 179, 71" style="--node-accent:#ebb347; --node-rgb:235,179,71;" role="tab" aria-selected="false">
+                        <span class="org-node-title">КПЭ</span>
+                        <span class="org-node-sub">Комитет по этике</span>
+                      </button>
+
+                      <!-- Уровень 3 (правая ветвь): ОВБ и СВТ -->
+                      <div class="tree-children">
+                        <div class="tree-branch">
+                          <button type="button" class="org-node" data-target="scp-isd" data-accent="#ea6868" data-rgb="234, 104, 104" style="--node-accent:#ea6868; --node-rgb:234,104,104;" role="tab" aria-selected="false">
+                            <span class="org-node-title">ОВБ</span>
+                            <span class="org-node-sub">Безопасность</span>
+                          </button>
+                        </div>
+                        <div class="tree-branch">
+                          <button type="button" class="org-node" data-target="scp-svt" data-accent="#e8a45c" data-rgb="232, 164, 92" style="--node-accent:#e8a45c; --node-rgb:232,164,92;" role="tab" aria-selected="false">
+                            <span class="org-node-title">СВТ</span>
+                            <span class="org-node-sub">Трибунал</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="dossier-detail-wrap">
-              <div class="dossier-panel active" data-panel="scp-o5">
-                <div class="dossier-kicker">Высшее руководство · Уровень 5</div>
-                <h3>Совет O5 (Совет Смотрителей) и Администратор</h3>
+              <div class="dossier-panel active" data-panel="scp-msf">
+                <div class="dossier-kicker">Надмировой уровень · Внешние наблюдатели</div>
+                <h3>МСФ — Межвселенский Союз Фонда</h3>
                 <p>
-                  Высший коллегиальный орган Фонда, состоящий из тринадцати руководителей под номерами <strong>O5-1 — O5-13</strong>. Их личности строго засекречены даже от директоров комплексов, а прямой контакт с аномалиями им запрещён.
+                  Высший координационный совет, объединяющий внешних наблюдателей и представителей отделений Фонда из множества параллельных вселенных. Задача МСФ — удерживать устойчивость реальностей и не допустить гибели человечества в масштабе мультивселенной.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Принимают стратегические решения и утверждают сверхсекретные программы вроде проекта «Nisorios».</li>
-                  <li>Личной охраной и исполнителем особых поручений Совета выступает элитная <strong>МОГ Альфа-1 («Багряная Десница»)</strong>.</li>
-                  <li>Выше или в стороне от Совета в архивах упоминается <strong>Администратор</strong> — легендарный основатель, вмешивающийся лишь в крайних случаях.</li>
+                  <li>Ведёт стратегический надзор над земным Советом O5 и КПЭ, не вмешиваясь в повседневное управление комплексами.</li>
+                  <li>Хранит межмировые протоколы резервного восстановления на случай глобальных сценариев конца света класса K.</li>
+                </ul>
+                <div class="dossier-note">Хотя Фонд владеет технологиями связи и переходов между вселенными, их используют лишь в самых крайних случаях — каждый открытый мост между мирами опасен разломами реальности и утечкой чужих аномалий.</div>
+              </div>
+
+              <div class="dossier-panel" data-panel="scp-o5">
+                <div class="dossier-kicker">Высшее руководство · Уровень 5</div>
+                <h3>Совет O5 (Совет Смотрителей)</h3>
+                <p>
+                  Тринадцать верховных руководителей земного отделения Фонда под номерами <strong>O5-1 — O5-13</strong>. Их имена, лица и местонахождение строго засекречены даже от директоров Зон, а прямой контакт с аномалиями им запрещён.
+                </p>
+                <ul class="dossier-bullets">
+                  <li>Определяют стратегию содержания, утверждают сверхсекретные программы уровня «Nisorios» и руководят Штабом O4, DIRA и МОГ.</li>
+                  <li>Личной гвардией и исполнителем особых поручений Совета выступает элитная <strong>МОГ Альфа-1 («Багряная десница»)</strong>.</li>
+                  <li>С 1965 года делят высшую ступень управления с Комитетом по этике (КПЭ).</li>
                 </ul>
               </div>
 
               <div class="dossier-panel" data-panel="scp-ec">
-                <div class="dossier-kicker">Независимый надзор</div>
-                <h3>Комитет по этике (КПЭ)</h3>
+                <div class="dossier-kicker">Высшее руководство · Паритет с 1965 года</div>
+                <h3>КПЭ — Комитет по этике</h3>
                 <p>
-                  Один из самых влиятельных органов внутри Фонда. Вопреки мифу о том, что «у секретной организации нет морали», КПЭ обладает реальными полномочиями пересматривать протоколы содержания и спорить даже с Советом O5.
+                  Вопреки распространённому заблуждению, КПЭ стоит на <strong>одном уровне с Советом O5</strong>. Так сложилось ещё на заре становления Фонда на нашей планете в <strong>1965 году</strong>: из-за острого кадрового голода Смотрители физически не успевали одновременно вести содержание, разведку, расширение сети комплексов и внутренний контроль.
                 </p>
-                <ul class="dossier-bullets">
-                  <li>Оценивает не гуманность саму по себе, а соотношение цены и результата — пресекает бессмысленную жестокость и лишние жертвы.</li>
-                  <li>Следит за обращением с персоналом класса D и разумными аномалиями.</li>
-                </ul>
-                <div class="dossier-note">Лозунг Комитета: «Фонд существует для того, чтобы защищать человечность, а не уничтожать её».</div>
+                <p>
+                  Тогда был основан Комитет по этике. На бумаге его оформили как «независимого оценщика», чтобы сохранить единый образ командования — но на деле КПЭ сразу получил реальные рычаги власти наравне с O5, а также прямое управление ОВБ и СВТ.
+                </p>
+                <div class="dossier-note">Две ветви сдерживают друг друга — хотя в крайних ситуациях (как при утверждении проекта «Nisorios») Совет O5 способен продавить решение вопреки протестам Комитета.</div>
               </div>
 
-              <div class="dossier-panel" data-panel="scp-sci">
-                <div class="dossier-kicker">Исследовательское ядро</div>
-                <h3>Научная служба</h3>
+              <div class="dossier-panel" data-panel="scp-o4">
+                <div class="dossier-kicker">Исполнительное командование · Ветвь O5</div>
+                <h3>Штаб O4</h3>
                 <p>
-                  Мозговой центр каждого комплекса. Учёные и исследователи изучают природу аномалий, ставят контролируемые эксперименты и вместе с инженерами разрабатывают надёжные условия содержания.
+                  Высший оперативно-управленческий штаб, переводящий закрытые директивы Совета O5 в конкретные приказы для комплексов по всей планете.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Ведут документацию по объектам, протоколы тестов и ищут способы нейтрализовать угрозы при прорывах.</li>
-                  <li>Обычный научный состав работает с объектами до уровня «Евклид», а кураторы и особые группы — с проектами высшей секретности.</li>
+                  <li>Координирует работу всех Зон и Участков, распределяет бюджет, кадры и резервы.</li>
+                  <li>Управляет двумя профильными крыльями: выездным <strong>ЛРР</strong> и штабным <strong>ОТУР</strong>.</li>
                 </ul>
               </div>
 
-              <div class="dossier-panel" data-panel="scp-sec">
-                <div class="dossier-kicker">Охрана периметра</div>
-                <h3>Служба безопасности (СБ)</h3>
+              <div class="dossier-panel" data-panel="scp-dira">
+                <div class="dossier-kicker">Особые инициативы · Ветвь O5</div>
+                <h3>DIRA</h3>
                 <p>
-                  Постоянный вооружённый гарнизон комплекса, отвечающий за физическую защиту сотрудников, камер содержания и пропускного режима.
+                  Закрытое управление перспективных разработок и крайних инициатив при Совете O5. Занимается проектами, выходящими далеко за рамки стандартного сдерживания аномалий.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Сопровождают учёных и персонал класса D во время опытов.</li>
-                  <li>Первыми встречают бунты, диверсии и начальную фазу нарушения условий содержания до прибытия МОГ.</li>
+                  <li>Анализирует сценарии, при которых классическая оборона Фонда окажется бессильной.</li>
+                  <li>Именно <strong>DIRA</strong> предложила Совету O5 запуск программы <strong>«Nisorios»</strong> в Учреждении N-01, что вызвало резкий конфликт с КПЭ.</li>
+                </ul>
+              </div>
+
+              <div class="dossier-panel" data-panel="scp-mtf">
+                <div class="dossier-kicker">Силы быстрого реагирования · Ветвь O5</div>
+                <h3>МОГ — Мобильные оперативные группы</h3>
+                <p>
+                  Элитные сводные отряды из лучших бойцов и узких специалистов, перебрасываемые в любую точку мира для задач, с которыми не справится обычная охрана комплексов.
+                </p>
+                <ul class="dossier-bullets">
+                  <li><strong>Альфа-1 («Багряная десница»)</strong> — личное спецподразделение Совета O5 для задач высшей секретности.</li>
+                  <li><strong>Эпсилон-11 («Девятихвостая лиса»)</strong> — зачистка и восстановление порядка в комплексах при массовых прорывах.</li>
+                  <li><strong>Бета-7 («Шляпные болванчики»)</strong> — работа в очагах биологического, химического и аномального заражения.</li>
+                  <li><strong>Ню-7 («Удар молота»)</strong> — тяжёлые боевые операции, отражение масштабных атак и ликвидация крупных прорывов.</li>
                 </ul>
               </div>
 
               <div class="dossier-panel" data-panel="scp-isd">
-                <div class="dossier-kicker">Контрразведка Фонда</div>
-                <h3>Отдел внутренней безопасности (ОВБ)</h3>
+                <div class="dossier-kicker">Контрразведка и следствие · Ветвь КПЭ</div>
+                <h3>ОВБ — Отдел внутренней безопасности</h3>
                 <p>
-                  Закрытая служба, выявляющая угрозы внутри самого Фонда: шпионаж, утечки секретных файлов, саботаж и агентов враждебных организаций вроде Повстанцев Хаоса.
+                  Внутренняя служба безопасности и следствия, подчинённая КПЭ. Охотится за угрозами внутри самого Фонда: утечками информации, саботажем, коррупцией и внедрёнными агентами Повстанцев Хаоса.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Проводит жёсткие допросы, проверки лояльности и расследования инцидентов среди персонала.</li>
-                  <li>Сотрудничает со Службой внутреннего Трибунала при нарушении кодекса Организации.</li>
-                </ul>
-                <div class="dossier-note">Именно через глубокую проверку ОВБ проходил каждый участник особой научной группы проекта «Nisorios».</div>
-              </div>
-
-              <div class="dossier-panel" data-panel="scp-mtf">
-                <div class="dossier-kicker">Спецподразделения</div>
-                <h3>Мобильные оперативные группы (МОГ)</h3>
-                <p>
-                  Элитные сводные отряды из лучших бойцов и узких специалистов, перебрасываемые по всему миру для задач, с которыми не справится обычная охрана.
-                </p>
-                <ul class="dossier-bullets">
-                  <li><strong>МОГ Эпсилон-11 («Девятихвостая лиса»)</strong> — зачистка и стабилизация комплексов при массовых прорывах.</li>
-                  <li><strong>МОГ Бета-7 («Маз Хэттерс»)</strong> — работа в условиях биологического, химического и аномального заражения.</li>
-                  <li><strong>МОГ Альфа-1 («Багряная Десница»)</strong> — прямое подчинение Совету O5.</li>
+                  <li>Проводит скрытые проверки лояльности, оперативно-розыскные мероприятия, аресты и допросы сотрудников.</li>
+                  <li>Формирует следственные дела и передаёт материалы вместе со своим обвинителем в Службу внутреннего Трибунала (СВТ).</li>
                 </ul>
               </div>
 
-              <div class="dossier-panel" data-panel="scp-sites">
-                <div class="dossier-kicker">Сеть комплексов и тыл</div>
-                <h3>Зоны, Участки, медицинская и инженерная службы</h3>
+              <div class="dossier-panel" data-panel="scp-svt">
+                <div class="dossier-kicker">Судебный орган · Ветвь КПЭ</div>
+                <h3>СВТ — Служба внутреннего Трибунала</h3>
                 <p>
-                  Объекты Фонда делятся на два типа: <strong>Зоны</strong> (крупные комплексы вблизи городов под прикрытием заводов или НИИ) и <strong>Участки</strong> (полностью изолированные объекты в пустынях, горах или под землёй под особо опасные аномалии и секретные программы).
+                  Постоянно действующий судебный орган Фонда, работающий в тесной связке с КПЭ и ОВБ. Разбирает серьёзные нарушения внутреннего устава, халатность и преступления сотрудников против Организации.
                 </p>
                 <ul class="dossier-bullets">
-                  <li><strong>Инженерно-техническая служба</strong> строит камеры содержания, шлюзы и системы жизнеобеспечения.</li>
-                  <li><strong>Медицинская служба</strong> лечит последствия контактов с SCP, следит за психикой персонала и применяет амнезиаки.</li>
+                  <li>Рассматривает дела, собранные следователями ОВБ, без лишней бюрократии — в судопроизводстве Фонда обвиняемый обычно защищает себя сам.</li>
+                  <li>Выносит обязательные приговоры и передаёт их группе исполнения наказаний — от понижения и амнезирования до высшей меры.</li>
+                </ul>
+              </div>
+
+              <div class="dossier-panel" data-panel="scp-lrr">
+                <div class="dossier-kicker">Подразделение Штаба O4 · Полевой контроль</div>
+                <h3>ЛРР — Локальное Региональное Руководство</h3>
+                <p>
+                  Выездные инспекционные и антикризисные группы Штаба O4, работающие непосредственно на местах — в конкретных Зонах и Участках Фонда.
+                </p>
+                <ul class="dossier-bullets">
+                  <li>Прибывают на объекты для внезапных проверок, аудита систем содержания и контроля за руководством комплекса.</li>
+                  <li>В случае гибели директора или потери управляемости объектом ЛРР принимает прямое командование на себя до стабилизации обстановки.</li>
+                </ul>
+              </div>
+
+              <div class="dossier-panel" data-panel="scp-otur">
+                <div class="dossier-kicker">Подразделение Штаба O4 · Стратегия</div>
+                <h3>ОТУР — Общее Тактическое Управление Регионов</h3>
+                <p>
+                  Штабное подразделение Штаба O4, отвечающее за стратегическое и тактическое планирование в масштабах целых регионов.
+                </p>
+                <ul class="dossier-bullets">
+                  <li>Выстраивает логистику между Зонами и Участками, маршруты перевозки аномалий и резервные схемы обороны.</li>
+                  <li>Координирует переброску подкреплений, распределяет зоны ответственности при крупных инцидентах и готовит планы сдерживания на опережение.</li>
+                </ul>
+              </div>
+
+              <div class="dossier-panel" data-panel="scp-services">
+                <div class="dossier-kicker">Рабочий фундамент · Зоны и Участки</div>
+                <h3>Службы Фонда</h3>
+                <p>
+                  Повседневный костяк всех <strong>Зон</strong> (комплексов под гражданским прикрытием) и <strong>Участков</strong> (изолированных объектов в удалённых районах), держащий на себе работу Фонда каждый день:
+                </p>
+                <ul class="dossier-bullets">
+                  <li><strong>Научная служба</strong> — изучение аномалий, постановка опытов и составление протоколов содержания.</li>
+                  <li><strong>Служба безопасности (СБ)</strong> — охрана периметра, постов, персонала и первичное сдерживание прорывов.</li>
+                  <li><strong>Медицинская и инженерная службы</strong> — лечение последствий контакта с SCP, амнезиаки, строительство камер и систем жизнеобеспечения.</li>
+                  <li><strong>Отдел внешних связей и логистика</strong> — прикрытие в СМИ, сохранение «Завесы» и снабжение комплексов.</li>
                 </ul>
               </div>
             </div>
@@ -610,7 +695,7 @@
               По официальной версии, которую рассказывают рядовому составу Фонда, <strong>Повстанцы Хаоса</strong> возникли в <strong>1924 году</strong>, когда группа предателей дезертировала, прихватив с собой несколько ценных аномальных объектов.
             </p>
             <p>
-              Реальная история куда жёстче. В 1924 году Совет O5 сам создал закрытую группу чёрных операций на базе элитной <strong>МОГ Альфа-1 («Багряная Десница»)</strong>: под маской дезертиров это подразделение выполняло грязные политические и силовые задачи в обход этических норм Фонда. Но в <strong>1948 году</strong> спектакль стал реальностью — отряд окончательно порвал с Советом O5, совершил серию дерзких налётов на объекты Фонда, увёл за собой часть учёных и превратился в самостоятельную враждебную силу.
+              Реальная история куда жёстче. В 1924 году Совет O5 сам создал закрытую группу чёрных операций на базе элитной <strong>МОГ Альфа-1 («Багряная десница»)</strong>: под маской дезертиров это подразделение выполняло грязные политические и силовые задачи в обход этических норм Фонда. Но в <strong>1948 году</strong> спектакль стал реальностью — отряд окончательно порвал с Советом O5, совершил серию дерзких налётов на объекты Фонда, увёл за собой часть учёных и превратился в самостоятельную враждебную силу.
             </p>
             <p>
               В отличие от Фонда, запирающего аномалии под бетоном ради сохранения статус-кво, Повстанцы убеждены: <strong>аномальные объекты нужно изучать прикладным путём и использовать как оружие, технологию и рычаг влияния</strong>.
@@ -618,54 +703,60 @@
           </div>
 
           <h2>Иерархия Повстанцев Хаоса</h2>
-          <p class="section-hint">Выбери любой уровень иерархии в таблице слева — сбоку откроется подробное описание роли, полномочий и задач.</p>
+          <p class="section-hint">Выбери любой узел схемы слева — сбоку откроется подробное описание роли, полномочий и задач.</p>
 
-          <div class="dossier-split theme-chaos" data-dossier>
-            <div class="dossier-list" role="tablist">
-              <button type="button" class="dossier-row active" data-target="ci-eng" data-accent="#46d88b" data-rgb="70, 216, 139" role="tab" aria-selected="true">
-                <span class="dossier-symbol">Ω</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Машинист</span>
-                  <span class="dossier-row-sub">Пошаговые последовательности</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+          <div class="org-workspace theme-chaos" data-dossier>
+            <div class="org-tree-canvas">
+              <div class="org-tree" role="tablist">
+                <!-- Вершина: Машинист -->
+                <div class="tree-branch">
+                  <button type="button" class="org-node apex active" data-target="ci-eng" data-accent="#46d88b" data-rgb="70, 216, 139" style="--node-accent:#46d88b; --node-rgb:70,216,139;" role="tab" aria-selected="true">
+                    <span class="org-node-title">Ω · Машинист</span>
+                    <span class="org-node-sub">Пошаговые последовательности</span>
+                  </button>
 
-              <button type="button" class="dossier-row" data-target="ci-delta" data-accent="#46d88b" data-rgb="70, 216, 139" role="tab" aria-selected="false">
-                <span class="dossier-symbol">Δ</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Комитет Дельта</span>
-                  <span class="dossier-row-sub">Верховное командование</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                  <!-- Ступень 2: Комитет Дельта -->
+                  <div class="tree-chain-next">
+                    <button type="button" class="org-node wide" data-target="ci-delta" data-accent="#46d88b" data-rgb="70, 216, 139" style="--node-accent:#46d88b; --node-rgb:70,216,139;" role="tab" aria-selected="false">
+                      <span class="org-node-title">Δ · Комитет Дельта</span>
+                      <span class="org-node-sub">Верховное командование</span>
+                    </button>
 
-              <button type="button" class="dossier-row" data-target="ci-gamma" data-accent="#6be0a3" data-rgb="107, 224, 163" role="tab" aria-selected="false">
-                <span class="dossier-symbol">Γ</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Гамма-класс</span>
-                  <span class="dossier-row-sub">Командиры и исследователи</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                    <!-- Ступень 3: Гамма-класс -->
+                    <div class="tree-chain-next">
+                      <button type="button" class="org-node wide" data-target="ci-gamma" data-accent="#6be0a3" data-rgb="107, 224, 163" style="--node-accent:#6be0a3; --node-rgb:107,224,163;" role="tab" aria-selected="false">
+                        <span class="org-node-title">Γ · Гамма-класс</span>
+                        <span class="org-node-sub">Командиры и исследователи</span>
+                      </button>
 
-              <button type="button" class="dossier-row" data-target="ci-beta" data-accent="#8ee5b8" data-rgb="142, 229, 184" role="tab" aria-selected="false">
-                <span class="dossier-symbol">Β</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Бета-класс</span>
-                  <span class="dossier-row-sub">Полевые бойцы и диверсанты</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                      <!-- Ступень 4: Бета-класс и Автономные ячейки -->
+                      <div class="tree-children">
+                        <div class="tree-branch">
+                          <button type="button" class="org-node wide" data-target="ci-beta" data-accent="#8ee5b8" data-rgb="142, 229, 184" style="--node-accent:#8ee5b8; --node-rgb:142,229,184;" role="tab" aria-selected="false">
+                            <span class="org-node-title">Β · Бета-класс</span>
+                            <span class="org-node-sub">Полевые бойцы и диверсанты</span>
+                          </button>
 
-              <button type="button" class="dossier-row" data-target="ci-alpha" data-accent="#a3bfb0" data-rgb="163, 191, 176" role="tab" aria-selected="false">
-                <span class="dossier-symbol">Α</span>
-                <span class="dossier-row-meta">
-                  <span class="dossier-row-name">Альфа-класс</span>
-                  <span class="dossier-row-sub">Вспомогательный состав</span>
-                </span>
-                <span class="dossier-arrow">›</span>
-              </button>
+                          <!-- Ступень 5: Альфа-класс -->
+                          <div class="tree-chain-next">
+                            <button type="button" class="org-node wide" data-target="ci-alpha" data-accent="#a3bfb0" data-rgb="163, 191, 176" style="--node-accent:#a3bfb0; --node-rgb:163,191,176;" role="tab" aria-selected="false">
+                              <span class="org-node-title">Α · Альфа-класс</span>
+                              <span class="org-node-sub">Вспомогательный состав</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="tree-branch">
+                          <button type="button" class="org-node wide" data-target="ci-cells" data-accent="#75d4a0" data-rgb="117, 212, 160" style="--node-accent:#75d4a0; --node-rgb:117,212,160;" role="tab" aria-selected="false">
+                            <span class="org-node-title">Автономные ячейки</span>
+                            <span class="org-node-sub">Разведка и агентура</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="dossier-detail-wrap">
@@ -673,73 +764,82 @@
                 <div class="dossier-kicker">Вершина иерархии · Засекречено</div>
                 <h3>Машинист (The Engineer)</h3>
                 <p>
-                  Самая загадочная фигура Повстанцев Хаоса, окружённая мистикой даже внутри самой группировки. Его имя и внешность неизвестны ни рядовым бойцам, ни большинству командиров.
+                  Самая загадочная фигура Повстанцев Хаоса, окружённая тайной даже внутри самой организации. Его имя и внешность неизвестны ни рядовым бойцам, ни большинству командиров.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Расшифровывает и передаёт <strong>«Пошаговые последовательности»</strong> — сложные цепочки инструкций и стратегических планов, ведущие к долгосрочным целям организации.</li>
-                  <li>Напрямую взаимодействует только с верхушкой — Комитетом Дельта.</li>
+                  <li>Расшифровывает и составляет <strong>«Пошаговые последовательности»</strong> — сложные цепочки инструкций и стратегических шагов, складывающихся в долгосрочный план.</li>
+                  <li>Напрямую контактирует лишь с верхушкой организации — Комитетом Дельта.</li>
                 </ul>
-                <div class="dossier-note">В RP: остаётся фигурой в тени, чьи директивы воспринимаются как высший закон и не обсуждаются.</div>
+                <div class="dossier-note">Директивы Машиниста воспринимаются внутри Повстанцев как безусловный закон, даже если их конечный смысл непонятен исполнителям.</div>
               </div>
 
               <div class="dossier-panel" data-panel="ci-delta">
                 <div class="dossier-kicker">Высший штаб · Аналог Совета O5</div>
                 <h3>Комитет Дельта (Delta Command)</h3>
                 <p>
-                  Верховный руководящий орган Повстанцев Хаоса. Получает указания от Машиниста, превращает их в конкретные военные и разведывательные операции и распределяет ресурсы между автономными ячейками по всему миру.
+                  Верховный руководящий орган Повстанцев Хаоса. Получает указания от Машиниста, превращает их в конкретные военные, разведывательные и политические операции и распределяет ресурсы между ячейками по всему миру.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Планирует глобальные кампании, вербовку кротов в Фонде и атаки на ключевые объекты.</li>
-                  <li>Спускает приказы через зашифрованные каналы, редко раскрывая исполнителям конечный замысел.</li>
+                  <li>Планирует глобальные кампании, вербовку информаторов в Фонде и скоординированные удары по ключевым объектам.</li>
+                  <li>Спускает приказы через зашифрованные каналы, строго дозируя информацию по принципу конспирации.</li>
                 </ul>
-                <div class="dossier-note">В RP: отдаёт стратегические цели на рейд (например, захват данных по проекту «Nisorios» в Учреждении N-01).</div>
+                <div class="dossier-note">Закрытые программы вроде механизма «Nisorios» в Учреждении N-01 находятся в списке приоритетных целей Комитета Дельта.</div>
               </div>
 
               <div class="dossier-panel" data-panel="ci-gamma">
                 <div class="dossier-kicker">Командное и научное звено</div>
                 <h3>Гамма-класс</h3>
                 <p>
-                  Руководители на местах: полевые командиры ячеек, аналитики и учёные-перебежчики. Именно они отвечают за то, чтобы приказы Комитета Дельта были выполнены точно и без срывов.
+                  Руководящий и экспертный состав среднего звена: полевые командиры ячеек, военные аналитики и учёные-перебежчики. Именно они отвечают за то, чтобы приказы Комитета Дельта выполнялись точно и без срывов.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Координируют штурмовые отряды Бета-класса и агентурную сеть внутри объектов Фонда.</li>
-                  <li>Изучают захваченные SCP и адаптируют аномальные технологии под боевое применение.</li>
+                  <li>Координируют штурмовые отряды Бета-класса и агентурные сети вокруг комплексов Фонда.</li>
+                  <li>Изучают похищенные SCP и переделывают аномальные технологии под прикладное и боевое применение.</li>
                 </ul>
-                <div class="dossier-note">В RP: командиры рейдов и кураторы диверсий, принимающие тактические решения прямо на месте.</div>
               </div>
 
               <div class="dossier-panel" data-panel="ci-beta">
                 <div class="dossier-kicker">Ударная полевая сила</div>
                 <h3>Бета-класс</h3>
                 <p>
-                  Основной оперативный и боевой костяк Повстанцев Хаоса. Хорошо вооружённые, дисциплинированные бойцы и диверсанты, выполняющие самые рискованные полевые задачи.
+                  Основной оперативный и боевой костяк Повстанцев Хаоса. Хорошо вооружённые, дисциплинированные бойцы и диверсанты, выполняющие самые опасные полевые задачи.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Проводят штурмы комплексов, перехват конвоев, саботаж охраны и эвакуацию ценных аномалий.</li>
-                  <li>Освобождают персонал класса D, чтобы создать хаос внутри объекта и отвлечь силы СБ и МОГ.</li>
+                  <li>Проводят штурмы Зон и Участков, перехват конвоев, саботаж охраны и вывоз ценных аномалий.</li>
+                  <li>Организуют массовые побеги персонала класса D, чтобы посеять хаос внутри объекта и сковать силы СБ и МОГ.</li>
                 </ul>
-                <div class="dossier-note">В RP: главные исполнители рейдов на N-01 — действуют слаженно, скрытно и без лишнего шума до момента прорыва.</div>
               </div>
 
               <div class="dossier-panel" data-panel="ci-alpha">
                 <div class="dossier-kicker">Низовой уровень</div>
                 <h3>Альфа-класс</h3>
                 <p>
-                  Вспомогательный и расходный контингент организации: новобранцы, информаторы, местные наёмники, охрана скрытых баз, а также лица, привлекаемые к опасным испытаниям аномалий.
+                  Вспомогательный и расходный контингент организации: новобранцы, охрана скрытых баз, наёмники, а также подконтрольный персонал, задействованный в рутинных задачах и рискованных испытаниях аномалий.
                 </p>
                 <ul class="dossier-bullets">
-                  <li>Не имеют доступа к структуре ячеек и не знают командиров выше своего непосредственного куратора.</li>
-                  <li>Используются для разведки периметра, отвлекающих манёвров и базовых поручений.</li>
+                  <li>Не имеют доступа к общей структуре организации и знают лишь своего непосредственного куратора.</li>
+                  <li>Привлекаются к наблюдению за периметром, отвлекающим манёврам и базовым поручениям.</li>
                 </ul>
-                <div class="dossier-note">В RP: завербованные расходники, информаторы и новички ячеек, которым ещё предстоит доказать верность.</div>
+              </div>
+
+              <div class="dossier-panel" data-panel="ci-cells">
+                <div class="dossier-kicker">Сетевая конспирация</div>
+                <h3>Автономные ячейки и разведка</h3>
+                <p>
+                  Полевая сеть Повстанцев намеренно разбита на изолированные ячейки: агенты одной группы не знают состава соседних, поэтому провал одного рейда не вскрывает организацию целиком.
+                </p>
+                <ul class="dossier-bullets">
+                  <li>Внедряют кротов в персонал Фонда, собирают чертежи и вербуют недовольных сотрудников.</li>
+                  <li>Поддерживают нестабильные режимы и конфликты в малых странах ради доступа к ресурсам, оружию и полигонам для испытаний.</li>
+                </ul>
               </div>
             </div>
           </div>
 
           <div class="prose-narrow">
-            <h2>Автономные ячейки и методы работы</h2>
+            <h2>Методы борьбы с Фондом</h2>
             <p>
-              Полевая сеть Повстанцев Хаоса намеренно разбита на <strong>автономные ячейки</strong>: бойцы одной группы не знают состава соседних, поэтому провал одного рейда не раскрывает всю организацию. Ради ресурсов и полигонов Повстанцы тайно вмешиваются в конфликты малых государств, вербуют недовольных сотрудников внутри Фонда и ведут охоту за секретными разработками — и закрытый проект <strong>«Nisorios» в Учреждении N-01</strong> для них является одной из главных целей.
+              В отличие от жёсткой вертикали Фонда, Повстанцы Хаоса бьют точечно и неожиданно: сочетают диверсии изнутри, саботаж систем охраны, вывод класса D и стремительные налёты за конкретными аномалиями и секретными разработками. Главной целью их разведки в регионе остаётся закрытое <strong>Учреждение N-01</strong> и всё, что связано с механизмом <strong>«Nisorios»</strong>.
             </p>
           </div>
 
@@ -1314,6 +1414,6 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

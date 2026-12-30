@@ -111,23 +111,23 @@
   });
 
   // =========================================================================
-  // INTERACTIVE DOSSIER SPLIT TABLES (LEFT ROW -> RIGHT DETAIL WITH GLOW)
+  // INTERACTIVE DOSSIER SPLIT TABLES & VISUAL ORG-CHART TREES
   // =========================================================================
   document.querySelectorAll('[data-dossier]').forEach(container => {
-    const rows = container.querySelectorAll('.dossier-row[data-target]');
+    const triggers = container.querySelectorAll('[data-target]');
     const panels = container.querySelectorAll('.dossier-panel[data-panel]');
     const detailWrap = container.querySelector('.dossier-detail-wrap');
 
-    function activateRow(row) {
-      const targetId = row.getAttribute('data-target');
-      rows.forEach(r => {
-        const isActive = r === row;
-        r.classList.toggle('active', isActive);
-        r.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    function activateTrigger(el) {
+      const targetId = el.getAttribute('data-target');
+      triggers.forEach(t => {
+        const isActive = t === el;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
 
-      const customAccent = row.getAttribute('data-accent');
-      const customRgb = row.getAttribute('data-rgb');
+      const customAccent = el.getAttribute('data-accent');
+      const customRgb = el.getAttribute('data-rgb');
       if (detailWrap && customAccent && customRgb) {
         detailWrap.style.setProperty('--active-accent', customAccent);
         detailWrap.style.setProperty('--panel-accent-rgb', customRgb);
@@ -138,13 +138,12 @@
       });
     }
 
-    rows.forEach(row => {
-      row.addEventListener('click', () => activateRow(row));
+    triggers.forEach(el => {
+      el.addEventListener('click', () => activateTrigger(el));
     });
 
-    // Sync initial active row accent if present
-    const initial = container.querySelector('.dossier-row.active');
-    if (initial) activateRow(initial);
+    const initial = container.querySelector('[data-target].active');
+    if (initial) activateTrigger(initial);
   });
 
   // =========================================================================
