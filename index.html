@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La vie Full RP — Лор и правила сервера</title>
+  <meta name="description" content="Официальный сайт с лором и правилами ролевого сервера La vie Full RP.">
+  <link rel="icon" type="image/png" href="./assets/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Serif:opsz,wght@8..144,600;8..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Mobile Top Bar -->
+  <header class="mobile-bar">
+    <a href="#about" class="mobile-brand" data-route="about">
+      <img src="./assets/emblem.png" alt="Эмблема La vie Full RP">
+      <span>LA VIE FULL RP</span>
+    </a>
+    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню">МЕНЮ</button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Навигация по сайту">
+      <a href="#about" class="sidebar-brand" data-route="about">
+        <img src="./assets/emblem.png" alt="Эмблема La vie Full RP" class="sidebar-emblem">
+        <div class="sidebar-brand-text">
+          <span class="sidebar-title">La vie Full RP</span>
+          <span class="sidebar-sub">Лор и правила сервера</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-row">
+            <a href="#about" class="nav-link active" data-route="about">
+              <span class="nav-sq">■</span>
+              <span>О нас</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-group" id="navGroupLore">
+          <div class="nav-row">
+            <a href="#lore" class="nav-link" data-route="lore">
+              <span class="nav-sq">■</span>
+              <span>Лор</span>
+            </a>
+            <button type="button" class="nav-toggle" data-toggle-group="navGroupLore" aria-label="Свернуть раздел Лор">▼</button>
+          </div>
+          <div class="nav-sublist">
+            <a href="#lore/scp-foundation" class="nav-sublink" data-route="lore/scp-foundation">SCP Foundation</a>
+            <a href="#lore/chaos-insurgency" class="nav-sublink" data-route="lore/chaos-insurgency">Повстанцы Хаоса</a>
+            <a href="#lore/classification" class="nav-sublink" data-route="lore/classification">Правило коробки и классы</a>
+            <a href="#lore/n01-nisorios" class="nav-sublink" data-route="lore/n01-nisorios">Учреждение N-01 и Nisorios</a>
+          </div>
+        </div>
+
+        <div class="nav-group" id="navGroupRules">
+          <div class="nav-row">
+            <a href="#rules" class="nav-link" data-route="rules">
+              <span class="nav-sq">■</span>
+              <span>Правила</span>
+            </a>
+            <button type="button" class="nav-toggle" data-toggle-group="navGroupRules" aria-label="Свернуть раздел Правила">▼</button>
+          </div>
+          <div class="nav-sublist">
+            <a href="#rules/basic-rp" class="nav-sublink" data-route="rules/basic-rp">Основные правила RP</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        LA VIE FULL RP · N-01
+      </div>
+    </aside>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+
+      <!-- ================================================================
+           VIEW 1: О НАС (ГЛАВНАЯ)
+           ================================================================ -->
+      <div class="page-view active" data-view="about">
+        <section class="hero-band">
+          <div class="band-inner">
+            <img src="./assets/emblem.png" alt="Эмблема La vie Full RP" class="hero-emblem">
+            <h1 class="hero-title">LA VIE FULL RP</h1>
+            <div class="hero-rule" aria-hidden="true">■</div>
+            <div class="hero-badge">Официальный сайт с лором и правилами сервера</div>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-inner">
+            <div class="gallery-3">
+              <figure class="art-card">
+                <div class="art-frame">
+                  <img src="./assets/01-uchrezhdenie-n01.jpg" alt="Учреждение N-01 — подземный коридор и гермодверь" data-zoom data-caption="Учреждение N-01 — подземные сектора, шлюзы и рабочие смены комплекса">
+                </div>
+                <figcaption class="art-caption">
+                  <span class="art-caption-title">Учреждение N-01</span>
+                  <span class="art-caption-desc">Подземные сектора, шлюзы и рабочие смены комплекса.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-card">
+                <div class="art-frame">
+                  <img src="./assets/02-proekt-nisorios.jpg" alt="Проект Nisorios — закрытая лаборатория и биореактор" data-zoom data-caption="Проект «Nisorios» — закрытый лабораторный контур и разработка механизма">
+                </div>
+                <figcaption class="art-caption">
+                  <span class="art-caption-title">Проект «Nisorios»</span>
+                  <span class="art-caption-desc">Закрытый лабораторный контур и разработка механизма.</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-card">
+                <div class="art-frame">
+                  <img src="./assets/03-vneshniy-perimetr.jpg" alt="Внешний периметр — ночные Врата и бойцы МОГ" data-zoom data-caption="Внешний периметр — поверхностная зона, Врата комплекса и выезды МОГ">
+                </div>
+                <figcaption class="art-caption">
+                  <span class="art-caption-title">Внешний периметр</span>
+                  <span class="art-caption-desc">Поверхностная зона, Врата комплекса и выезды МОГ.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-inner">
+            <h2 class="sec-heading">О нас</h2>
+            <div class="sec-divider"></div>
+            <p class="lead-center">
+              Этот сайт — единая база знаний сервера <strong>La vie Full RP</strong>. Здесь собраны
+              <strong>лор нашего проекта</strong> и <strong>правила игры</strong>, чтобы перед заходом
+              на смену всё важное было в одном месте.
+            </p>
+
+            <div class="pillars-grid">
+              <article class="pillar-card">
+                <div class="pillar-num">■ 01</div>
+                <h3 class="pillar-title">Дружное комьюнити</h3>
+                <p>
+                  Мы собираем людей, с которыми приятно играть вместе. <strong>У нас спокойная и дружелюбная компания без токсичности и снобизма</strong>: новичкам спокойно объясним основы лора и поможем освоиться на первой смене, а опытным игрокам дадим простор для сильных сюжетных сцен.
+                </p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-num">■ 02</div>
+                <h3 class="pillar-title">Хороший RP без духоты</h3>
+                <p>
+                  Мы ценим <strong>живой, логичный и атмосферный отыгрыш</strong>, но <strong>не душим за мелочи и формальности</strong>. Никто не будет ловить вас на оговорке или требовать бюрократию ради галочки — администрация следит за порядком ради интересной игры, а не ради наказаний.
+                </p>
+              </article>
+
+              <article class="pillar-card">
+                <div class="pillar-num">■ 03</div>
+                <h3 class="pillar-title">Продуманный лор и понятные правила</h3>
+                <p>
+                  В основе лежит классический канон Фонда, дополненный нашей собственной историей <strong>Учреждения N-01 и проекта «Nisorios»</strong>. Правила написаны коротким и понятным языком — без воды и скрытых ловушек.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-inner">
+            <h2 class="sec-heading">Навигация</h2>
+            <div class="sec-divider"></div>
+            <p class="lead-center" style="margin-bottom:26px;">
+              Переходите в нужный раздел по кнопкам ниже или пользуйтесь <strong>боковым меню слева</strong>, чтобы сразу открыть нужную подвкладку.
+            </p>
+            <div class="btn-row">
+              <a href="#lore" class="btn-outline" data-route="lore">► Раздел «Лор»</a>
+              <a href="#rules" class="btn-outline" data-route="rules">► Раздел «Правила»</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 2: ЛОР (ХАБ)
+           ================================================================ -->
+      <div class="page-view" data-view="lore">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#about" data-route="about">О нас</a> / Лор</div>
+            <h1 class="page-title">Лор сервера</h1>
+            <p class="page-subtitle">
+              Мир <strong>La vie Full RP</strong> опирается на канон Фонда и нашу собственную сюжетную ветку <strong>Учреждения N-01</strong>. Выберите нужный раздел ниже.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-inner">
+            <div class="hub-grid">
+              <article class="hub-card">
+                <div class="hub-card-tag">Раздел 01</div>
+                <h3>SCP Foundation</h3>
+                <p>Кто такие Фонд, на чём строится их работа, три базовых принципа и как устроена внутренняя структура с допусками.</p>
+                <a href="#lore/scp-foundation" class="btn-outline full" data-route="lore/scp-foundation">► Открыть: SCP Foundation</a>
+              </article>
+
+              <article class="hub-card">
+                <div class="hub-card-tag">Раздел 02</div>
+                <h3>Повстанцы Хаоса</h3>
+                <p>История раскола 1948 года, Дельта-Командование, автономные ячейки и цели главного противника Фонда.</p>
+                <a href="#lore/chaos-insurgency" class="btn-outline full" data-route="lore/chaos-insurgency">► Открыть: Повстанцы Хаоса</a>
+              </article>
+
+              <article class="hub-card">
+                <div class="hub-card-tag">Раздел 03</div>
+                <h3>Правило коробки и классификация</h3>
+                <p>Как в Фонде определяют классы содержания SCP и почему «Безопасный» не означает «безвредный».</p>
+                <a href="#lore/classification" class="btn-outline full" data-route="lore/classification">► Открыть: Классификация SCP</a>
+              </article>
+
+              <article class="hub-card">
+                <div class="hub-card-tag">Раздел 04 · Сюжет сервера</div>
+                <h3>Учреждение N-01 и проект Nisorios</h3>
+                <p>Наш подземный комплекс, разработка механизма Nisorios, инициатива DIRA, спор с КПЭ и особая научная группа.</p>
+                <a href="#lore/n01-nisorios" class="btn-outline full" data-route="lore/n01-nisorios">► Открыть: N-01 и Nisorios</a>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 2.1: ЛОР -> SCP FOUNDATION
+           ================================================================ -->
+      <div class="page-view" data-view="lore/scp-foundation">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> / SCP Foundation</div>
+            <h1 class="page-title">SCP Foundation</h1>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Общие сведения</h2>
+            <div class="sec-divider"></div>
+            <p>
+              <strong>Фонд SCP</strong> — закрытая международная организация, действующая вне юрисдикции отдельных государств при негласной поддержке мировых правительств. Главная задача Фонда — <strong>находить аномальные объекты, существ и явления, изолировать их от общества и изучать в контролируемых условиях</strong>, сохраняя для обычных людей привычную картину мира («Завесу»).
+            </p>
+            <p>Вся работа организации держится на трёх базовых принципах:</p>
+            <ul class="clean-list">
+              <li><strong>Обезопасить (Secure)</strong> — вовремя обнаружить аномалию, оцепить район и не допустить утечки данных или попадания объекта в чужие руки.</li>
+              <li><strong>Удержать (Contain)</strong> — перевести объект в подготовленную камеру или заблокировать на месте так, чтобы его свойства не выходили за периметр.</li>
+              <li><strong>Сохранить (Protect)</strong> — защитить человечество от последствий аномалий и при этом сохранить сами объекты для изучения, не уничтожая их без крайней необходимости.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Внутреннее устройство и допуски</h2>
+            <div class="sec-divider"></div>
+            <p>
+              Высшим руководством выступает <strong>Совет O5</strong> — тринадцать руководителей, чьи личности строго засекречены. За границами допустимого следит <strong>Комитет по этике (КПЭ)</strong>: он оценивает не гуманность мер саму по себе, а то, оправдана ли их цена.
+            </p>
+            <p>
+              На местах работой управляют <strong>директора учреждений</strong>. Основной штат делится на <strong>научный отдел</strong>, <strong>Службу безопасности (СБ)</strong>, медиков и инженеров, <strong>Мобильные оперативные группы (МОГ)</strong> для сложных выездов и кризисов, а также расходный контингент <strong>класса D</strong>, привлекаемый к опасным испытаниям.
+            </p>
+
+            <div class="accordion-stack" style="margin-top:26px;">
+              <details class="acc-item" open>
+                <summary>
+                  <span><span class="acc-num">[0–5]</span> УРОВНИ ДОПУСКА ПЕРСОНАЛА</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <ul class="clean-list" style="margin-top:0;">
+                    <li><strong>Уровень 0</strong> — обслуживающий персонал вне зон содержания; доступ к сведениям об SCP закрыт.</li>
+                    <li><strong>Уровень 1</strong> — техники и ассистенты, работающие рядом с объектами класса «Безопасный».</li>
+                    <li><strong>Уровень 2</strong> — основной штат комплекса: научные сотрудники, инженеры и Служба безопасности.</li>
+                    <li><strong>Уровень 3</strong> — старшие исследователи, кураторы проектов и офицеры МОГ.</li>
+                    <li><strong>Уровень 4</strong> — директора учреждений, руководство СБ и внутренней безопасности.</li>
+                    <li><strong>Уровень 5</strong> — Совет O5.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="book-nav">
+              <a href="#lore" class="btn-outline" data-route="lore">◄ Назад в «Лор»</a>
+              <a href="#lore/chaos-insurgency" class="btn-outline" data-route="lore/chaos-insurgency">Далее: Повстанцы Хаоса ►</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 2.2: ЛОР -> ПОВСТАНЦЫ ХАОСА
+           ================================================================ -->
+      <div class="page-view" data-view="lore/chaos-insurgency">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> / Повстанцы Хаоса</div>
+            <h1 class="page-title">Повстанцы Хаоса</h1>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Происхождение и раскол</h2>
+            <div class="sec-divider"></div>
+            <p>
+              <strong>Повстанцы Хаоса</strong> — военизированная организация, выросшая из недр самого Фонда. В <strong>1924 году</strong> Совет O5 тайно сформировал закрытую группу на базе бойцов элитной <strong>МОГ Альфа-1</strong>: она выполняла политически грязные и сомнительные операции под видом дезертиров, чтобы не бросать тень на официальное руководство Фонда.
+            </p>
+            <p>
+              В <strong>1948 году</strong> инсценированный раскол стал настоящим. Подразделение вышло из-под контроля, провело серию скоординированных налётов на объекты Фонда, вывезло ряд ценных аномалий, переманило часть учёных и полностью порвало со старым командованием.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Идеология и структура ячеек</h2>
+            <div class="sec-divider"></div>
+            <p>
+              Главное расхождение между Фондом и Повстанцами — в самом отношении к аномальному. Если Фонд стремится запереть необъяснимое под бетоном и сохранить статус-кво, то Повстанцы считают такую политику страхом перед переменами и убеждены: <strong>аномалии нужно изучать прикладным путём и использовать как инструмент и оружие</strong>.
+            </p>
+            <p>
+              Организацией управляет скрытое <strong>Дельта-Командование</strong>, а вся полевая сеть разбита на <strong>автономные ячейки</strong>. Агенты одной ячейки обычно не знают состав соседних — провал одной группы не вскрывает сеть целиком. В работе Повстанцы делают ставку на разведку, вербовку недовольных сотрудников, диверсии, вывод персонала класса D и точечные рейды за закрытыми разработками Фонда.
+            </p>
+
+            <div class="book-nav">
+              <a href="#lore" class="btn-outline" data-route="lore">◄ Назад в «Лор»</a>
+              <a href="#lore/classification" class="btn-outline" data-route="lore/classification">Далее: Классификация SCP ►</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 2.3: ЛОР -> ПРАВИЛО КОРОБКИ И КЛАССИФИКАЦИЯ
+           ================================================================ -->
+      <div class="page-view" data-view="lore/classification">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> / Классификация SCP</div>
+            <h1 class="page-title">Правило коробки и классификация SCP</h1>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Что такое «правило коробки»</h2>
+            <div class="sec-divider"></div>
+            <p>
+              Частая ошибка новичков — считать, что класс SCP показывает, насколько объект смертоносен. На самом деле базовая классификация Фонда отвечает только на один вопрос: <strong>насколько сложно и затратно удерживать аномалию взаперти</strong>. Для быстрой оценки используют негласное <strong>«правило коробки»</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-narrow">
+            <h2 class="sec-heading">Классы содержания</h2>
+            <div class="sec-divider"></div>
+
+            <div class="acc-controls">
+              <button type="button" class="tiny-link-btn" data-toggle-all="classAcc">Раскрыть / свернуть все</button>
+            </div>
+
+            <div class="accordion-stack" id="classAcc">
+              <details class="acc-item" open>
+                <summary>
+                  <span><span class="acc-num">[01]</span> БЕЗОПАСНЫЙ (SAFE)</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Положили в коробку, заперли и ушли — ничего не происходит.</strong> Объект предсказуем и хорошо изучен. Важно помнить: «Безопасный» не значит «безвредный» — кнопка запуска ракеты в сейфе тоже класса «Безопасный», пока на неё не нажали.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[02]</span> ЕВКЛИД (EUCLID)</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Положили в коробку и ушли — заранее неизвестно, что случится.</strong> Сюда попадает большинство живых, разумных или не до конца понятных аномалий, которым нужны регулярный присмотр и строгие процедуры.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[03]</span> КЕТЕР (KETER)</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Положили в коробку — он её проломит, обойдёт или уничтожит.</strong> Аномалии, для удержания которых требуются сложные, дорогие и непрерывные инженерные меры.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[04]</span> ТАУМИЭЛЬ (THAUMIEL)</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Объект сам и есть «коробка».</strong> Редкие и строго засекреченные аномалии или технологии, которые Фонд использует для сдерживания других объектов либо как страховку на случай глобальной катастрофы.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[05]</span> НЕЙТРАЛИЗОВАННЫЙ И ОБЪЯСНЁННЫЙ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Нейтрализованный</strong> утратил аномальные свойства или был уничтожен. <strong>Объяснённый</strong> со временем получил строгое научное объяснение и больше не считается аномалией.
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Уровень риска и допуск (ACS)</h2>
+            <div class="sec-divider"></div>
+            <p>
+              В современной документации помимо сложности содержания отдельно указывают <strong>масштаб последствий при побеге</strong> и <strong>прямой риск для человека при контакте</strong>. Поэтому даже объект класса «Евклид» может иметь критический риск и высокий уровень допуска.
+            </p>
+
+            <div class="book-nav">
+              <a href="#lore" class="btn-outline" data-route="lore">◄ Назад в «Лор»</a>
+              <a href="#lore/n01-nisorios" class="btn-outline" data-route="lore/n01-nisorios">Далее: Учреждение N-01 и Nisorios ►</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 2.4: ЛОР -> УЧРЕЖДЕНИЕ N-01 И ПРОЕКТ NISORIOS
+           ================================================================ -->
+      <div class="page-view" data-view="lore/n01-nisorios">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#lore" data-route="lore">Лор</a> / Учреждение N-01 и проект Nisorios</div>
+            <h1 class="page-title">Учреждение N-01 и проект Nisorios</h1>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow prose">
+            <figure class="wide-art">
+              <img src="./assets/02-proekt-nisorios.jpg" alt="Сектор разработки механизма Nisorios в Учреждении N-01" data-zoom data-caption="Закрытый биоинженерный сектор проекта «Nisorios» — Учреждение N-01">
+              <figcaption>Архивная зарисовка: закрытый биоинженерный контур проекта «Nisorios» в Учреждении N-01</figcaption>
+            </figure>
+
+            <h2 class="sec-heading">Учреждение N-01</h2>
+            <div class="sec-divider"></div>
+            <p>
+              <strong>Учреждение N-01</strong> — закрытый подземный комплекс Фонда, убранный с гражданских карт и замаскированный на поверхности под старый технический узел. Комплекс строили вдали от крупных городов как автономную площадку для содержания аномалий и закрытых разработок.
+            </p>
+            <p>
+              Помимо стандартных камер, лабораторных ярусов и собственного гарнизона охраны, именно N-01 получило особый статус: здесь развернули одну из самых закрытых и спорных программ Фонда — <strong>проект «Nisorios»</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Суть проекта «Nisorios»</h2>
+            <div class="sec-divider"></div>
+            <p>
+              <strong>Проект Nisorios</strong> разработан Фондом как крайний резерв выживания на случай, если привычные методы сдерживания когда-нибудь не выдержат. Главная задача комплекса — спроектировать и собрать <strong>механизм Nisorios</strong>: установку направленной <strong>геномодификации</strong>, способную создавать людей нового поколения — устойчивых к экстремальным и аномальным угрозам, которые смогут <strong>спасти человечество</strong>, если мир окажется на грани гибели.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Инициатива DIRA и конфликт с КПЭ</h2>
+            <div class="sec-divider"></div>
+            <p>
+              Концепцию проекта напрямую <strong>Совету O5</strong> предложила <strong>DIRA</strong>. Когда документация попала в <strong>Комитет по этике (КПЭ)</strong>, реакция была жёсткой: комитет был открыто возмущён самим замыслом, так как радикальное вмешательство в человеческий геном и характер испытаний выходили далеко за рамки привычных норм Фонда.
+            </p>
+            <p>
+              Тем не менее остановить программу КПЭ не смог. Аргумент о необходимости иметь реальный инструмент спасения вида перевесил этические возражения — <strong>Совет O5 утвердил финансирование, и проект официально стартовал</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-black">
+          <div class="band-narrow prose">
+            <h2 class="sec-heading">Особая научная группа</h2>
+            <div class="sec-divider"></div>
+            <div class="callout-box">
+              <p>
+                Для работы над механизмом Nisorios в Учреждении N-01 сформировали <strong>отдельную закрытую научную группу</strong>. Случайных переводов туда не бывает: в состав вошли только <strong>самые проверенные и безоговорочно лояльные Фонду люди</strong>, готовые довести проект до конца в режиме строжайшей секретности — вдали от разведки Повстанцев Хаоса и даже от рядового персонала других учреждений.
+              </p>
+            </div>
+
+            <div class="book-nav">
+              <a href="#lore" class="btn-outline" data-route="lore">◄ Назад в «Лор»</a>
+              <a href="#rules" class="btn-outline" data-route="rules">Перейти к «Правилам» ►</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 3: ПРАВИЛА (ХАБ)
+           ================================================================ -->
+      <div class="page-view" data-view="rules">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#about" data-route="about">О нас</a> / Правила</div>
+            <h1 class="page-title">Правила сервера</h1>
+            <p class="page-subtitle">
+              Правила <strong>La vie Full RP</strong> нужны не ради придирок, а чтобы у всех участников смены было <strong>общее понимание рамок ролевой игры</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-inner">
+            <div class="hub-grid">
+              <article class="hub-card">
+                <div class="hub-card-tag">Раздел 01</div>
+                <h3>Основные правила RP</h3>
+                <p>Базовые нормы отыгрыша на смене: RDM, FearRP, PowerGaming, MetaGaming, NLR и культура общения.</p>
+                <a href="#rules/basic-rp" class="btn-outline full" data-route="rules/basic-rp">► Открыть: Основные правила RP</a>
+              </article>
+
+              <article class="hub-card">
+                <div class="hub-card-tag">Раздел 02 · Скоро</div>
+                <h3>Правила администрации и ивентологии</h3>
+                <p>Регламент работы состава проекта и проведения игровых событий будет добавлен позже.</p>
+                <span class="btn-outline full disabled">В разработке</span>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           VIEW 3.1: ПРАВИЛА -> ОСНОВНЫЕ ПРАВИЛА RP
+           ================================================================ -->
+      <div class="page-view" data-view="rules/basic-rp">
+        <section class="page-header-band">
+          <div class="band-inner">
+            <div class="breadcrumb"><a href="#rules" data-route="rules">Правила</a> / Основные правила RP</div>
+            <h1 class="page-title">Основные правила RP</h1>
+            <p class="page-subtitle">
+              В любой спорной ситуации опирайтесь на <strong>здравый смысл и логику вашего персонажа</strong>. Если действие ломает сцену окружающим ради быстрой перестрелки или выгоды — от него лучше отказаться.
+            </p>
+          </div>
+        </section>
+
+        <section class="band band-charcoal">
+          <div class="band-narrow">
+            <div class="acc-controls">
+              <button type="button" class="tiny-link-btn" data-toggle-all="rulesAcc">Раскрыть / свернуть все</button>
+            </div>
+
+            <div class="accordion-stack" id="rulesAcc">
+              <details class="acc-item" open>
+                <summary>
+                  <span><span class="acc-num">[1]</span> RDM — УБИЙСТВО И УРОН БЕЗ ПРИЧИНЫ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Запрещено наносить урон или убивать других игроков без веской ролевой причины</strong> и предварительного взаимодействия. Охрана не стреляет на поражение за мелкое нарушение режима без предупреждения, а вооружённые роли открывают огонь только тогда, когда это оправдано прямой угрозой или приказом в рамках ситуации.
+                </div>
+              </details>
+
+              <details class="acc-item" open>
+                <summary>
+                  <span><span class="acc-num">[2]</span> FEARRP — ЧУВСТВО СТРАХА И ЦЕННОСТЬ ЖИЗНИ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Ваш персонаж — живой человек, который хочет выжить.</strong> Если на вас в упор направили оружие численно превосходящие противники, нельзя доставать ствол в ответ, убегать зигзагами или вести себя так, будто вам всё равно. То же касается опасных SCP: обычный учёный или расходник не пойдёт в одиночку навстречу аномалии, способной убить за секунду.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[3]</span> POWERGAMING (PG) — ПРЕУВЕЛИЧЕНИЕ ВОЗМОЖНОСТЕЙ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Отыгрывайте реальные физические и профессиональные рамки своей роли.</strong> Лаборант не сражается на уровне бойца МОГ, один человек не идёт в лобовую атаку против вооружённого отряда, а тяжёлые ранения требуют отыгрыша последствий и помощи медиков.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[4]</span> METAGAMING (MG) — ИСПОЛЬЗОВАНИЕ ВНЕИГРОВОЙ ИНФОРМАЦИИ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Запрещено использовать в игре сведения, полученные вне RP</strong> — из Discord, демонстрации экрана, чужих разговоров или элементов интерфейса. В рации и диалогах герой опирается только на то, что увидел, услышал или прочёл в игре сам.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[5]</span> NLR — ПРАВИЛО НОВОЙ ЖИЗНИ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>После смерти персонаж теряет память о событиях, приведших к его гибели, и не помнит своих убийц.</strong> Возвращаться на место недавнего боя или мстить по старой памяти запрещено.
+                </div>
+              </details>
+
+              <details class="acc-item">
+                <summary>
+                  <span><span class="acc-num">[6]</span> NONRP И КУЛЬТУРА ОБЩЕНИЯ</span>
+                  <span class="acc-chevron">▼</span>
+                </summary>
+                <div class="acc-body">
+                  <strong>Запрещены действия, заведомо ломающие атмосферу комплекса:</strong> спам, саундпады в серьёзных сценах, неадекватное поведение на брифингах и OOC-разборки прямо посреди отыгрыша. Если возник спорный момент — доиграйте сцену до конца и спокойно разберите его после.
+                </div>
+              </details>
+            </div>
+
+            <div class="book-nav">
+              <a href="#rules" class="btn-outline" data-route="rules">◄ Вернуться в «Правила»</a>
+              <a href="#about" class="btn-outline" data-route="about">На главную «О нас» ►</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        LA VIE FULL RP · Официальный справочник по лору и правилам сервера
+      </footer>
+    </main>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр иллюстрации">
+    <button type="button" class="lightbox-close" id="lightboxClose">ЗАКРЫТЬ ✕</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
