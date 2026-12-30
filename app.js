@@ -21,7 +21,7 @@
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
     'lore/scp-foundation/services': 'Службы и отделы Фонда — La vie Full RP',
     'lore/scp-foundation/classification': 'Правило коробки и классификация SCP — La vie Full RP',
-    'lore/scp-foundation/site-23': 'Исследовательская Зона Содержания-23 и проект Nisorios — La vie Full RP',
+    'lore/scp-foundation/site-23': 'Исследовательская Зона Содержания-23 (RUS-Site-23) — La vie Full RP',
     'lore/chaos-insurgency': 'Повстанцы Хаоса — La vie Full RP',
     'rules': 'Правила сервера — La vie Full RP',
     'rules/basic-rp': 'Основные правила сервера — La vie Full RP',
@@ -96,7 +96,7 @@
   // =========================================================================
   function getRouteFromHash() {
     let raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
-    if (raw === 'lore/n01-nisorios' || raw === 'lore/site-23') raw = 'lore/scp-foundation/site-23';
+    if (raw === 'lore/site-23') raw = 'lore/scp-foundation/site-23';
     if (raw === 'lore/classification') raw = 'lore/scp-foundation/classification';
     return VALID_ROUTES.includes(raw) ? raw : 'about';
   }
@@ -219,7 +219,7 @@
   });
 
   // =========================================================================
-  // PROJECT «NISORIOS» CINEMATIC STORYBOOK VIEWER
+  // INTERACTIVE STORYBOOK VIEWER (SAFE NO-OP IF ABSENT)
   // =========================================================================
   document.querySelectorAll('[data-story]').forEach(root => {
     const tabs = Array.from(root.querySelectorAll('.story-tab[data-story-idx]'));
@@ -264,6 +264,30 @@
   }
 
   // =========================================================================
+  // SEARCH CORPUS SYNONYM EXPANSION (e.g. WL <-> вайтлист, PK <-> пк, etc.)
+  // =========================================================================
+  function buildSearchCorpus(rawText) {
+    const text = (rawText || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const extras = [];
+    if (/\bwl\b/.test(text) || text.includes('вайтлист')) extras.push('вайтлист вайтлиста whitelist wl');
+    if (/\bpk\b/.test(text)) extras.push('пк пермакилл');
+    if (/\bmute\b/.test(text) || text.includes('мут')) extras.push('мут mute');
+    if (/\bgag\b/.test(text) || text.includes('гаг')) extras.push('гаг gag');
+    if (/\bwarn\b/.test(text) || text.includes('варн')) extras.push('варн warn предупреждение');
+    if (text.includes('пермабан') || text.includes('permaban')) extras.push('пермабан пермач permaban');
+    if (text.includes('demote') || text.includes('снятие роли') || text.includes('снятие с роли')) extras.push('снятие кик demote job-ban');
+    if (/\brdm\b/.test(text)) extras.push('рдм rdm');
+    if (/\bnlr\b/.test(text)) extras.push('нлр nlr');
+    if (/\bfearrp\b/.test(text)) extras.push('фиррп фир рп fearrp');
+    if (/\bmetagaming\b/.test(text) || /\bmg\b/.test(text)) extras.push('мг метагейминг mg');
+    if (/\bpowergaming\b/.test(text) || /\bpg\b/.test(text)) extras.push('пг павергейминг pg');
+    if (/\bfailrp\b/.test(text) || /\bnonrp\b/.test(text)) extras.push('фейлрп нонрп failrp nonrp');
+    if (/\bleaverp\b/.test(text)) extras.push('ливрп leaverp');
+    if (/\bpainrp\b/.test(text)) extras.push('пейнрп painrp');
+    return extras.length ? text + ' ' + extras.join(' ') : text;
+  }
+
+  // =========================================================================
   // GENERALIZED FLAT-LIST TOGGLE & INSTANT SEARCH ACROSS RULE/DIRECTORY PAGES
   // =========================================================================
   document.querySelectorAll('[data-filter-page]').forEach(page => {
@@ -300,7 +324,7 @@
       const rowEntries = rows.map(row => {
         const targetId = row.getAttribute('data-target');
         const panel = dossier ? dossier.querySelector('.dossier-panel[data-panel="' + targetId + '"]') : null;
-        const text = (row.textContent + ' ' + (panel ? panel.textContent : '')).toLowerCase().replace(/\s+/g, ' ');
+        const text = buildSearchCorpus(row.textContent + ' ' + (panel ? panel.textContent : ''));
         return { row, panel, text };
       });
       // Strip trailing " (N)" so we can display live "(matched/total)" cleanly
@@ -310,7 +334,7 @@
 
     const flatEntries = flatItems.map(item => ({
       item,
-      text: item.textContent.toLowerCase().replace(/\s+/g, ' ')
+      text: buildSearchCorpus(item.textContent)
     }));
 
     const interactiveTotal = tabMeta.reduce((acc, t) => acc + t.total, 0);
