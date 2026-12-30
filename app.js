@@ -6,9 +6,9 @@
     'lore',
     'lore/scp-foundation',
     'lore/scp-foundation/services',
+    'lore/scp-foundation/site-23',
     'lore/chaos-insurgency',
     'lore/classification',
-    'lore/site-23',
     'rules',
     'rules/basic-rp'
   ];
@@ -18,11 +18,11 @@
     'lore': 'Лор сервера — La vie Full RP',
     'lore/scp-foundation': 'SCP Foundation — La vie Full RP',
     'lore/scp-foundation/services': 'Службы Фонда — La vie Full RP',
+    'lore/scp-foundation/site-23': 'Исследовательская Зона Содержания-23 и проект Nisorios — La vie Full RP',
     'lore/chaos-insurgency': 'Повстанцы Хаоса — La vie Full RP',
     'lore/classification': 'Правило коробки и классификация SCP — La vie Full RP',
-    'lore/site-23': 'Исследовательская Зона Содержания-23 и проект Nisorios — La vie Full RP',
     'rules': 'Правила сервера — La vie Full RP',
-    'rules/basic-rp': 'Основные правила RP — La vie Full RP'
+    'rules/basic-rp': 'Основные правила Full RP — La vie Full RP'
   };
 
   const sidebar = document.getElementById('sidebar');
@@ -61,7 +61,7 @@
 
   function getRouteFromHash() {
     let raw = (window.location.hash || '#about').replace(/^#\/?/, '').trim();
-    if (raw === 'lore/n01-nisorios') raw = 'lore/site-23';
+    if (raw === 'lore/n01-nisorios' || raw === 'lore/site-23') raw = 'lore/scp-foundation/site-23';
     return VALID_ROUTES.includes(raw) ? raw : 'about';
   }
 
@@ -210,7 +210,7 @@
     rulesToggleBtn.addEventListener('click', () => {
       const showingFlat = rulesFlatList.classList.toggle('open');
       rulesInteractive.style.display = showingFlat ? 'none' : '';
-      rulesToggleBtn.textContent = showingFlat ? 'Интерактивный режим' : 'Показать все правила списком';
+      rulesToggleBtn.textContent = showingFlat ? 'Интерактивный режим' : 'Показать все 14 правил списком';
     });
   }
 
