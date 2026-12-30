@@ -13,7 +13,11 @@
     'rules',
     'rules/basic-rp',
     'rules/admin',
-    'rules/factions'
+    'rules/factions',
+    'rules/factions/foundation',
+    'rules/factions/class-d',
+    'rules/factions/chaos',
+    'rules/factions/scp'
   ];
 
   const ROUTE_TITLES = {
@@ -28,7 +32,11 @@
     'rules': 'Правила сервера — La vie Full RP',
     'rules/basic-rp': 'Основные правила сервера — La vie Full RP',
     'rules/admin': 'Правила администрации и ивентологии — La vie Full RP',
-    'rules/factions': 'Правила фракций — La vie Full RP'
+    'rules/factions': 'Правила фракций — La vie Full RP',
+    'rules/factions/foundation': 'Фонд SCP (Службы комплекса) — Правила — La vie Full RP',
+    'rules/factions/class-d': 'Класс D — Правила — La vie Full RP',
+    'rules/factions/chaos': 'Повстанцы Хаоса — Правила — La vie Full RP',
+    'rules/factions/scp': 'Объекты SCP — Правила — La vie Full RP'
   };
 
   const sidebar = document.getElementById('sidebar');
@@ -116,7 +124,11 @@
     'rules': 'rules',
     'rules/basic-rp': 'rules-basic',
     'rules/admin': 'rules-admin',
-    'rules/factions': 'rules-factions'
+    'rules/factions': 'rules-factions',
+    'rules/factions/foundation': 'rules-factions',
+    'rules/factions/class-d': 'rules-factions',
+    'rules/factions/chaos': 'rules-factions',
+    'rules/factions/scp': 'rules-factions'
   };
 
   function navigate(route) {
