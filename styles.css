@@ -6958,7 +6958,17 @@ body[data-theme="scp-foundation"] .principles-strip {
   color: #888888;
 }
 
-/* Services tree column variants (4 / 2 / 5) with exact centered crossbar geometry */
+/* Services tree column variants (3 / 2 / 5) with exact centered crossbar geometry */
+.svc-tier-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 80%;
+  margin: 0 auto;
+}
+.svc-tier-grid.cols-3::after {
+  left: calc(16.6667% - var(--tier-gap) * 0.3333);
+  right: calc(16.6667% - var(--tier-gap) * 0.3333);
+}
+
 .svc-tier-grid.cols-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -7117,6 +7127,7 @@ body[data-theme="scp-foundation"] .principles-strip {
   .rules-view .wrap-doc {
     padding: 18px 20px 36px;
   }
+  .svc-tier-grid.cols-3,
   .svc-tier-grid.cols-2 {
     max-width: 100%;
   }
@@ -7126,6 +7137,7 @@ body[data-theme="scp-foundation"] .principles-strip {
 }
 
 @media (max-width: 680px) {
+  .svc-tier-grid.cols-3,
   .svc-tier-grid.cols-4,
   .svc-tier-grid.cols-2,
   .svc-tier-grid.cols-5 {
