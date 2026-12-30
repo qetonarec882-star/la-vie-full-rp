@@ -2047,71 +2047,43 @@ body[data-theme="scp-foundation"] .principles-strip {
 
 .org-node.active {
   border-color: var(--node-accent, var(--tree-accent));
-  background: linear-gradient(135deg, rgba(var(--node-rgb, var(--tree-rgb)), 0.44) 0%, rgba(var(--node-rgb, var(--tree-rgb)), 0.18) 100%);
+  background: linear-gradient(160deg, rgba(var(--node-rgb, var(--tree-rgb)), 0.34) 0%, rgba(var(--node-rgb, var(--tree-rgb)), 0.12) 100%);
   box-shadow:
-    0 0 26px rgba(var(--node-rgb, var(--tree-rgb)), 0.42),
-    inset 0 0 0 1px rgba(var(--node-rgb, var(--tree-rgb)), 0.52);
+    0 0 22px rgba(var(--node-rgb, var(--tree-rgb)), 0.30),
+    inset 0 2px 0 var(--node-accent, var(--tree-accent)),
+    inset 0 0 0 1px rgba(var(--node-rgb, var(--tree-rgb)), 0.38);
   transform: translateY(-1px);
 }
 
-/* Colored vertical side telemetry bars appearing beside the active org button */
-.org-node.active::before,
-.org-node.active::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 4px;
-  height: 70%;
-  background: var(--node-accent, var(--tree-accent));
-  box-shadow: 0 0 12px var(--node-accent, var(--tree-accent));
-  transform: translateY(-50%);
-  animation: orgBeaconPulse 2.2s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.org-node.active::before { left: -9px; }
-.org-node.active::after  { right: -9px; }
-
-/* Colored corner diamond pips around the active button */
+/* Flush precision corner L-brackets on active node (zero floating sticks or dots) */
 .org-node-pips {
   position: absolute;
-  inset: -6px;
+  inset: -1px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
+  background:
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) top left / 9px 2px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) top left / 2px 9px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) top right / 9px 2px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) top right / 2px 9px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) bottom left / 9px 2px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) bottom left / 2px 9px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) bottom right / 9px 2px no-repeat,
+    linear-gradient(var(--node-accent, var(--tree-accent)), var(--node-accent, var(--tree-accent))) bottom right / 2px 9px no-repeat;
 }
 
 .org-node.active .org-node-pips {
   opacity: 1;
 }
 
-.org-node-pips::before,
-.org-node-pips::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: var(--node-accent, var(--tree-accent));
-  box-shadow: 0 0 10px var(--node-accent, var(--tree-accent));
-  transform: rotate(45deg);
-  animation: orgBeaconPulse 2.2s ease-in-out infinite alternate;
-}
-
-.org-node-pips::before { top: -2px; left: -2px; }
-.org-node-pips::after  { bottom: -2px; right: -2px; animation-delay: -1.1s; }
-
-@keyframes orgBeaconPulse {
-  0%, 100% { opacity: 0.62; }
-  50%      { opacity: 1; }
-}
-
 .org-node.active .org-node-title {
   color: #ffffff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
 }
 
 .org-node.active .org-node-sub {
-  color: #f0f0f0;
+  color: #ededed;
 }
 
 .org-workspace .dossier-detail-wrap {
@@ -5431,34 +5403,33 @@ body[data-theme="scp-foundation"] .principles-strip {
   border-top: 2px solid rgba(var(--node-rgb, 226, 232, 240), 0.72);
 }
 
-.svc-tree-tier {
+.svc-tree-row {
   position: relative;
   width: 100%;
-  padding-top: 22px;
+  padding-top: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Vertical spine coming down from previous tier into this tier caption */
-.svc-tree-tier::before {
+/* Central vertical spine linking apex down through all rows */
+.svc-tree-row::before {
   content: "";
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 1px;
-  height: 22px;
+  height: 20px;
   background: var(--connector);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Continuous central vertical spine passing cleanly through center gap of Tiers 1 & 2 into the next tier */
-.svc-tree-tier:not(:last-child)::after {
+.svc-tree-row:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 22px;
+  top: 20px;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
@@ -5468,46 +5439,15 @@ body[data-theme="scp-foundation"] .principles-strip {
   z-index: 0;
 }
 
-.svc-tier-caption {
-  position: relative;
-  z-index: 2;
-  display: inline-block;
-  padding: 3px 11px;
-  border: 1px solid rgba(var(--tree-rgb), 0.34);
-  background: #000000;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #cfcfcf;
-  text-align: center;
-  transition: border-color 0.3s ease, color 0.3s ease;
-}
-
 .svc-tier-grid {
-  --tier-gap: 18px;
+  --tier-gap: 16px;
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--tier-gap);
   width: 100%;
-  margin-top: 16px;
-  padding-top: 18px;
-}
-
-/* Vertical stem from tier caption down to horizontal crossbar */
-.svc-tier-grid::before {
-  content: "";
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  height: 16px;
-  background: var(--connector);
-  pointer-events: none;
+  padding-top: 16px;
 }
 
 /* Horizontal crossbar spanning exact center of col 1 to exact center of col 4 */
@@ -5527,15 +5467,14 @@ body[data-theme="scp-foundation"] .principles-strip {
   display: flex;
 }
 
-/* Vertical drop from horizontal crossbar into each service node */
 .svc-tier-cell::before {
   content: "";
   position: absolute;
-  top: -18px;
+  top: -16px;
   left: 50%;
   transform: translateX(-50%);
   width: 1px;
-  height: 18px;
+  height: 16px;
   background: var(--connector);
   pointer-events: none;
 }
@@ -5544,16 +5483,16 @@ body[data-theme="scp-foundation"] .principles-strip {
   width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 9px 9px;
+  padding: 10px 9px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-top: 2px solid rgba(var(--node-rgb, var(--tree-rgb)), 0.56);
+  border-top: 2px solid rgba(var(--node-rgb, var(--tree-rgb)), 0.52);
 }
 
 .org-services-workspace .org-node-title {
-  font-size: 12.2px;
+  font-size: 12.4px;
   line-height: 1.22;
   white-space: normal;
   word-break: normal;
@@ -5569,385 +5508,232 @@ body[data-theme="scp-foundation"] .principles-strip {
 .org-services-workspace .org-node.active {
   border-color: var(--node-accent, var(--tree-accent));
   border-top-color: var(--node-accent, var(--tree-accent));
-  background: linear-gradient(135deg, rgba(var(--node-rgb, var(--tree-rgb)), 0.46) 0%, rgba(var(--node-rgb, var(--tree-rgb)), 0.20) 100%);
-  box-shadow:
-    0 0 24px rgba(var(--node-rgb, var(--tree-rgb)), 0.44),
-    inset 0 0 0 1px rgba(var(--node-rgb, var(--tree-rgb)), 0.56);
 }
 
-.org-services-workspace .org-node.active::before {
-  left: -7px;
-  width: 3px;
-}
-
-.org-services-workspace .org-node.active::after {
-  right: -7px;
-  width: 3px;
-}
-
-.org-services-workspace .org-node-pips {
-  inset: -5px;
-}
-
-.org-services-workspace .org-node-pips::before,
-.org-services-workspace .org-node-pips::after {
-  width: 6px;
-  height: 6px;
-}
-
-/* Emergency status strip inside the right-hand service dossier panel */
-.svc-panel-chs {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: 3px solid #ffffff;
-  background: #050505;
-}
-
-.svc-panel-chs.is-command {
-  border-color: rgba(59, 130, 246, 0.34);
-  border-left-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.07);
-}
-
-.svc-panel-chs.is-exempt {
-  border-color: rgba(245, 158, 11, 0.34);
-  border-left-color: #f59e0b;
-  background: rgba(245, 158, 11, 0.06);
-}
-
-.svc-panel-chs.is-partial {
-  border-color: rgba(16, 185, 129, 0.32);
-  border-left-color: #10b981;
-  background: rgba(16, 185, 129, 0.06);
-}
-
-.svc-panel-chs.is-subordinate {
-  border-color: rgba(239, 68, 68, 0.34);
-  border-left-color: #ef4444;
-  background: rgba(239, 68, 68, 0.06);
-}
-
-.svc-panel-chs-head {
-  display: flex;
+/* Clean service dossier template: Средний УД -> Описание -> Задачи */
+.svc-ud-row {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 6px;
+  padding: 6px 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(var(--panel-accent-rgb), 0.36);
+  border-left: 2px solid var(--panel-accent);
+  background: #040404;
 }
 
-.svc-panel-chs-head span {
+.svc-ud-row span {
   font-family: var(--font-mono);
-  font-size: 10.2px;
-  text-transform: uppercase;
+  font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.svc-chs-pill {
-  display: inline-block;
-  padding: 2px 8px;
+.svc-ud-row strong {
   font-family: var(--font-mono);
-  font-size: 10.2px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: #000000;
   color: #ffffff;
 }
 
-.svc-chs-pill.is-command {
-  border-color: rgba(59, 130, 246, 0.62);
-  color: #93c5fd;
+.svc-field-block {
+  margin-bottom: 14px;
 }
 
-.svc-chs-pill.is-exempt {
-  border-color: rgba(245, 158, 11, 0.62);
-  color: #fcd34d;
-}
-
-.svc-chs-pill.is-partial {
-  border-color: rgba(16, 185, 129, 0.58);
-  color: #6ee7b7;
-}
-
-.svc-chs-pill.is-subordinate {
-  border-color: rgba(239, 68, 68, 0.62);
-  color: #fca5a5;
-}
-
-.svc-panel-chs p {
-  margin: 0;
-  font-size: 13.6px;
-  line-height: 1.56;
-  color: #dedede;
-}
-
-/* ==========================================================================
-   EMERGENCY SUBORDINATION DIRECTIVE & 8 CANONICAL EXCEPTIONS
-   ========================================================================== */
-.svc-chs-rule {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  border: 1px solid rgba(239, 68, 68, 0.36);
-  border-top: 2px solid #ef4444;
-  background:
-    linear-gradient(110deg, rgba(239, 68, 68, 0.08) 0%, rgba(0, 0, 0, 0) 48%),
-    #030303;
-  margin: 14px 0 24px;
-}
-
-.svc-chs-rule-main {
-  padding: 20px 24px;
-  border-right: 1px solid var(--line);
-}
-
-.svc-chs-rule-kicker {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #fca5a5;
-  margin-bottom: 6px;
-}
-
-.svc-chs-rule-main h3 {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin: 0 0 10px;
-}
-
-.svc-chs-rule-main p {
-  font-size: 14.5px;
-  line-height: 1.64;
-  color: #dcdcdc;
-  margin-bottom: 10px;
-}
-
-.svc-chs-rule-main p:last-child {
+.svc-field-block:last-child {
   margin-bottom: 0;
 }
 
-.svc-chs-rule-side {
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  background: #000000;
-}
-
-.svc-chs-side-label {
+.svc-field-label {
   display: block;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+  color: var(--panel-accent);
+  margin-bottom: 5px;
 }
 
-.svc-chs-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+.svc-field-block p {
+  margin: 0;
+  font-size: 14.2px;
+  line-height: 1.58;
+  color: #e2e2e2;
 }
 
-.svc-chs-chip {
-  display: inline-block;
-  padding: 4px 10px;
-  border: 1px solid var(--line-strong);
-  background: #060606;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: #e6e6e6;
-}
-
-.svc-chs-chip.is-cmd {
-  border-color: rgba(239, 68, 68, 0.56);
-  border-left: 2.5px solid #ef4444;
-  background: rgba(239, 68, 68, 0.09);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.svc-subhead {
-  font-family: var(--font-head);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin: 0 0 12px;
-  padding-left: 12px;
-  border-left: 2px solid #ffffff;
-}
-
-.svc-exceptions-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 30px;
-}
-
-.svc-exc-card {
-  border: 1px solid var(--line);
-  border-left: 2.5px solid var(--exc-accent, #ffffff);
-  background: #040404;
-  padding: 15px 18px;
+.svc-tasks {
+  margin: 0;
+  padding-left: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.svc-exc-card:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  border-left-color: var(--exc-accent, #ffffff);
-  background: #080808;
-}
-
-.svc-exc-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.svc-exc-head h4 {
-  font-family: var(--font-head);
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-  margin: 0;
-}
-
-.svc-exc-tag {
-  font-family: var(--font-mono);
-  font-size: 10.2px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--exc-accent, #cfcfcf);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #000000;
-  padding: 2px 8px;
-}
-
-.svc-exc-card p {
-  margin: 0;
+  gap: 6px;
   font-size: 13.8px;
-  line-height: 1.56;
-  color: #d2d2d2;
+  line-height: 1.52;
+  color: #dcdcdc;
+}
+
+.svc-tasks li::marker {
+  color: var(--panel-accent);
+}
+
+/* Compact 1-block emergency subordination note under services tree */
+.svc-chs-brief {
+  margin: 18px 0 24px;
+  padding: 16px 20px;
+  border: 1px solid rgba(239, 68, 68, 0.34);
+  border-left: 3px solid #ef4444;
+  background: #040404;
+}
+
+.svc-chs-brief h3 {
+  font-family: var(--font-head);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.svc-chs-brief p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #dcdcdc;
 }
 
 /* ==========================================================================
-   COMPACT 12-SERVICE DIRECTORY (3x4 HIGH-DENSITY SCANNABLE GRID)
+   V28 MTF CARDS WITH OFFICIAL WHITE EMBLEMS ON PURE #000000 BLACK
    ========================================================================== */
-.svc-dir-grid {
+.mtf-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin: 14px 0 28px;
+  margin: 12px 0 24px;
 }
 
-.svc-dir-card {
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--card-accent, #ffffff);
-  background: #030303;
+.mtf-card {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
   padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  border: 1px solid var(--line);
+  border-top: 2px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  background: #000000;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.svc-dir-card:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  border-top-color: var(--card-accent, #ffffff);
-  background: #070707;
+.mtf-card:hover {
+  border-color: rgba(255, 255, 255, 0.44);
+  border-top-color: #ffffff;
+  background: #060606;
 }
 
-.svc-dir-head {
+.mtf-emblem-box {
+  width: 74px;
+  height: 74px;
   display: flex;
   align-items: center;
-  gap: 9px;
-}
-
-.svc-dir-code {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  min-width: 44px;
-  padding: 3px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-left: 2px solid var(--card-accent, #ffffff);
+  padding: 6px;
   background: #000000;
-  font-family: var(--font-head);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   flex-shrink: 0;
 }
 
-.svc-dir-head h3 {
-  font-size: 15.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-  margin: 0;
-  flex: 1;
+.mtf-emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0.94;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mtf-card:hover .mtf-emblem {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.mtf-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
-.svc-dir-clr {
+.mtf-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mtf-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.mtf-profile {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1px 6px;
 }
 
-.svc-dir-card p {
+.mtf-nickname {
+  font-family: var(--font-head);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #ffffff;
   margin: 0;
+  line-height: 1.2;
+}
+
+.mtf-desc {
+  font-size: 13.2px;
+  line-height: 1.5;
+  color: #cccccc;
+  margin: 2px 0 0;
+}
+
+/* Compact KIR & SAR cards on O4 page */
+.kir-grid {
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.kir-card {
+  padding: 14px 16px;
+  gap: 7px;
+  cursor: default;
+}
+
+.sar-grid {
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.sar-card {
+  padding: 14px 16px;
+  gap: 6px;
+}
+
+.sar-card p {
   font-size: 13.4px;
-  line-height: 1.54;
-  color: #cfcfcf;
+  line-height: 1.52;
 }
 
-.svc-dir-foot {
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 12px;
-  line-height: 1.42;
-  color: #bdbdbd;
-}
-
-.svc-dir-foot span {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-right: 5px;
-}
-
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS FOR V27 SERVICES VIEW
-   ========================================================================== */
 @media (max-width: 1320px) {
   .org-services-workspace {
     grid-template-columns: 1fr;
@@ -5956,63 +5742,47 @@ body[data-theme="scp-foundation"] .principles-strip {
     border-right: none;
     border-bottom: 1px solid rgba(var(--tree-rgb), 0.24);
   }
-}
-
-@media (max-width: 1120px) {
-  .svc-dir-grid {
+  .mtf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 900px) {
-  .svc-chs-rule {
-    grid-template-columns: 1fr;
-  }
-  .svc-chs-rule-main {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .svc-exceptions-grid {
+@media (max-width: 780px) {
+  .mtf-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 680px) {
   .org-services-workspace .svc-tree-canvas {
-    padding: 18px 14px;
+    padding: 16px 12px;
     overflow: hidden;
   }
-  .svc-tree-tier {
-    padding-top: 16px;
+  .svc-tree-row {
+    padding-top: 12px;
   }
-  .svc-tree-tier::before,
-  .svc-tree-tier:not(:last-child)::after,
-  .svc-tier-grid::before,
+  .svc-tree-row::before,
+  .svc-tree-row:not(:last-child)::after,
   .svc-tier-grid::after,
   .svc-tier-cell::before {
     display: none;
   }
   .svc-tier-grid {
-    --tier-gap: 12px;
+    --tier-gap: 10px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 10px;
     padding-top: 0;
   }
   .svc-tree-apex .org-node.apex {
-    min-width: 168px;
+    min-width: 164px;
   }
-  .org-services-workspace .org-node.active::before {
-    left: -5px;
+  .mtf-card {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 13px;
   }
-  .org-services-workspace .org-node.active::after {
-    right: -5px;
-  }
-  .svc-chs-rule-main,
-  .svc-chs-rule-side {
-    padding: 16px 15px;
-  }
-  .svc-dir-grid {
-    grid-template-columns: 1fr;
+  .mtf-emblem-box {
+    width: 60px;
+    height: 60px;
   }
 }
 
@@ -6954,6 +6724,73 @@ body[data-theme="scp-foundation"] .principles-strip {
   }
   .rules-quick-link:last-child {
     border-bottom: none;
+  }
+}
+
+
+/* ==========================================================================
+   V28 CLEAN HUMAN ABOUT PAGE (.about-trio — 3 ILLUSTRATED CARDS, ZERO TABLES)
+   ========================================================================== */
+.about-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 0 24px;
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  background: #000000;
+  border: 1px solid var(--line);
+  transition: border-color 0.22s ease;
+}
+
+.about-card:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.about-card-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #000000;
+}
+
+.about-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.about-card:hover .about-card-photo img {
+  transform: scale(1.03);
+}
+
+.about-card h2 {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 16px 18px 8px;
+}
+
+.about-card p {
+  font-size: 14.4px;
+  line-height: 1.62;
+  color: #d4d4d4;
+  margin: 0 18px 18px;
+}
+
+@media (max-width: 980px) {
+  .about-trio {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
