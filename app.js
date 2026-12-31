@@ -176,6 +176,9 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     scheduleScrollProgress();
+    if (route === 'lore/scp-foundation/services') {
+      window.requestAnimationFrame(drawServicesExtraLine);
+    }
   }
 
   document.querySelectorAll('a[data-route]').forEach(link => {
@@ -421,6 +424,50 @@
       if (lightbox && lightbox.classList.contains('open')) closeLightbox();
     }
   });
+
+  // Dynamic architectural SVG dashed line: СВТ -> Совет O5 (additional direct link)
+  function drawServicesExtraLine() {
+    const root = document.getElementById('svcTreeRoot');
+    const svg = document.getElementById('svcExtraSvg');
+    const o5 = document.getElementById('nodeO5');
+    const svt = document.getElementById('nodeSvt');
+    if (!root || !svg || !o5 || !svt) return;
+    if (root.offsetParent === null || window.innerWidth <= 960) {
+      svg.innerHTML = '';
+      return;
+    }
+
+    const rRoot = root.getBoundingClientRect();
+    const rO5 = o5.getBoundingClientRect();
+    const rSvt = svt.getBoundingClientRect();
+    if (!rRoot.width || !rO5.width || !rSvt.width) return;
+
+    const w = Math.ceil(rRoot.width);
+    const h = Math.ceil(rRoot.height);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+
+    const x1 = Math.round(rSvt.left - rRoot.left);
+    const y1 = Math.round(rSvt.top + rSvt.height / 2 - rRoot.top);
+    const x2 = Math.round(rO5.left - rRoot.left);
+    const y2 = Math.round(rO5.top + rO5.height / 2 - rRoot.top);
+    const gutterX = Math.max(8, x1 - 20);
+    const labelX = Math.round((gutterX + x2) / 2);
+
+    svg.innerHTML =
+      `<path d="M ${x1} ${y1} L ${gutterX} ${y1} L ${gutterX} ${y2} L ${x2 - 6} ${y2}" fill="none" stroke="rgba(192,132,252,0.78)" stroke-width="1.4" stroke-dasharray="5 4" />` +
+      `<circle cx="${x1}" cy="${y1}" r="2.8" fill="#c084fc" />` +
+      `<polygon points="${x2 - 1},${y2} ${x2 - 8},${y2 - 3.6} ${x2 - 8},${y2 + 3.6}" fill="#c084fc" />` +
+      `<text x="${labelX}" y="${y2 - 7}" text-anchor="middle" fill="rgba(216,180,254,0.88)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.4">ДОП. ЛИНИЯ К O5</text>`;
+  }
+
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(drawServicesExtraLine);
+  }, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => window.requestAnimationFrame(drawServicesExtraLine));
+  }
 
   renderRoute(getRouteFromHash(), false);
 })();
