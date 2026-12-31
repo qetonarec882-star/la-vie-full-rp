@@ -3874,60 +3874,12 @@ body[data-theme="scp-foundation"] .principles-strip {
   pointer-events: none;
 }
 
-.svc-branch-tag {
-  font-family: var(--font-mono);
-  font-size: 9.2px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a1a1aa;
-  padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #050505;
-  margin-bottom: 14px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.svc-branch-judicial .svc-branch-tag {
-  color: #d8b4fe;
-  border-color: rgba(192, 132, 252, 0.36);
-}
-
-.svc-branch-isd .svc-branch-tag {
-  color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.38);
-}
-
-.svc-branch-o4 .svc-branch-tag {
-  color: #fdba74;
-  border-color: rgba(249, 115, 22, 0.38);
-}
-
-.svc-branch-raisa .svc-branch-tag {
-  color: #7dd3fc;
-  border-color: rgba(56, 189, 248, 0.38);
-}
-
 .svc-side-stack {
   position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.svc-side-stack::before,
-.svc-site-head::before {
-  content: "";
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  height: 14px;
-  background: var(--connector);
-  pointer-events: none;
 }
 
 .svc-side-stack .org-node,
@@ -3955,32 +3907,6 @@ body[data-theme="scp-foundation"] .principles-strip {
 
 .svc-link-orange {
   background: rgba(249, 115, 22, 0.62);
-}
-
-.svc-direct-note {
-  margin-top: 8px;
-  padding: 3px 6px;
-  border: 1px dashed rgba(192, 132, 252, 0.44);
-  font-family: var(--font-mono);
-  font-size: 8.8px;
-  letter-spacing: 0.04em;
-  color: #d8b4fe;
-  text-align: center;
-  line-height: 1.3;
-}
-
-.svc-direct-note-blue {
-  border-color: rgba(56, 189, 248, 0.44);
-  color: #7dd3fc;
-}
-
-.svc-direct-note-red {
-  border-color: rgba(239, 68, 68, 0.44);
-  color: #fca5a5;
-}
-
-.svc-mobile-note {
-  display: none;
 }
 
 /* Center Pillar: Site Administration (АС) + Central Vertical Spine to all 5 Site Services */
@@ -4099,9 +4025,7 @@ body[data-theme="scp-foundation"] .principles-strip {
   .svc-extra-svg,
   .svc-tree-v2 .svc-tree-apex::after,
   .svc-branches-5::before,
-  .svc-branch::before,
-  .svc-side-stack::before,
-  .svc-site-head::before {
+  .svc-branch::before {
     display: none;
   }
   .svc-tree-v2 .svc-tree-apex {
@@ -4134,9 +4058,6 @@ body[data-theme="scp-foundation"] .principles-strip {
   }
   .svc-side-stack {
     max-width: 240px;
-  }
-  .svc-mobile-note {
-    display: inline-block;
   }
   .svc-spine-list {
     max-width: 440px;
