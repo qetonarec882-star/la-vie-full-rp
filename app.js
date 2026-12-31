@@ -459,13 +459,11 @@
     const x2 = Math.round(rO5.left - rRoot.left);
     const y2 = Math.round(rO5.top + rO5.height / 2 - rRoot.top);
     const gutterX = Math.max(8, x1 - 20);
-    const labelX = Math.round((gutterX + x2) / 2);
 
     markup +=
       `<path d="M ${x1} ${y1} L ${gutterX} ${y1} L ${gutterX} ${y2} L ${x2 - 6} ${y2}" fill="none" stroke="rgba(192,132,252,0.82)" stroke-width="1.4" stroke-dasharray="5 4" />` +
       `<circle cx="${x1}" cy="${y1}" r="2.8" fill="#c084fc" />` +
-      `<polygon points="${x2 - 1},${y2} ${x2 - 8},${y2 - 3.6} ${x2 - 8},${y2 + 3.6}" fill="#c084fc" />` +
-      `<text x="${labelX}" y="${y2 - 7}" text-anchor="middle" fill="rgba(216,180,254,0.92)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.4">ДОП. ЛИНИЯ К O5</text>`;
+      `<polygon points="${x2 - 1},${y2} ${x2 - 8},${y2 - 3.6} ${x2 - 8},${y2 + 3.6}" fill="#c084fc" />`;
 
     // 2. Crimson dashed line: ОВБ -> СВТ (handoff of cases & investigator-prosecutor)
     if (ovb) {
@@ -479,8 +477,7 @@
         markup +=
           `<path d="M ${ox1} ${oy1} L ${ox1} ${oy2} L ${ox2 + 6} ${oy2}" fill="none" stroke="rgba(248,113,113,0.82)" stroke-width="1.35" stroke-dasharray="4 3.5" />` +
           `<circle cx="${ox1}" cy="${oy1}" r="2.6" fill="#f87171" />` +
-          `<polygon points="${ox2 + 1},${oy2} ${ox2 + 8},${oy2 - 3.4} ${ox2 + 8},${oy2 + 3.4}" fill="#f87171" />` +
-          `<text x="${ox1}" y="${oy2 + 15}" text-anchor="middle" fill="rgba(252,165,165,0.92)" font-family="IBM Plex Mono, monospace" font-size="8.6" letter-spacing="0.3">ДЕЛА И ПРОКУРОР</text>`;
+          `<polygon points="${ox2 + 1},${oy2} ${ox2 + 8},${oy2 - 3.4} ${ox2 + 8},${oy2 + 3.4}" fill="#f87171" />`;
       }
     }
 
