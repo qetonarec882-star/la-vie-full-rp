@@ -425,14 +425,17 @@
     }
   });
 
-  // Dynamic architectural SVG dashed line: СВТ -> Совет O5 (additional direct link)
+  // Dynamic architectural SVG dashed lines:
+  // 1) СВТ -> Совет O5 (additional direct review line)
+  // 2) ОВБ -> СВТ (investigative case & prosecutor handoff)
   function drawServicesExtraLine() {
     const root = document.getElementById('svcTreeRoot');
     const svg = document.getElementById('svcExtraSvg');
     const o5 = document.getElementById('nodeO5');
     const svt = document.getElementById('nodeSvt');
+    const ovb = document.getElementById('nodeOvb');
     if (!root || !svg || !o5 || !svt) return;
-    if (root.offsetParent === null || window.innerWidth <= 960) {
+    if (root.offsetParent === null || window.innerWidth <= 1120) {
       svg.innerHTML = '';
       return;
     }
@@ -448,6 +451,9 @@
     svg.setAttribute('width', w);
     svg.setAttribute('height', h);
 
+    let markup = '';
+
+    // 1. Violet dashed line: СВТ -> Совет O5 along left gutter
     const x1 = Math.round(rSvt.left - rRoot.left);
     const y1 = Math.round(rSvt.top + rSvt.height / 2 - rRoot.top);
     const x2 = Math.round(rO5.left - rRoot.left);
@@ -455,11 +461,30 @@
     const gutterX = Math.max(8, x1 - 20);
     const labelX = Math.round((gutterX + x2) / 2);
 
-    svg.innerHTML =
-      `<path d="M ${x1} ${y1} L ${gutterX} ${y1} L ${gutterX} ${y2} L ${x2 - 6} ${y2}" fill="none" stroke="rgba(192,132,252,0.78)" stroke-width="1.4" stroke-dasharray="5 4" />` +
+    markup +=
+      `<path d="M ${x1} ${y1} L ${gutterX} ${y1} L ${gutterX} ${y2} L ${x2 - 6} ${y2}" fill="none" stroke="rgba(192,132,252,0.82)" stroke-width="1.4" stroke-dasharray="5 4" />` +
       `<circle cx="${x1}" cy="${y1}" r="2.8" fill="#c084fc" />` +
       `<polygon points="${x2 - 1},${y2} ${x2 - 8},${y2 - 3.6} ${x2 - 8},${y2 + 3.6}" fill="#c084fc" />` +
-      `<text x="${labelX}" y="${y2 - 7}" text-anchor="middle" fill="rgba(216,180,254,0.88)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.4">ДОП. ЛИНИЯ К O5</text>`;
+      `<text x="${labelX}" y="${y2 - 7}" text-anchor="middle" fill="rgba(216,180,254,0.92)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.4">ДОП. ЛИНИЯ К O5</text>`;
+
+    // 2. Crimson dashed line: ОВБ -> СВТ (handoff of cases & investigator-prosecutor)
+    if (ovb) {
+      const rOvb = ovb.getBoundingClientRect();
+      if (rOvb.width && rOvb.left > rSvt.right + 4 && rSvt.top > rOvb.bottom - 12) {
+        const ox1 = Math.round(rOvb.left + rOvb.width / 2 - rRoot.left);
+        const oy1 = Math.round(rOvb.bottom - rRoot.top);
+        const ox2 = Math.round(rSvt.right - rRoot.left);
+        const oy2 = Math.round(rSvt.top + rSvt.height / 2 - rRoot.top);
+
+        markup +=
+          `<path d="M ${ox1} ${oy1} L ${ox1} ${oy2} L ${ox2 + 6} ${oy2}" fill="none" stroke="rgba(248,113,113,0.82)" stroke-width="1.35" stroke-dasharray="4 3.5" />` +
+          `<circle cx="${ox1}" cy="${oy1}" r="2.6" fill="#f87171" />` +
+          `<polygon points="${ox2 + 1},${oy2} ${ox2 + 8},${oy2 - 3.4} ${ox2 + 8},${oy2 + 3.4}" fill="#f87171" />` +
+          `<text x="${ox1}" y="${oy2 + 15}" text-anchor="middle" fill="rgba(252,165,165,0.92)" font-family="IBM Plex Mono, monospace" font-size="8.6" letter-spacing="0.3">ДЕЛА И ПРОКУРОР</text>`;
+      }
+    }
+
+    svg.innerHTML = markup;
   }
 
   window.addEventListener('resize', () => {

@@ -1389,15 +1389,15 @@ body[data-theme="scp-foundation"] .principles-strip {
   border-bottom: 1px solid rgba(var(--panel-accent-rgb), 0.32);
 }
 
-.org-panel-header h3 {
+.dossier-panel .org-panel-header h3 {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #ffffff;
   margin: 0;
-  border: none;
-  padding: 0;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .dossier-detail-wrap {
@@ -3783,16 +3783,24 @@ body[data-theme="scp-foundation"] .principles-strip {
 }
 
 /* ==========================================================================
-   V34: 3-BRANCH SERVICES HIERARCHY (JUDICIAL O3->SVT + MAIN + RAISA/APAIB)
+   V35: 5-BRANCH CANONICAL SERVICES HIERARCHY (O3->SVT | OVB | AS->SITE | O4->MTF | APAIB)
    ========================================================================== */
 .org-services-workspace {
-  grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.92fr);
-  min-height: 520px;
+  grid-template-columns: minmax(0, 1.78fr) minmax(0, 0.88fr);
+  min-height: 540px;
+}
+
+.org-services-workspace .svc-tree-canvas {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 22px 20px;
 }
 
 .svc-tree-v2 {
   position: relative;
   padding-left: 28px;
+  width: 100%;
 }
 
 .svc-extra-svg {
@@ -3822,24 +3830,25 @@ body[data-theme="scp-foundation"] .principles-strip {
   pointer-events: none;
 }
 
-.svc-branches {
-  --side-w: 150px;
+.svc-branches-5 {
+  --col-outer: 136px;
+  --col-inner: 118px;
   position: relative;
   width: 100%;
   display: grid;
-  grid-template-columns: var(--side-w) minmax(0, 1fr) var(--side-w);
-  gap: 18px;
+  grid-template-columns: var(--col-outer) var(--col-inner) minmax(248px, 1fr) var(--col-inner) var(--col-outer);
+  gap: 14px;
   padding-top: 22px;
   align-items: start;
 }
 
-/* Horizontal top bus connecting left Judicial, center Main, and right APAIB */
-.svc-branches::before {
+/* Horizontal top bus from center of Pillar 1 (Judicial) to center of Pillar 5 (APAIB) */
+.svc-branches-5::before {
   content: "";
   position: absolute;
   top: 0;
-  left: calc(var(--side-w) / 2);
-  right: calc(var(--side-w) / 2);
+  left: calc(var(--col-outer) / 2);
+  right: calc(var(--col-outer) / 2);
   height: 1px;
   background: var(--connector);
   pointer-events: none;
@@ -3867,12 +3876,12 @@ body[data-theme="scp-foundation"] .principles-strip {
 
 .svc-branch-tag {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9.2px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #a1a1aa;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: #050505;
   margin-bottom: 14px;
@@ -3883,6 +3892,16 @@ body[data-theme="scp-foundation"] .principles-strip {
 .svc-branch-judicial .svc-branch-tag {
   color: #d8b4fe;
   border-color: rgba(192, 132, 252, 0.36);
+}
+
+.svc-branch-isd .svc-branch-tag {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.38);
+}
+
+.svc-branch-o4 .svc-branch-tag {
+  color: #fdba74;
+  border-color: rgba(249, 115, 22, 0.38);
 }
 
 .svc-branch-raisa .svc-branch-tag {
@@ -3898,7 +3917,8 @@ body[data-theme="scp-foundation"] .principles-strip {
   align-items: center;
 }
 
-.svc-side-stack::before {
+.svc-side-stack::before,
+.svc-site-head::before {
   content: "";
   position: absolute;
   top: -14px;
@@ -3910,28 +3930,39 @@ body[data-theme="scp-foundation"] .principles-strip {
   pointer-events: none;
 }
 
-.svc-side-stack .org-node {
+.svc-side-stack .org-node,
+.svc-site-head .org-node,
+.svc-spine-list .org-node {
   width: 100%;
   min-width: 0;
-  padding: 10px 8px;
+  padding: 9px 7px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  border-top: 2px solid rgba(var(--node-rgb, 255, 255, 255), 0.58);
+  border-top: 2px solid rgba(var(--node-rgb, 255, 255, 255), 0.56);
 }
 
 .svc-side-link {
   width: 1px;
   height: 22px;
-  background: rgba(192, 132, 252, 0.62);
+  background: var(--connector);
+}
+
+.svc-link-purple {
+  background: rgba(192, 132, 252, 0.64);
+}
+
+.svc-link-orange {
+  background: rgba(249, 115, 22, 0.62);
 }
 
 .svc-direct-note {
   margin-top: 8px;
-  padding: 3px 7px;
+  padding: 3px 6px;
   border: 1px dashed rgba(192, 132, 252, 0.44);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.8px;
   letter-spacing: 0.04em;
   color: #d8b4fe;
   text-align: center;
@@ -3943,38 +3974,115 @@ body[data-theme="scp-foundation"] .principles-strip {
   color: #7dd3fc;
 }
 
-/* Center operational vertical: 2 -> 2 -> 4 */
-.svc-branch-main .svc-tree-row:first-of-type {
-  padding-top: 14px;
+.svc-direct-note-red {
+  border-color: rgba(239, 68, 68, 0.44);
+  color: #fca5a5;
 }
 
-.svc-branch-main .svc-tree-row:first-of-type::before {
-  top: -14px;
-  height: 28px;
+.svc-mobile-note {
+  display: none;
 }
 
-.svc-tier-grid.cols-2 {
-  --tier-gap: 14px;
+/* Center Pillar: Site Administration (АС) + Central Vertical Spine to all 5 Site Services */
+.svc-site-head {
+  position: relative;
+  width: min(176px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.svc-spine-list {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding-top: 18px;
+}
+
+.svc-spine-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: var(--connector);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.svc-spine-pair {
+  position: relative;
+  z-index: 1;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 340px;
+  gap: 20px;
+  width: 100%;
 }
 
-.svc-tier-grid.cols-2::after {
-  left: calc(25% - var(--tier-gap) * 0.25);
-  right: calc(25% - var(--tier-gap) * 0.25);
+.svc-spine-pair::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 1px;
+  background: var(--connector);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.svc-tier-grid.cols-4 {
-  --tier-gap: 10px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.svc-spine-single {
+  position: relative;
+  z-index: 2;
+  width: min(168px, 100%);
+  margin: 0 auto;
 }
 
-.svc-tier-grid.cols-4::after {
-  left: calc(12.5% - var(--tier-gap) * 0.375);
-  right: calc(12.5% - var(--tier-gap) * 0.375);
+/* Minimalist architectural legend below tree */
+.svc-tree-legend {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
 }
 
-@media (max-width: 1440px) {
+.svc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: #a3a3a3;
+}
+
+.svc-swatch-solid,
+.svc-swatch-purple,
+.svc-swatch-red {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+}
+
+.svc-swatch-solid {
+  border-top: 1.5px solid rgba(255, 255, 255, 0.56);
+}
+
+.svc-swatch-purple {
+  border-top: 1.5px dashed rgba(192, 132, 252, 0.88);
+}
+
+.svc-swatch-red {
+  border-top: 1.5px dashed rgba(248, 113, 113, 0.88);
+}
+
+@media (max-width: 1620px) {
   .org-services-workspace {
     grid-template-columns: 1fr;
   }
@@ -3984,23 +4092,24 @@ body[data-theme="scp-foundation"] .principles-strip {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .svc-tree-v2 {
     padding-left: 0;
   }
   .svc-extra-svg,
   .svc-tree-v2 .svc-tree-apex::after,
-  .svc-branches::before,
+  .svc-branches-5::before,
   .svc-branch::before,
-  .svc-side-stack::before {
+  .svc-side-stack::before,
+  .svc-site-head::before {
     display: none;
   }
   .svc-tree-v2 .svc-tree-apex {
     padding-bottom: 14px;
   }
-  .svc-branches {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .svc-branches-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     padding-top: 0;
   }
   .svc-branch {
@@ -4008,32 +4117,48 @@ body[data-theme="scp-foundation"] .principles-strip {
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: #030303;
   }
+  .svc-branch-site {
+    grid-column: 1 / -1;
+  }
   .svc-branch-judicial {
-    border-color: rgba(192, 132, 252, 0.32);
+    border-color: rgba(192, 132, 252, 0.34);
+  }
+  .svc-branch-isd {
+    border-color: rgba(239, 68, 68, 0.34);
+  }
+  .svc-branch-o4 {
+    border-color: rgba(249, 115, 22, 0.34);
   }
   .svc-branch-raisa {
-    border-color: rgba(56, 189, 248, 0.32);
+    border-color: rgba(56, 189, 248, 0.34);
   }
   .svc-side-stack {
     max-width: 240px;
   }
-  .svc-tier-grid.cols-2,
-  .svc-tier-grid.cols-4 {
-    max-width: 100%;
+  .svc-mobile-note {
+    display: inline-block;
   }
-  .svc-tier-grid.cols-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .svc-spine-list {
+    max-width: 440px;
   }
-  .svc-branch-main .svc-tree-row {
-    padding-top: 10px;
+}
+
+@media (max-width: 680px) {
+  .svc-branches-5 {
+    grid-template-columns: 1fr;
   }
-  .svc-branch-main .svc-tree-row::before,
-  .svc-branch-main .svc-tree-row:not(:last-child)::after,
-  .svc-tier-grid::after,
-  .svc-tier-cell::before {
+  .svc-spine-list::before,
+  .svc-spine-pair::before {
     display: none;
   }
-  .svc-tier-grid {
-    padding-top: 0;
+  .svc-spine-list {
+    padding-top: 10px;
+    gap: 10px;
+  }
+  .svc-spine-pair {
+    gap: 10px;
+  }
+  .svc-tree-legend {
+    justify-content: flex-start;
   }
 }
