@@ -177,7 +177,7 @@
     }
     scheduleScrollProgress();
     if (route === 'lore/scp-foundation/services') {
-      window.requestAnimationFrame(drawServiceBranches);
+      window.requestAnimationFrame(drawRadialLines);
     }
   }
 
@@ -199,7 +199,7 @@
   });
 
   // Interactive org-chart trees ([data-dossier])
-  function activateDossierTrigger(container, el) {
+  function activateDossierTrigger(container, el, expandRadial) {
     if (!container || !el) return;
     const triggers = container.querySelectorAll('[data-target]');
     const panels = container.querySelectorAll('.dossier-panel[data-panel]');
@@ -228,8 +228,8 @@
     panels.forEach(p => {
       p.classList.toggle('active', p.getAttribute('data-panel') === targetId);
     });
-    if (container.id === 'servicesHierarchy') {
-      renderServiceSubnodes(targetId);
+    if (container.id === 'servicesHierarchy' && expandRadial) {
+      openRadialService(targetId);
     }
     scheduleScrollProgress();
   }
@@ -416,7 +416,8 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (termDrawer && termDrawer.classList.contains('open')) closeTermDrawer();
-      if (lightbox && lightbox.classList.contains('open')) closeLightbox();
+      else if (lightbox && lightbox.classList.contains('open')) closeLightbox();
+      else if (isRadialOpen) closeRadialService();
     }
   });
 
@@ -1045,14 +1046,49 @@
     'o5-veto-omega': { kind: 'tech', tag: 'Крайние меры', chips: ['Омега', 'Вето'] }
   };
 
-  let activeBranchService = null;
+  const SVC_META = {
+    'svc-o5':    { short: 'O5',     sub: 'Высший орган Фонда',  ud: 'УД 5',   ghosts: [] },
+    'svc-o3':    { short: 'Суд O3', sub: 'Высшая коллегия',     ud: 'УД 4–5', ghosts: [{ target: 'svc-o5', label: '↑ Совет O5', x: 50, y: 8 }] },
+    'svc-svt':   { short: 'СВТ',    sub: 'Трибуналы',           ud: 'УД 3–4', ghosts: [{ target: 'svc-o3', label: '↑ Суд O3', x: 42, y: 8 }, { target: 'svc-o5', label: '↗ Совет O5', x: 74, y: 10 }] },
+    'svc-ovb':   { short: 'ОВБ',    sub: 'Контрразведка',       ud: 'УД 3–4', ghosts: [{ target: 'svc-o5', label: '↑ Совет O5', x: 50, y: 8 }, { target: 'svc-svt', label: '→ СВТ', x: 14, y: 84 }] },
+    'svc-as':    { short: 'АС',     sub: 'Дирекция Зоны',       ud: 'УД 2–4', ghosts: [{ target: 'svc-o5', label: '↑ Совет O5', x: 50, y: 8 }] },
+    'svc-sb':    { short: 'СБ',     sub: 'Охрана Зоны',         ud: 'УД 2–3', ghosts: [{ target: 'svc-as', label: '↑ АС (Дирекция)', x: 50, y: 8 }] },
+    'svc-ns':    { short: 'НС',     sub: 'Научная служба',      ud: 'УД 2–3', ghosts: [{ target: 'svc-as', label: '↑ АС (Дирекция)', x: 50, y: 8 }] },
+    'svc-ms':    { short: 'МС',     sub: 'Медицинская служба',  ud: 'УД 2–3', ghosts: [{ target: 'svc-as', label: '↑ АС (Дирекция)', x: 50, y: 8 }] },
+    'svc-its':   { short: 'ИТС',    sub: 'Техническая служба',  ud: 'УД 1–3', ghosts: [{ target: 'svc-as', label: '↑ АС (Дирекция)', x: 50, y: 8 }] },
+    'svc-log':   { short: 'Снабж.', sub: 'Логистика',           ud: 'УД 1–2', ghosts: [{ target: 'svc-as', label: '↑ АС (Дирекция)', x: 50, y: 8 }] },
+    'svc-o4':    { short: 'O4',     sub: 'КИР и САР',           ud: 'УД 4',   ghosts: [{ target: 'svc-o5', label: '↑ Совет O5', x: 50, y: 8 }, { target: 'svc-mog', label: '↓ МОГ', x: 84, y: 86 }] },
+    'svc-mog':   { short: 'МОГ',    sub: 'Опергруппы',          ud: 'УД 3–4', ghosts: [{ target: 'svc-o4', label: '↑ Штаб O4', x: 50, y: 8 }] },
+    'svc-apaib': { short: 'АПАИБ',  sub: 'Директор М. Джонс',   ud: 'УД 3–5', ghosts: [{ target: 'svc-o5', label: '↑ Совет O5', x: 50, y: 8 }] }
+  };
+
+  // Organic 360-degree scattered coordinates [x%, y%] — varied per service, guaranteed 0 overlaps
+  const SCATTER_PRESETS = {
+    'svc-ms':    [[19, 24], [81, 27], [17, 73], [48, 86], [83, 68]],
+    'svc-ns':    [[20, 26], [81, 31], [23, 79], [78, 74]],
+    'svc-sb':    [[22, 23], [80, 29], [18, 74], [79, 78]],
+    'svc-apaib': [[20, 28], [80, 24], [24, 78], [78, 73]],
+    'svc-mog':   [[19, 25], [81, 32], [22, 77], [77, 75]],
+    'svc-its':   [[19, 30], [81, 37], [46, 84]],
+    'svc-as':    [[20, 27], [80, 35], [52, 84]],
+    'svc-ovb':   [[19, 28], [81, 36], [56, 83]],
+    'svc-svt':   [[18, 32], [82, 38], [48, 84]],
+    'svc-o3':    [[21, 29], [80, 35], [44, 83]],
+    'svc-o4':    [[19, 30], [81, 33], [42, 83]],
+    'svc-o5':    [[20, 26], [80, 33], [49, 82]],
+    'svc-log':   [[21, 37], [79, 67]]
+  };
+
+  let isRadialOpen = false;
+  let activeBranchService = 'svc-o5';
   let activeSubId = null;
 
-  function buildSubnodeHtml(st) {
+  function buildSubnodeHtml(st, pos, idx) {
     const meta = SUBNODE_META[st.id] || { kind: 'protocol', tag: st.cat };
+    const styleAttr = `style="left:${pos[0]}%;top:${pos[1]}%;--burst-delay:${idx * 55}ms;"`;
     if (meta.kind === 'person') {
       return (
-        `<button type="button" class="svc-subnode kind-person" data-sub-id="${st.id}" role="tab" aria-selected="false">` +
+        `<button type="button" class="svc-subnode kind-person" ${styleAttr} data-sub-id="${st.id}" role="tab" aria-selected="false">` +
           `<span class="org-node-pips" aria-hidden="true"></span>` +
           `<span class="svc-person-avatar" aria-hidden="true">${meta.initials || 'SCP'}</span>` +
           `<span class="svc-person-body">` +
@@ -1066,7 +1102,7 @@
     if (meta.kind === 'tech') {
       const chips = (meta.chips || []).map(c => `<span class="svc-subnode-chip">${c}</span>`).join('');
       return (
-        `<button type="button" class="svc-subnode kind-tech" data-sub-id="${st.id}" role="tab" aria-selected="false">` +
+        `<button type="button" class="svc-subnode kind-tech" ${styleAttr} data-sub-id="${st.id}" role="tab" aria-selected="false">` +
           `<span class="org-node-pips" aria-hidden="true"></span>` +
           `<span class="svc-subnode-tag">${meta.tag}</span>` +
           `<span class="svc-subnode-title">${st.title}</span>` +
@@ -1077,7 +1113,7 @@
     }
     if (meta.kind === 'unit') {
       return (
-        `<button type="button" class="svc-subnode kind-unit" data-sub-id="${st.id}" role="tab" aria-selected="false">` +
+        `<button type="button" class="svc-subnode kind-unit" ${styleAttr} data-sub-id="${st.id}" role="tab" aria-selected="false">` +
           `<span class="org-node-pips" aria-hidden="true"></span>` +
           `<span class="svc-subnode-top">` +
             `<span class="svc-subnode-tag">${meta.tag}</span>` +
@@ -1089,7 +1125,7 @@
       );
     }
     return (
-      `<button type="button" class="svc-subnode kind-protocol" data-sub-id="${st.id}" role="tab" aria-selected="false">` +
+      `<button type="button" class="svc-subnode kind-protocol" ${styleAttr} data-sub-id="${st.id}" role="tab" aria-selected="false">` +
         `<span class="org-node-pips" aria-hidden="true"></span>` +
         `<span class="svc-subnode-tag">${meta.tag}</span>` +
         `<span class="svc-subnode-title">${st.title}</span>` +
@@ -1098,38 +1134,89 @@
     );
   }
 
-  function renderServiceSubnodes(serviceId) {
-    const wrap = document.getElementById('svcSubnodes');
-    const data = SERVICES_METRO[serviceId];
-    if (!wrap || !data) return;
+  function renderRadialSwitcher(serviceId) {
+    const sw = document.getElementById('svcRadialSwitcher');
+    const ws = document.getElementById('servicesHierarchy');
+    if (!sw || !ws) return;
+    const order = ['svc-o5', 'svc-o3', 'svc-svt', 'svc-ovb', 'svc-as', 'svc-sb', 'svc-ns', 'svc-ms', 'svc-its', 'svc-log', 'svc-o4', 'svc-mog', 'svc-apaib'];
+    sw.innerHTML = order.map(id => {
+      const node = ws.querySelector(`.org-node[data-target="${id}"]`);
+      const acc = node?.getAttribute('data-accent') || '#ffffff';
+      const rgb = node?.getAttribute('data-rgb') || '255,255,255';
+      const meta = SVC_META[id];
+      const act = id === serviceId ? ' active' : '';
+      return `<button type="button" class="svc-mini-pill${act}" data-radial-jump="${id}" style="--pill-accent:${acc};--pill-rgb:${rgb};">${meta.short}</button>`;
+    }).join('');
+  }
 
+  function openRadialService(serviceId) {
+    const ws = document.getElementById('servicesHierarchy');
+    const view = document.getElementById('svcRadialView');
+    const nodesEl = document.getElementById('svcRadialNodes');
+    const data = SERVICES_METRO[serviceId];
+    const meta = SVC_META[serviceId];
+    if (!ws || !view || !nodesEl || !data || !meta) return;
+
+    isRadialOpen = true;
     activeBranchService = serviceId;
     activeSubId = null;
 
-    // Split into organic rows (2-3 -> 1 row; 4 -> 2+2; 5 -> 3+2)
-    const list = data.stations;
-    let rows;
-    if (list.length <= 3) rows = [list];
-    else if (list.length === 4) rows = [list.slice(0, 2), list.slice(2)];
-    else rows = [list.slice(0, 3), list.slice(3)];
+    ws.classList.add('is-radial-open');
+    view.hidden = false;
+    view.style.animation = 'none';
+    void view.offsetWidth;
+    view.style.animation = '';
 
-    wrap.style.animation = 'none';
-    void wrap.offsetWidth;
-    wrap.style.animation = '';
+    renderRadialSwitcher(serviceId);
 
-    wrap.innerHTML = rows
-      .map((row, idx) => `<div class="svc-sub-row" data-sub-row="${idx}">${row.map(buildSubnodeHtml).join('')}</div>`)
-      .join('');
+    const coords = SCATTER_PRESETS[serviceId] || [[20, 26], [80, 30], [22, 78], [78, 74], [50, 86]];
+    const ghostsHtml = (meta.ghosts || []).map(g => {
+      const gNode = ws.querySelector(`.org-node[data-target="${g.target}"]`);
+      const gAcc = gNode?.getAttribute('data-accent') || '#ffffff';
+      return `<button type="button" class="svc-radial-ghost" data-radial-jump="${g.target}" style="left:${g.x}%;top:${g.y}%;--ghost-accent:${gAcc};">${g.label}</button>`;
+    }).join('');
 
-    window.requestAnimationFrame(drawServiceBranches);
+    const coreHtml =
+      `<button type="button" class="svc-radial-core" id="svcRadialCore" data-radial-core>` +
+        `<span class="org-node-pips" aria-hidden="true"></span>` +
+        `<span class="svc-radial-core-ud">${meta.ud}</span>` +
+        `<span class="svc-radial-core-title">${data.hub}</span>` +
+        `<span class="svc-radial-core-sub">${meta.sub}</span>` +
+      `</button>`;
+
+    const subsHtml = data.stations.map((st, idx) => buildSubnodeHtml(st, coords[idx] || [50, 82], idx)).join('');
+    nodesEl.innerHTML = ghostsHtml + coreHtml + subsHtml;
+
+    window.requestAnimationFrame(drawRadialLines);
+    scheduleScrollProgress();
+  }
+
+  function closeRadialService() {
+    const ws = document.getElementById('servicesHierarchy');
+    const view = document.getElementById('svcRadialView');
+    const svg = document.getElementById('svcRadialSvg');
+    if (!ws || !view) return;
+
+    isRadialOpen = false;
+    activeSubId = null;
+    ws.classList.remove('is-radial-open');
+    view.hidden = true;
+    if (svg) svg.innerHTML = '';
+
+    if (activeBranchService) {
+      ws.querySelectorAll('.dossier-panel[data-panel]').forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-panel') === activeBranchService);
+      });
+    }
+    scheduleScrollProgress();
   }
 
   function openServiceSubDetail(subId) {
     const ws = document.getElementById('servicesHierarchy');
-    const wrap = document.getElementById('svcSubnodes');
+    const nodesEl = document.getElementById('svcRadialNodes');
     const panel = document.getElementById('svcSubDetail');
     const data = SERVICES_METRO[activeBranchService];
-    if (!ws || !wrap || !panel || !data) return;
+    if (!ws || !nodesEl || !panel || !data) return;
 
     if (activeSubId === subId) {
       closeServiceSubDetail();
@@ -1140,7 +1227,7 @@
     if (!st) return;
     activeSubId = subId;
 
-    wrap.querySelectorAll('[data-sub-id]').forEach(btn => {
+    nodesEl.querySelectorAll('[data-sub-id]').forEach(btn => {
       const isAct = btn.getAttribute('data-sub-id') === subId;
       btn.classList.toggle('active', isAct);
       btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
@@ -1165,16 +1252,16 @@
       p.classList.toggle('active', p === panel);
     });
 
-    window.requestAnimationFrame(drawServiceBranches);
+    window.requestAnimationFrame(drawRadialLines);
     scheduleScrollProgress();
   }
 
   function closeServiceSubDetail() {
     const ws = document.getElementById('servicesHierarchy');
-    const wrap = document.getElementById('svcSubnodes');
+    const nodesEl = document.getElementById('svcRadialNodes');
     activeSubId = null;
-    if (wrap) {
-      wrap.querySelectorAll('[data-sub-id]').forEach(btn => {
+    if (nodesEl) {
+      nodesEl.querySelectorAll('[data-sub-id]').forEach(btn => {
         btn.classList.remove('active');
         btn.setAttribute('aria-selected', 'false');
       });
@@ -1184,154 +1271,107 @@
         p.classList.toggle('active', p.getAttribute('data-panel') === activeBranchService);
       });
     }
-    window.requestAnimationFrame(drawServiceBranches);
+    window.requestAnimationFrame(drawRadialLines);
     scheduleScrollProgress();
   }
 
-  function drawServiceBranches() {
-    const root = document.getElementById('svcTreeRoot');
-    const svg = document.getElementById('svcBranchSvg');
-    const wrap = document.getElementById('svcSubnodes');
+  // Draw crisp angled circuit lines radiating in ALL directions from Center Core to scattered blocks
+  function drawRadialLines() {
+    const stage = document.getElementById('svcRadialStage');
+    const svg = document.getElementById('svcRadialSvg');
+    const core = document.getElementById('svcRadialCore');
     const ws = document.getElementById('servicesHierarchy');
-    if (!root || !svg || !wrap || !ws) return;
-    if (root.offsetParent === null || window.innerWidth <= 1120) {
+    if (!isRadialOpen || !stage || !svg || !core || !ws) return;
+    if (stage.offsetParent === null || window.innerWidth <= 1040) {
       svg.innerHTML = '';
       return;
     }
 
-    const activeNode = root.querySelector(`.org-node[data-target="${activeBranchService}"]`);
-    const row0Btns = [...wrap.querySelectorAll('[data-sub-row="0"] .svc-subnode')];
-    const row1Btns = [...wrap.querySelectorAll('[data-sub-row="1"] .svc-subnode')];
-    if (!activeNode || !row0Btns.length) {
-      svg.innerHTML = '';
-      return;
-    }
-
-    const rRoot = root.getBoundingClientRect();
-    const rAct = activeNode.getBoundingClientRect();
-    const rTreeBranches = root.querySelector('.svc-branches-5')?.getBoundingClientRect();
-    const rSub = wrap.getBoundingClientRect();
-    if (!rRoot.width || !rAct.width || !rTreeBranches) return;
-
-    const w = Math.ceil(rRoot.width);
-    const h = Math.ceil(rRoot.height);
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    if (!w || !h) return;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.setAttribute('width', w);
     svg.setAttribute('height', h);
 
     const accent = ws.style.getPropertyValue('--tree-accent').trim() || '#3b82f6';
     const rgb = ws.style.getPropertyValue('--tree-rgb').trim() || '59,130,246';
-    const baseStroke = `rgba(${rgb}, 0.44)`;
-    const hiStroke = accent;
+    const baseStroke = `rgba(${rgb}, 0.45)`;
 
-    const rel = r => ({
-      l: Math.round(r.left - rRoot.left),
-      r: Math.round(r.right - rRoot.left),
-      t: Math.round(r.top - rRoot.top),
-      b: Math.round(r.bottom - rRoot.top),
-      cx: Math.round(r.left + r.width / 2 - rRoot.left),
-      cy: Math.round(r.top + r.height / 2 - rRoot.top)
-    });
+    // Use layout offset metrics (immune to scale entrance animation!)
+    const boxOf = el => {
+      const cx = Math.round(el.offsetLeft);
+      const cy = Math.round(el.offsetTop);
+      const hw = Math.round(el.offsetWidth / 2);
+      const hh = Math.round(el.offsetHeight / 2);
+      return { cx, cy, l: cx - hw, r: cx + hw, t: cy - hh, b: cy + hh, w: hw * 2, h: hh * 2 };
+    };
 
-    const a = rel(rAct);
-    const treeBottom = Math.round(rTreeBranches.bottom - rRoot.top);
-    const subTop = Math.round(rSub.top - rRoot.top);
-    const busY = Math.round((treeBottom + subTop) / 2);
+    const c = boxOf(core);
 
-    // Measure open vertical corridors between columns to guarantee 0 box crossings
-    const rO3 = document.getElementById('nodeO3')?.getBoundingClientRect();
-    const rOvb = document.getElementById('nodeOvb')?.getBoundingClientRect();
-    const rSb = document.getElementById('nodeSb')?.getBoundingClientRect();
-    const rNs = document.getElementById('nodeNs')?.getBoundingClientRect();
-    const rO4 = document.getElementById('nodeO4')?.getBoundingClientRect();
-    const rApaib = document.getElementById('nodeApaib')?.getBoundingClientRect();
+    function routeAngled(target) {
+      const dx = target.cx - c.cx;
+      const dy = target.cy - c.cy;
+      let sx, sy, sLeadX, sLeadY, ex, ey, eLeadX, eLeadY;
 
-    const leftOuter = rO3 ? Math.max(4, Math.round(rO3.left - rRoot.left) - 10) : 6;
-    const alleyLeft = (rOvb && rSb) ? Math.round(((rOvb.right + rSb.left) / 2) - rRoot.left) : a.cx;
-    const alleyRight = (rNs && rO4) ? Math.round(((rNs.right + rO4.left) / 2) - rRoot.left) : a.cx;
-    const alleyFarRight = (rO4 && rApaib) ? Math.round(((rO4.right + rApaib.left) / 2) - rRoot.left) : a.cx;
-
-    // Build stem path from clicked service button down to (dropX, busY)
-    let stemPts = [];
-    let dropX = a.cx;
-    if (['svc-svt', 'svc-ovb', 'svc-log', 'svc-mog', 'svc-apaib'].includes(activeBranchService)) {
-      stemPts = [[a.cx, a.b], [a.cx, busY]];
-      dropX = a.cx;
-    } else if (activeBranchService === 'svc-o5' || activeBranchService === 'svc-o3') {
-      dropX = leftOuter;
-      stemPts = [[a.l, a.cy], [dropX, a.cy], [dropX, busY]];
-    } else if (['svc-as', 'svc-sb', 'svc-ms'].includes(activeBranchService)) {
-      dropX = alleyLeft;
-      stemPts = [[a.l, a.cy], [dropX, a.cy], [dropX, busY]];
-    } else if (['svc-ns', 'svc-its'].includes(activeBranchService)) {
-      dropX = alleyRight;
-      stemPts = [[a.r, a.cy], [dropX, a.cy], [dropX, busY]];
-    } else if (activeBranchService === 'svc-o4') {
-      dropX = alleyFarRight;
-      stemPts = [[a.r, a.cy], [dropX, a.cy], [dropX, busY]];
-    } else {
-      stemPts = [[a.cx, a.b], [a.cx, busY]];
-    }
-
-    const ptsToD = pts => pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ');
-    const r0 = row0Btns.map(b => ({ el: b, id: b.getAttribute('data-sub-id'), box: rel(b.getBoundingClientRect()) }));
-    const r1 = row1Btns.map(b => ({ el: b, id: b.getAttribute('data-sub-id'), box: rel(b.getBoundingClientRect()) }));
-
-    // Determine horizontal extent of primary bus (covers dropX, all row0 centers, and row1 spine if present)
-    let spineX = null;
-    let busY2 = null;
-    if (r1.length) {
-      // Drop through open vertical gap between row0[0] and row0[1]
-      if (r0.length >= 2) {
-        spineX = Math.round((r0[0].box.r + r0[1].box.l) / 2);
+      if (Math.abs(dx) > Math.abs(dy) * 0.72) {
+        // Horizontal-dominant departure (left / right side of core)
+        if (dx > 0) {
+          sx = c.r; sy = c.cy + Math.max(-18, Math.min(18, Math.round(dy * 0.14)));
+          sLeadX = sx + 26; sLeadY = sy;
+          ex = target.l; ey = target.cy;
+          eLeadX = ex - 22; eLeadY = ey;
+        } else {
+          sx = c.l; sy = c.cy + Math.max(-18, Math.min(18, Math.round(dy * 0.14)));
+          sLeadX = sx - 26; sLeadY = sy;
+          ex = target.r; ey = target.cy;
+          eLeadX = ex + 22; eLeadY = ey;
+        }
       } else {
-        spineX = r0[0].box.r + 12;
+        // Vertical-dominant departure (top / bottom of core)
+        if (dy > 0) {
+          sx = c.cx + Math.max(-28, Math.min(28, Math.round(dx * 0.2))); sy = c.b;
+          sLeadX = sx; sLeadY = sy + 24;
+          ex = target.cx; ey = target.t;
+          eLeadX = ex; eLeadY = ey - 20;
+        } else {
+          sx = c.cx + Math.max(-28, Math.min(28, Math.round(dx * 0.2))); sy = c.t;
+          sLeadX = sx; sLeadY = sy - 22;
+          ex = target.cx; ey = target.b;
+          eLeadX = ex; eLeadY = ey + 18;
+        }
       }
-      const r0Bottom = Math.max(...r0.map(x => x.box.b));
-      const r1Top = Math.min(...r1.map(x => x.box.t));
-      busY2 = Math.round((r0Bottom + r1Top) / 2);
-    }
 
-    const busXs = [dropX, ...r0.map(x => x.box.cx)];
-    if (spineX !== null) busXs.push(spineX);
-    const busMinX = Math.min(...busXs);
-    const busMaxX = Math.max(...busXs);
+      const d = `M ${sx} ${sy} L ${sLeadX} ${sLeadY} L ${eLeadX} ${eLeadY} L ${ex} ${ey}`;
+      return { d, sx, sy, ex, ey };
+    }
 
     let baseSvg = '';
     let hiSvg = '';
 
-    // Base stem + primary horizontal bus
-    baseSvg += `<path d="${ptsToD(stemPts)}" fill="none" stroke="${baseStroke}" stroke-width="1.4" />`;
-    baseSvg += `<circle cx="${stemPts[0][0]}" cy="${stemPts[0][1]}" r="2.8" fill="${accent}" />`;
-    baseSvg += `<path d="M ${busMinX} ${busY} L ${busMaxX} ${busY}" fill="none" stroke="${baseStroke}" stroke-width="1.4" />`;
+    // Faint dashed hairlines to peripheral ghost related services
+    stage.querySelectorAll('.svc-radial-ghost').forEach(gEl => {
+      const g = boxOf(gEl);
+      const r = routeAngled(g);
+      baseSvg += `<path d="${r.d}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" stroke-dasharray="4 4" />`;
+      baseSvg += `<circle cx="${r.ex}" cy="${r.ey}" r="2.2" fill="rgba(255,255,255,0.34)" />`;
+    });
 
-    // Row 0 drops
-    for (const item of r0) {
-      baseSvg += `<path d="M ${item.box.cx} ${busY} L ${item.box.cx} ${item.box.t}" fill="none" stroke="${baseStroke}" stroke-width="1.4" />`;
-      baseSvg += `<circle cx="${item.box.cx}" cy="${item.box.t}" r="2.4" fill="${baseStroke}" />`;
-      if (item.id === activeSubId) {
-        const hiPts = [...stemPts, [item.box.cx, busY], [item.box.cx, item.box.t]];
-        hiSvg += `<path d="${ptsToD(hiPts)}" fill="none" stroke="${hiStroke}" stroke-width="2" />`;
-        hiSvg += `<circle cx="${item.box.cx}" cy="${item.box.t}" r="3.2" fill="${hiStroke}" />`;
+    // Main angled radial branches to all scattered varied blocks
+    stage.querySelectorAll('.svc-subnode').forEach(sEl => {
+      const id = sEl.getAttribute('data-sub-id');
+      const s = boxOf(sEl);
+      const r = routeAngled(s);
+      if (id === activeSubId) {
+        hiSvg += `<path d="${r.d}" fill="none" stroke="${accent}" stroke-width="2.2" />`;
+        hiSvg += `<circle cx="${r.sx}" cy="${r.sy}" r="3.2" fill="${accent}" />`;
+        hiSvg += `<circle cx="${r.ex}" cy="${r.ey}" r="3.4" fill="#ffffff" stroke="${accent}" stroke-width="1.6" />`;
+      } else {
+        baseSvg += `<path d="${r.d}" fill="none" stroke="${baseStroke}" stroke-width="1.35" />`;
+        baseSvg += `<circle cx="${r.sx}" cy="${r.sy}" r="2.4" fill="${baseStroke}" />`;
+        baseSvg += `<circle cx="${r.ex}" cy="${r.ey}" r="2.6" fill="${accent}" />`;
       }
-    }
-
-    // Row 1 spine + secondary bus + drops (zero crossing through row 0!)
-    if (r1.length && spineX !== null && busY2 !== null) {
-      const bus2Xs = [spineX, ...r1.map(x => x.box.cx)];
-      const b2Min = Math.min(...bus2Xs);
-      const b2Max = Math.max(...bus2Xs);
-      baseSvg += `<path d="M ${spineX} ${busY} L ${spineX} ${busY2} M ${b2Min} ${busY2} L ${b2Max} ${busY2}" fill="none" stroke="${baseStroke}" stroke-width="1.4" />`;
-      for (const item of r1) {
-        baseSvg += `<path d="M ${item.box.cx} ${busY2} L ${item.box.cx} ${item.box.t}" fill="none" stroke="${baseStroke}" stroke-width="1.4" />`;
-        baseSvg += `<circle cx="${item.box.cx}" cy="${item.box.t}" r="2.4" fill="${baseStroke}" />`;
-        if (item.id === activeSubId) {
-          const hiPts = [...stemPts, [spineX, busY], [spineX, busY2], [item.box.cx, busY2], [item.box.cx, item.box.t]];
-          hiSvg += `<path d="${ptsToD(hiPts)}" fill="none" stroke="${hiStroke}" stroke-width="2" />`;
-          hiSvg += `<circle cx="${item.box.cx}" cy="${item.box.t}" r="3.2" fill="${hiStroke}" />`;
-        }
-      }
-    }
+    });
 
     svg.innerHTML = baseSvg + hiSvg;
   }
@@ -1339,8 +1379,19 @@
   const svcWorkspaceEl = document.getElementById('servicesHierarchy');
   if (svcWorkspaceEl) {
     svcWorkspaceEl.addEventListener('click', (e) => {
-      if (e.target.closest('[data-sub-back]')) {
+      if (e.target.closest('#svcRadialBack')) {
+        closeRadialService();
+        return;
+      }
+      if (e.target.closest('[data-sub-back]') || e.target.closest('[data-radial-core]')) {
         closeServiceSubDetail();
+        return;
+      }
+      const jumpBtn = e.target.closest('[data-radial-jump]');
+      if (jumpBtn) {
+        const jumpId = jumpBtn.getAttribute('data-radial-jump');
+        const targetNode = svcWorkspaceEl.querySelector(`.org-node[data-target="${jumpId}"]`);
+        if (targetNode) activateDossierTrigger(svcWorkspaceEl, targetNode, true);
         return;
       }
       const subBtn = e.target.closest('[data-sub-id]');
@@ -1351,18 +1402,18 @@
   }
 
   window.addEventListener('resize', () => {
-    window.requestAnimationFrame(drawServiceBranches);
+    window.requestAnimationFrame(drawRadialLines);
   }, { passive: true });
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => window.requestAnimationFrame(drawServiceBranches));
+    document.fonts.ready.then(() => window.requestAnimationFrame(drawRadialLines));
   }
 
   document.querySelectorAll('[data-dossier]').forEach(container => {
     container.querySelectorAll('[data-target]').forEach(el => {
-      el.addEventListener('click', () => activateDossierTrigger(container, el));
+      el.addEventListener('click', () => activateDossierTrigger(container, el, true));
     });
     const initial = container.querySelector('[data-target].active');
-    if (initial) activateDossierTrigger(container, initial);
+    if (initial) activateDossierTrigger(container, initial, false);
   });
 
   renderRoute(getRouteFromHash(), false);
